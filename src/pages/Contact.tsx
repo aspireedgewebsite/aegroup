@@ -14,13 +14,31 @@ const fadeUp = {
   transition: { duration: 0.5 },
 };
 
+/** Messages from the contact form are addressed to this inbox. */
+const CONTACT_EMAIL = "connect@aspireedgegroup.com";
+
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
 
+  /** Opens the visitor's email app with the message already filled in. */
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Thank you! We'll get back to you soon.");
-    setForm({ name: "", email: "", phone: "", message: "" });
+    const subject = `Website enquiry from ${form.name}`;
+    const body = [
+      form.message,
+      "",
+      "—",
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      form.phone ? `Phone: ${form.phone}` : "",
+    ]
+      .filter((line, i, all) => line !== "" || i < all.length - 1)
+      .join("\n");
+
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    toast.success("Opening your email app — just press Send there.", {
+      description: `If nothing opens, email us directly at ${CONTACT_EMAIL}.`,
+    });
   };
 
   return (
@@ -75,6 +93,9 @@ const Contact = () => {
                 <Button type="submit" variant="hero" size="lg">
                   Send Message <Send size={18} />
                 </Button>
+                <p className="text-muted-foreground text-xs">
+                  This opens your email app with your message ready to send to {CONTACT_EMAIL}.
+                </p>
               </form>
             </motion.div>
 
@@ -88,7 +109,9 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-medium text-sm">Email</p>
-                    <p className="text-muted-foreground text-sm">connect@aspireedgegroup.com</p>
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-muted-foreground text-sm hover:text-primary transition-colors">
+                      {CONTACT_EMAIL}
+                    </a>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
@@ -97,7 +120,9 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-medium text-sm">Phone</p>
-                    <p className="text-muted-foreground text-sm">+91 7205729525</p>
+                    <a href="tel:+917205729525" className="text-muted-foreground text-sm hover:text-primary transition-colors">
+                      +91 7205729525
+                    </a>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">

@@ -30,6 +30,11 @@ const quickLinks = [
   { label: "Contact Us", to: "/contact" },
 ];
 
+const legalLinks = [
+  { label: "Privacy Policy", to: "/privacy" },
+  { label: "Terms & Conditions", to: "/terms" },
+];
+
 const contact = [
   { icon: Mail, label: "connect@aspireedgegroup.com", href: "mailto:connect@aspireedgegroup.com" },
   { icon: Phone, label: "+91 7205729525", href: "tel:+917205729525" },
@@ -199,9 +204,22 @@ const Footer = () => {
 
         {/* Bottom bar */}
         <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-          <p className="text-primary-foreground/60">
-            © {new Date().getFullYear()} Aspireedge Private Limited. All rights reserved.
-          </p>
+          <div className="text-center sm:text-left space-y-1">
+            <p className="text-primary-foreground/60">
+              © {new Date().getFullYear()} Aspireedge Private Limited. All rights reserved.
+            </p>
+            <p className="text-primary-foreground/50 text-xs">
+              Aspireedge Private Limited · Bhubaneswar, Odisha, India
+              {/* Registration details: add CIN / GSTIN here if wanted, e.g. " · CIN: U00000OD0000PTC000000 · GSTIN: 21XXXXXXXXXXXXX" */}
+            </p>
+          </div>
+          <nav aria-label="Legal" className="flex items-center gap-5">
+            {legalLinks.map((l) => (
+              <Link key={l.to} to={l.to} className={linkClass}>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

@@ -17,7 +17,7 @@ export interface Unit {
 export const units: Unit[] = [
   {
     name: "Aspireedge Technical",
-    desc: "[one-line description — placeholder, I will update]",
+    desc: "AI, data, software and web solutions for businesses.",
     url: "",
     live: false,
     icon: Cpu,
@@ -31,7 +31,7 @@ export const units: Unit[] = [
   },
   {
     name: "Aspireedge Marketing",
-    desc: "[one-line description — placeholder, I will update]",
+    desc: "Digital marketing and branding to help you grow online.",
     url: "",
     live: false,
     icon: Megaphone,
