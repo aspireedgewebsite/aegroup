@@ -1,6 +1,5 @@
 import LegalPage from "@/components/LegalPage";
 
-/** DRAFT privacy policy — review before relying on it. */
 const Privacy = () => (
   <LegalPage title="Privacy Policy" lastUpdated="7 December 2026">
     <div>

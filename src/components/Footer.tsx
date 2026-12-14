@@ -54,8 +54,8 @@ const Footer = () => {
       {/* Brand gradient line on top */}
       <div className="h-1 brand-gradient" aria-hidden="true" />
       {/* Soft background glows */}
-      <div className="absolute -top-40 -left-40 w-[28rem] h-[28rem] bg-primary/20 rounded-full blur-3xl" aria-hidden="true" />
-      <div className="absolute -bottom-40 -right-40 w-[28rem] h-[28rem] bg-accent/10 rounded-full blur-3xl" aria-hidden="true" />
+      <div className="absolute -top-64 -left-64 w-[40rem] h-[40rem] soft-glow text-primary/20" aria-hidden="true" />
+      <div className="absolute -bottom-64 -right-64 w-[40rem] h-[40rem] soft-glow text-accent/10" aria-hidden="true" />
 
       <div className="container mx-auto relative px-4 md:px-8 lg:px-16 pt-16 pb-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
@@ -203,7 +203,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+        <div className="border-t border-white/10 pt-6 sm:pr-16 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
           <div className="text-center sm:text-left space-y-1">
             <p className="text-primary-foreground/60">
               © {new Date().getFullYear()} Aspireedge Private Limited. All rights reserved.

@@ -30,8 +30,8 @@ const Index = () => {
       {/* Hero */}
       <section className="hero-gradient min-h-screen flex items-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-secondary rounded-full blur-3xl" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent rounded-full blur-3xl" />
+          <div className="absolute -top-4 -left-14 w-[30rem] h-[30rem] soft-glow text-secondary" />
+          <div className="absolute -bottom-4 -right-14 w-[36rem] h-[36rem] soft-glow text-accent" />
         </div>
         <div className="container mx-auto px-4 relative z-10 pt-24 pb-16 lg:pt-16 lg:pb-0 grid lg:grid-cols-2 gap-12 items-center">
           <motion.div
@@ -54,11 +54,9 @@ const Index = () => {
                   Explore Our Units <ArrowRight size={18} />
                 </a>
               </Button>
-              <Link to="/contact">
-                <Button variant="hero-outline" size="lg" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-                  Contact Us
-                </Button>
-              </Link>
+              <Button asChild variant="hero-outline" size="lg" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                <Link to="/contact">Contact Us</Link>
+              </Button>
             </div>
           </motion.div>
 
@@ -165,24 +163,28 @@ const Index = () => {
             {programs.map((prog, i) => (
               <motion.div
                 key={prog.title}
-                className="bg-card rounded-xl p-6 card-elevated group cursor-pointer"
                 {...fadeUp}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
+                transition={{ duration: 0.4, delay: (i % 4) * 0.08 }}
               >
-                <div className="w-12 h-12 rounded-lg brand-gradient shadow-md flex items-center justify-center mb-4">
-                  <prog.icon className="text-white" size={24} />
-                </div>
-                <h3 className="font-heading font-semibold mb-2">{prog.title}</h3>
-                <p className="text-muted-foreground text-sm">{prog.desc}</p>
+                <Link
+                  to="/courses"
+                  className="block h-full bg-card rounded-xl p-6 card-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <div className="w-12 h-12 rounded-lg brand-gradient shadow-md flex items-center justify-center mb-4">
+                    <prog.icon className="text-white" size={24} aria-hidden="true" />
+                  </div>
+                  <h3 className="font-heading font-semibold mb-2">{prog.title}</h3>
+                  <p className="text-muted-foreground text-sm">{prog.desc}</p>
+                </Link>
               </motion.div>
             ))}
           </div>
           <div className="text-center mt-10">
-            <Link to="/courses">
-              <Button variant="default" size="lg">
+            <Button asChild variant="default" size="lg">
+              <Link to="/courses">
                 View All Courses <ArrowRight size={18} />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -221,11 +223,11 @@ const Index = () => {
           <SectionHeading title="Technical Services" subtitle="AI, data, software and web solutions for your business needs." />
           <SolutionsList limit={8} />
           <div className="text-center mt-10">
-            <Link to="/services">
-              <Button variant="default" size="lg">
+            <Button asChild variant="default" size="lg">
+              <Link to="/services">
                 View All Technical Services <ArrowRight size={18} />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import LegalPage from "@/components/LegalPage";
 
-/** DRAFT terms & conditions — review before relying on it. */
 const Terms = () => (
   <LegalPage title="Terms & Conditions" lastUpdated="7 December 2026">
     <div>

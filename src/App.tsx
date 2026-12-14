@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
+import PageMeta from "./components/PageMeta";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 import Index from "./pages/Index";
@@ -26,6 +27,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <PageMeta />
         <Navbar />
         <Routes>
           <Route path="/" element={<Index />} />

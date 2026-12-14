@@ -63,6 +63,7 @@ const Contact = () => {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <Input
                   placeholder="Your Name"
+                  aria-label="Your Name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   required
@@ -71,6 +72,7 @@ const Contact = () => {
                 <Input
                   type="email"
                   placeholder="Your Email"
+                  aria-label="Your Email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   required
@@ -79,12 +81,14 @@ const Contact = () => {
                 <Input
                   type="tel"
                   placeholder="Your Phone"
+                  aria-label="Your Phone"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   className="h-12"
                 />
                 <Textarea
                   placeholder="Your Message"
+                  aria-label="Your Message"
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   required

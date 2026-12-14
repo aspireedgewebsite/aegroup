@@ -96,15 +96,52 @@
 
   .card-elevated {
     box-shadow: var(--card-shadow);
-    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    /* Uses "translate", not "transform": framer-motion animates transform on these cards */
+    transition: box-shadow 0.3s ease, translate 0.3s ease;
   }
 
   .card-elevated:hover {
     box-shadow: var(--card-shadow-hover);
-    transform: translateY(-4px);
+    translate: 0 -4px;
   }
 
   .section-padding {
     @apply py-20 px-4 md:px-8 lg:px-16;
   }
+
+  /* Soft glows drawn as gradients: much cheaper to paint than filter: blur() */
+  .soft-glow {
+    background: radial-gradient(closest-side, currentColor 25%, transparent);
+  }
+
+  .hero-glow {
+    background: radial-gradient(closest-side, #0A90F7 25%, transparent);
+    opacity: 0.4;
+  }
+
+  /* Hero loops: transform / opacity only, so the browser can run them on the compositor */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-spin { animation: hero-spin 40s linear infinite; }
+    .hero-spin-reverse { animation: hero-spin 25s linear infinite reverse; }
+    .hero-pulse { animation: hero-pulse 4s ease-in-out infinite; }
+    .hero-float { animation: hero-float 3.5s ease-in-out infinite; }
+    .hero-particle { animation: hero-particle 4s ease-in-out infinite backwards; }
+  }
+}
+
+@keyframes hero-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hero-pulse {
+  50% { transform: scale(1.04); }
+}
+
+@keyframes hero-float {
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes hero-particle {
+  0%, 100% { opacity: 0.2; transform: none; }
+  50% { opacity: 1; transform: translateY(-14px); }
 }

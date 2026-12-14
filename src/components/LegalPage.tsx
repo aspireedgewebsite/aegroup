@@ -21,10 +21,6 @@ const LegalPage = ({ title, lastUpdated, children }: LegalPageProps) => (
 
     <section className="section-padding bg-background">
       <div className="container mx-auto max-w-3xl">
-        {/* DRAFT: have this text reviewed (ideally by a legal professional) before relying on it. */}
-        <div className="mb-8 rounded-xl border border-accent/40 bg-accent/10 px-5 py-4 text-sm text-foreground">
-          <strong className="font-heading">Draft:</strong> this page is a draft and is under review.
-        </div>
         <div className="space-y-8 text-muted-foreground leading-relaxed [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h2]:mb-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1 [&_a]:text-primary [&_a]:underline hover:[&_a]:text-primary/80">
           {children}
         </div>
