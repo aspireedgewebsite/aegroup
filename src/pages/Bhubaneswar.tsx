@@ -12,7 +12,7 @@ const Bhubaneswar = () => {
   return (
     <>
       <PageHero
-        title="AI, Data Science & Coding Courses in Bhubaneswar — Aspireedge"
+        title="AI, Data Science & Coding Courses in Bhubaneswar - Aspireedge"
         lead="For students, freshers and working professionals in Bhubaneswar and across Odisha who want practical skills in technology."
         current="Bhubaneswar"
         interest="courses in Bhubaneswar"

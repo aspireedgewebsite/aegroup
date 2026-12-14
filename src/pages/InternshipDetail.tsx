@@ -31,7 +31,7 @@ const InternshipDetail = () => {
   return (
     <>
       <PageHero
-        title={`${name} in Bhubaneswar & Online — Aspireedge`}
+        title={`${name} in Bhubaneswar & Online - Aspireedge`}
         lead={`${internship.desc} For students and freshers who want real experience.`}
         parents={[{ name: "Internships", path: "/internships" }]}
         current={internship.short}

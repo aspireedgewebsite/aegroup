@@ -32,7 +32,7 @@ const CourseDetail = () => {
   return (
     <>
       <PageHero
-        title={`${name} in Bhubaneswar & Online — Aspireedge`}
+        title={`${name} in Bhubaneswar & Online - Aspireedge`}
         lead={`${course.desc} For ${course.audience[0][0].toLowerCase()}${course.audience[0].slice(1)}, and anyone ready to learn by doing.`}
         parents={[{ name: "Courses", path: "/courses" }]}
         current={course.short}

@@ -1,6 +1,7 @@
 import { Suspense, lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import Footer from "./components/Footer";
+import Motion from "./components/Motion";
 import Navbar from "./components/Navbar";
 import PageMeta from "./components/PageMeta";
 import ScrollToTop from "./components/ScrollToTop";
@@ -78,6 +79,7 @@ const App = () => (
       </Suspense>
     </main>
     <Footer />
+    <Motion />
     <WhatsAppButton />
     <MobileBar />
     <AnalyticsChoice />

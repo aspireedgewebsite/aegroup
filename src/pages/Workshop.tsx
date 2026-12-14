@@ -32,7 +32,7 @@ const Countdown = ({ now }: { now: number | null }) => {
     <div className="grid grid-cols-4 gap-3 max-w-md mx-auto" role="timer" aria-label="Time left until the workshop starts">
       {parts.map(([label, value]) => (
         <div key={label} className="rounded-xl bg-white/10 border border-white/20 py-3 text-primary-foreground">
-          <div className="font-heading text-3xl font-bold tabular-nums">{now === null ? "–" : String(value).padStart(2, "0")}</div>
+          <div className="font-heading text-3xl font-bold tabular-nums">{now === null ? "-" : String(value).padStart(2, "0")}</div>
           <div className="text-primary-foreground/85">{label}</div>
         </div>
       ))}

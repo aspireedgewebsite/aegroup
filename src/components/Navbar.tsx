@@ -128,19 +128,19 @@ const Navbar = () => {
   };
 
   const topLink = (active: boolean) =>
-    `relative flex items-center gap-1 h-16 text-base font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:text-primary focus-visible:underline underline-offset-8 ${
+    `shrinks relative flex items-center gap-1 h-16 text-base font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:text-primary focus-visible:underline underline-offset-8 ${
       active ? "text-primary" : "text-foreground/80 hover:text-primary"
     }`;
   const underline = <span aria-hidden="true" className="absolute left-0 right-0 bottom-3 h-[3px] rounded-full brand-gradient" />;
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-300 ${
-        scrolled ? "shadow-[0_6px_24px_-12px_hsl(220_79%_13%/0.35)]" : ""
+      className={`site-header fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-300 ${
+        scrolled ? "is-scrolled shadow-[0_6px_24px_-12px_hsl(220_79%_13%/0.35)]" : ""
       }`}
     >
       <nav ref={navRef} aria-label="Main" className="container mx-auto h-16 px-4 md:px-8 flex items-center gap-6">
-        <Link to="/" className="flex items-center shrink-0" aria-label="Aspireedge home">
+        <Link to="/" className="shrinks origin-left flex items-center shrink-0" aria-label="Aspireedge home">
           <Logo alt="" priority className="h-8 md:h-9 w-auto" />
         </Link>
 
@@ -186,7 +186,7 @@ const Navbar = () => {
                 <div
                   id={id}
                   className={`absolute left-0 right-0 top-full bg-white border-t border-border shadow-xl max-h-[calc(100vh-66px)] overflow-y-auto transition-[opacity,transform,visibility] duration-200 motion-reduce:transition-none ${
-                    expanded ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1 pointer-events-none"
+                    expanded ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-2 pointer-events-none"
                   }`}
                 >
                   <div className="container mx-auto px-8 py-8 grid grid-cols-[1fr_18rem] xl:grid-cols-[1fr_22rem] gap-8">
@@ -224,7 +224,7 @@ const Navbar = () => {
         <Link
           to={contactPath}
           aria-current={isActive(contactPath) ? "page" : undefined}
-          className={`hidden lg:inline-flex shrink-0 group items-center gap-2 h-12 px-5 rounded-full text-base font-semibold text-white brand-gradient shadow-md transition-all hover:shadow-lg hover:-translate-y-0.5 ${focusRing} focus-visible:ring-offset-2 ${
+          className={`shrinks hidden lg:inline-flex shrink-0 group items-center gap-2 h-12 px-5 rounded-full text-base font-semibold text-white brand-gradient shadow-md transition-all hover:shadow-lg hover:-translate-y-0.5 ${focusRing} focus-visible:ring-offset-2 ${
             isActive(contactPath) ? "ring-2 ring-primary/30 ring-offset-2" : ""
           }`}
         >

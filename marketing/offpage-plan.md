@@ -11,7 +11,7 @@ Copy these word for word everywhere. Even small differences ("Pvt Ltd" in one pl
 | Name | Aspireedge Private Limited |
 | Address | 2nd Floor, Tower-A, Odisha Startup Incubation Centre (O-Hub), SEZ Road, Chandaka Industrial Estate, Patharagadia, Bhubaneswar, Odisha 751024, India |
 | Plus code | 9R32+P44 Bhubaneswar |
-| Opening hours | Monday – Friday, 9:00 AM – 6:00 PM (closed Saturday & Sunday) |
+| Opening hours | Monday - Friday, 9:00 AM - 6:00 PM (closed Saturday & Sunday) |
 | Phone | +91 7205729525 |
 | Email | connect@aspireedgegroup.com |
 | Website | https://aspireedgegroup.com |

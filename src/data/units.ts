@@ -10,7 +10,7 @@ export interface Unit {
 }
 
 /**
- * Aspireedge units — used by the homepage "Explore Aspireedge" cards and the footer.
+ * Aspireedge units - used by the homepage "Explore Aspireedge" cards and the footer.
  * To launch a unit: set `live: true` and paste its URL
  * (a full address, or a page on this site such as "/services"). No other code change needed.
  */

@@ -167,19 +167,46 @@
 }
 
 /*
- * Scroll reveal: cards rise slightly as they enter the screen. Movement only, never opacity,
- * and driven by CSS alone, so content is always readable, with or without JavaScript. Large screens only: it slows down phones.
+ * Motion. Start positions sit behind .js-motion, which src/components/Motion.tsx adds after loading,
+ * so the page is complete without JavaScript. Transform and opacity only.
  */
-@supports (animation-timeline: view()) {
-  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-  }
+.js-motion .motion-wait { opacity: 0; }
+@media print { .js-motion .motion-wait { opacity: 1; } }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cards: the icon grows a little (the lift and shadow are in .card-elevated) */
+  .card-elevated .brand-gradient { transition: scale 0.3s ease; }
+  .card-elevated:hover .brand-gradient { scale: 1.08; }
+
+  /* Buttons lift, and their arrow slides */
+  .btn { transition: color 0.15s, background-color 0.15s, border-color 0.15s, translate 0.2s ease, box-shadow 0.2s ease; }
+  .btn .lucide-arrow-right { transition: translate 0.2s ease; }
+  .btn:hover .lucide-arrow-right { translate: 4px 0; }
+  .btn:not(:disabled):hover { translate: 0 -2px; }
+
+  /* WhatsApp button: pops in after 2 seconds */
+  .pop-in { animation: pop-in 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) 2s backwards; }
+
+  /* Technology strip: pauses under the pointer */
+  .marquee { animation: marquee 40s linear infinite; }
+  .marquee:hover { animation-play-state: paused !important; }
+  .marquee-fade { mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
 }
 
-@keyframes reveal {
-  from { transform: translateY(28px); }
+/* The header slides up by 6px after scrolling, and its content shrinks to match. Desktop only. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .site-header { transition: transform 0.25s ease, box-shadow 0.3s ease; }
+  .site-header .shrinks { transition: transform 0.25s ease, color 0.15s, box-shadow 0.2s, translate 0.2s; }
+  .js-motion .site-header.is-scrolled { transform: translateY(-6px); }
+  .js-motion .site-header.is-scrolled .shrinks { transform: translateY(3px) scale(0.93); }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.4); }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }

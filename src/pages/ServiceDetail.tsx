@@ -22,7 +22,7 @@ const ServiceDetail = () => {
   return (
     <>
       <PageHero
-        title={`${service.title} in Bhubaneswar — Aspireedge`}
+        title={`${service.title} in Bhubaneswar - Aspireedge`}
         lead={`${service.desc} For businesses in Bhubaneswar, across Odisha and the rest of India.`}
         parents={[{ name: "Technical Services", path: "/services" }]}
         current={service.short}

@@ -56,7 +56,7 @@ export const office = {
   longitude: 85.80033 as Fact<number>,
   /** For search engines. Change hoursText with it. */
   openingHours: ["Mo-Fr 09:00-18:00"] as Fact<string[]>,
-  hoursText: "Monday – Friday, 9:00 AM – 6:00 PM (closed Saturday & Sunday)",
+  hoursText: "Monday - Friday, 9:00 AM - 6:00 PM (closed Saturday & Sunday)",
   googleProfileUrl: todo("Google Business Profile link (Share button on the profile)") as Fact,
   googleReviewUrl: todo("Google review link (Ask for reviews button on the profile)") as Fact,
   mapEmbedUrl: "https://www.google.com/maps?q=20.35401,85.80033&z=17&output=embed" as Fact,
@@ -156,7 +156,7 @@ export const workshop = {
   start: "2027-01-16T15:00:00+05:30",
   end: "2027-01-16T18:00:00+05:30",
   dateText: "Saturday, 16 January 2027",
-  timeText: "3:00–6:00 PM IST",
+  timeText: "3:00-6:00 PM IST",
   venue: "Live on Zoom / Google Meet",
   price: 99,
   /** Until this is filled in, Register buttons open the form on the workshop page. */

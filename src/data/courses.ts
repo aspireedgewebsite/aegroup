@@ -9,6 +9,16 @@ export const courseCategories = [
 ] as const;
 export type CourseCategory = (typeof courseCategories)[number];
 
+/** Tabs on the Courses page. Every course appears in at least one (checked by src/test/seo.test.ts). */
+export const courseTabs: { name: string; has: (c: Course) => boolean }[] = [
+  { name: "All", has: () => true },
+  { name: "AI & Data", has: (c) => c.category === "AI & Data" },
+  { name: "Development", has: (c) => c.category === "Software Development" || c.category === "Cloud & Security" },
+  { name: "Design", has: (c) => ["ui-ux-design", "autocad"].includes(c.slug) },
+  { name: "Business", has: (c) => c.category === "Business" },
+  { name: "Engineering", has: (c) => ["hybrid-electric-vehicle", "internet-of-things", "autocad"].includes(c.slug) },
+];
+
 export interface Course {
   slug: string;
   title: string;

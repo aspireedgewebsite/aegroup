@@ -34,8 +34,8 @@ export const menu: MenuEntry[] = [
     label: "Our Solutions",
     items: [
       { label: "Technical Services", desc: "AI, data, software and web solutions for businesses.", icon: Cpu, to: "/services" },
-      { label: "Learning: Courses", desc: "17 practical courses in AI, data, coding, business and design.", icon: GraduationCap, to: "/courses" },
-      { label: "Learning: Internships", desc: "Real projects with a mentor and a certificate.", icon: BriefcaseBusiness, to: "/internships" },
+      { label: "Aspireedge Learning: Courses", desc: "17 practical courses in AI, data, coding, business and design.", icon: GraduationCap, to: "/courses" },
+      { label: "Aspireedge Learning: Internships", desc: "Real projects with a mentor and a certificate.", icon: BriefcaseBusiness, to: "/internships" },
       {
         label: "Marketing", desc: "Digital marketing and branding to help you grow online.", icon: Megaphone,
         ...(marketing && isUnitLive(marketing) ? { to: marketing.url } : { soon: true }),

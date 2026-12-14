@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Award, Briefcase, Calendar, ExternalLink, GraduationCap, Users } from "lucide-react";
 import FaqList from "@/components/FaqList";
 import HeroVisual from "@/components/HeroVisual";
+import { CardSlider, Counter, HeroMotion, Marquee, Words } from "@/components/HomeMotion";
 import { Byline, CourseCard, LinkCard, Section } from "@/components/PageParts";
 import { FollowUs, TrustSignals } from "@/components/Social";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,17 @@ const internshipHighlights = [
   { icon: Users, title: "Mentorship", desc: "Get guidance from a mentor as you work." },
 ];
 
+const stats: [label: string, value: number][] = [
+  ["Technical services", services.length],
+  ["Courses", courses.length],
+  ["Internships", internships.length],
+  ["Units", units.length],
+];
+
+const technologies = [
+  "Python", "Java", "React", "Node.js", "MongoDB", "SQL", "Power BI", "TensorFlow", "AWS", "Docker", "Figma", "AutoCAD",
+];
+
 const Index = () => (
   <div className="min-h-screen">
     {/* Hero */}
@@ -28,22 +40,23 @@ const Index = () => (
         <div className="absolute -top-4 -left-14 w-[30rem] h-[30rem] soft-glow text-secondary" />
         <div className="absolute -bottom-4 -right-14 w-[36rem] h-[36rem] soft-glow text-accent" />
       </div>
+      <HeroMotion />
       <div className="container mx-auto px-4 relative z-10 pt-24 pb-16 lg:pt-16 lg:pb-0 grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <h1 className="font-heading text-4xl md:text-6xl font-bold text-primary-foreground leading-tight mb-6">
-            Aspireedge — Technology, Learning &amp; Marketing{" "}
-            <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Under One Group</span>
+            <Words text="Aspireedge - Technology, Learning &amp; Marketing" />{" "}
+            <Words text="Under One Group" gradient="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent" />
           </h1>
-          <p className="text-primary-foreground/85 text-xl mb-8 leading-relaxed">
+          <p data-hero-step className="text-primary-foreground/85 text-xl mb-8 leading-relaxed">
             AI, software and web services for businesses, and practical courses and internships for students and professionals.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button asChild variant="hero" size="lg">
+            <Button asChild variant="hero" size="lg" data-hero-step>
               <Link to="/services">
                 See our services <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-            <Button asChild variant="hero-outline" size="lg" className="border-primary-foreground/30 hover:bg-primary-foreground/10">
+            <Button asChild variant="hero-outline" size="lg" data-hero-step className="border-primary-foreground/30 hover:bg-primary-foreground/10">
               <Link to="/courses">Explore courses</Link>
             </Button>
           </div>
@@ -112,19 +125,31 @@ const Index = () => (
       </p>
     </Section>
 
-    <Section title="Technical Services" subtitle="AI, data, software and web solutions for your business needs." muted>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {services.slice(0, 8).map((s) => (
-          <LinkCard key={s.slug} to={`/services/${s.slug}`} icon={s.icon} title={s.title} desc={s.desc} action="View service" />
+    <section aria-label="Aspireedge in numbers" className="bg-background px-4 md:px-8 lg:px-16 pb-20">
+      <dl className="container mx-auto px-0 max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        {stats.map(([label, value]) => (
+          <div key={label} className="flex flex-col-reverse">
+            <dt className="text-muted-foreground">{label}</dt>
+            <dd className="font-heading text-4xl md:text-5xl font-bold text-primary"><Counter value={value} /></dd>
+          </div>
         ))}
-      </div>
-      <div className="text-center mt-10">
-        <Button asChild size="lg">
+      </dl>
+    </section>
+
+    <Section title="Technical Services" subtitle="AI, data, software and web solutions for your business needs." muted>
+      <CardSlider
+        label="Technical services"
+        items={services.slice(0, 8).map((s) => ({
+          key: s.slug,
+          card: <LinkCard to={`/services/${s.slug}`} icon={s.icon} title={s.title} desc={s.desc} action="View service" />,
+        }))}
+      >
+        <Button asChild size="lg" className="px-4 sm:px-8">
           <Link to="/services">
             View all technical services <ArrowRight aria-hidden="true" />
           </Link>
         </Button>
-      </div>
+      </CardSlider>
     </Section>
 
     <Section title="Aspireedge Courses" subtitle="Industry-aligned courses in Bhubaneswar and online.">
@@ -141,6 +166,11 @@ const Index = () => (
         </Button>
       </div>
     </Section>
+
+    <section className="bg-background pb-20 px-4 md:px-8 lg:px-16" aria-label="Technologies we teach">
+      <p className="text-center font-medium text-muted-foreground mb-6">Technologies we teach</p>
+      <Marquee items={technologies} label="Technologies we teach" />
+    </section>
 
     <Section title="Internships & Training" subtitle="Get practical experience with a certificate and placement assistance." muted>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">

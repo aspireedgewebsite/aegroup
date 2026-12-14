@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { posts, publishedPosts } from "@/data/blog";
-import { courses } from "@/data/courses";
+import { courseTabs, courses } from "@/data/courses";
 import { allFaqs, countWords, courseFaqs, serviceFaqs, workshopFaqs } from "@/data/faqs";
 import { industries } from "@/data/industries";
 import { internships } from "@/data/internships";
@@ -49,6 +49,9 @@ describe("content", () => {
     const group = menu.find((m) => m.label === "Industry");
     const inMenu = group && "items" in group ? group.items.map((i) => i.to) : [];
     expect(inMenu).toEqual(industries.map((i) => `/industries/${i.slug}`));
+  });
+  it("puts every course under a tab", () => {
+    expect(courses.filter((c) => !courseTabs.some((t) => t.name !== "All" && t.has(c))).map((c) => c.slug)).toEqual([]);
   });
   it("has a facts entry for every internship", () => {
     expect(Object.keys(internshipFacts).sort()).toEqual(internships.map((i) => i.slug).sort());
