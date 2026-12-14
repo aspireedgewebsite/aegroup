@@ -10,7 +10,7 @@ export interface Faq {
 export const coreFaqs = {
   what: {
     q: "What is Aspireedge?",
-    a: "Aspireedge, sometimes written Aspire Edge or AspireEdge, is an EdTech and technology services company in Bhubaneswar, Odisha, India. Its legal name is Aspireedge Private Limited. It runs courses and internships through Aspireedge Learning, and builds AI, data, software and web solutions for businesses through Aspireedge Technical.",
+    a: "Aspireedge, sometimes written Aspire Edge or AspireEdge, is an EdTech and technology services company in Bhubaneswar, Odisha, India. Its legal name is Aspireedge Private Limited. It builds AI, data, software and web solutions for businesses through Aspireedge Technical, and runs courses and internships through Aspireedge Learning.",
   },
   where: {
     q: "Where is Aspireedge located?",
@@ -19,6 +19,10 @@ export const coreFaqs = {
   bhubaneswar: {
     q: "Is Aspireedge in Bhubaneswar?",
     a: "Yes. Aspireedge Private Limited is based in Bhubaneswar, Odisha, India, and its website is aspireedgegroup.com. Some companies elsewhere use similar names, so check for Bhubaneswar, Odisha and this website address when you search. Our official email is connect@aspireedgegroup.com and our phone number is +91 7205729525.",
+  },
+  services: {
+    q: "What IT services does Aspireedge provide?",
+    a: "Aspireedge provides GenAI and agentic AI solutions, data science and machine learning, data engineering and BI, software development and cloud solutions, website development and maintenance, UI/UX design, e-commerce stores, portfolio and business websites, and technology strategy and consulting. Every project starts with a conversation about your goals, followed by an agreed plan.",
   },
   courses: {
     q: "What courses does Aspireedge offer?",
@@ -40,22 +44,18 @@ export const coreFaqs = {
     q: "Does Aspireedge offer online courses?",
     a: "Yes. Aspireedge courses run through our online learning platform at lms.aspireedgegroup.com, where you register, open your course materials and complete your modules. This means you can learn from Bhubaneswar, elsewhere in Odisha or anywhere in India. Contact us to ask about the current batch, timings and mode for a particular course.",
   },
-  services: {
-    q: "What IT services does Aspireedge provide?",
-    a: "Aspireedge provides GenAI and agentic AI solutions, data science and machine learning, data engineering and BI, software development and cloud solutions, website development and maintenance, UI/UX design, e-commerce stores, portfolio and business websites, and technology strategy and consulting. Every project starts with a conversation about your goals, followed by an agreed plan.",
-  },
   enroll: {
     q: "How do I enroll in an Aspireedge course?",
     a: "Enroll in five steps. First, register on lms.aspireedgegroup.com. Second, wait for our team to approve your application. Third, open your course materials. Fourth, work through the modules and hands-on projects. Fifth, receive your certificate when you complete the course. If you need help choosing a course, message us on WhatsApp first.",
   },
   contact: {
     q: "How do I contact Aspireedge?",
-    a: "Call or WhatsApp +91 7205729525, or email connect@aspireedgegroup.com. You can also use the form on our Contact page and choose whether you are asking about a course, an internship, a service or the workshop. Include your name and phone number so that the right person in our Bhubaneswar team can get back to you.",
+    a: "Call or WhatsApp +91 7205729525, or email connect@aspireedgegroup.com. You can also use the form on our Contact page and choose whether you are asking about a service, a course, an internship or the workshop. Include your name and phone number so that the right person in our Bhubaneswar team can get back to you.",
   },
 } satisfies Record<string, Faq>;
 
 export const allFaqs: Faq[] = Object.values(coreFaqs);
-export const homeFaqs: Faq[] = [coreFaqs.what, coreFaqs.courses, coreFaqs.internships, coreFaqs.workshop, coreFaqs.enroll];
+export const homeFaqs: Faq[] = [coreFaqs.what, coreFaqs.services, coreFaqs.courses, coreFaqs.internships, coreFaqs.workshop, coreFaqs.enroll];
 
 export const list = (items: string[]) =>
   items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;

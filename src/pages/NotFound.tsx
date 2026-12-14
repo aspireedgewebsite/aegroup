@@ -3,12 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 const popular = [
+  { name: "Technical Services", path: "/services" },
   { name: "AI & ML Course", path: "/courses/ai-machine-learning" },
   { name: "Data Science Course", path: "/courses/data-science" },
   { name: "Full Stack Python Course", path: "/courses/full-stack-python" },
   { name: "AI Agent Workshop", path: "/workshops/build-your-first-ai-agent" },
   { name: "Internships", path: "/internships" },
-  { name: "Technical Services", path: "/services" },
 ];
 
 const NotFound = () => (

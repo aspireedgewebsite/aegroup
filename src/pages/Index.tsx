@@ -36,16 +36,16 @@ const Index = () => (
             <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Under One Group</span>
           </h1>
           <p className="text-primary-foreground/85 text-xl mb-8 leading-relaxed">
-            Practical courses and internships for students and professionals, and AI, software and web services for businesses.
+            AI, software and web services for businesses, and practical courses and internships for students and professionals.
           </p>
           <div className="flex flex-wrap gap-4">
             <Button asChild variant="hero" size="lg">
-              <Link to="/courses">
-                Explore courses <ArrowRight aria-hidden="true" />
+              <Link to="/services">
+                See our services <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
             <Button asChild variant="hero-outline" size="lg" className="border-primary-foreground/30 hover:bg-primary-foreground/10">
-              <Link to="/contact">Contact us</Link>
+              <Link to="/courses">Explore courses</Link>
             </Button>
           </div>
         </div>
@@ -113,7 +113,22 @@ const Index = () => (
       </p>
     </Section>
 
-    <Section title="Aspireedge Courses" subtitle="Industry-aligned courses in Bhubaneswar and online." muted>
+    <Section title="Technical Services" subtitle="AI, data, software and web solutions for your business needs." muted>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {services.slice(0, 8).map((s) => (
+          <LinkCard key={s.slug} to={`/services/${s.slug}`} icon={s.icon} title={s.title} desc={s.desc} action="View service" />
+        ))}
+      </div>
+      <div className="text-center mt-10">
+        <Button asChild size="lg">
+          <Link to="/services">
+            View all technical services <ArrowRight aria-hidden="true" />
+          </Link>
+        </Button>
+      </div>
+    </Section>
+
+    <Section title="Aspireedge Courses" subtitle="Industry-aligned courses in Bhubaneswar and online.">
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {courses.slice(0, 8).map((c) => (
           <LinkCard key={c.slug} to={`/courses/${c.slug}`} icon={c.icon} title={c.title} desc={c.desc} action="View course" />
@@ -128,7 +143,7 @@ const Index = () => (
       </div>
     </Section>
 
-    <Section title="Internships & Training" subtitle="Get practical experience with a certificate and placement assistance.">
+    <Section title="Internships & Training" subtitle="Get practical experience with a certificate and placement assistance." muted>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {internshipHighlights.map((item) => (
           <div key={item.title} className="reveal bg-card rounded-xl p-6 card-elevated text-center">
@@ -143,27 +158,12 @@ const Index = () => (
       <ul className="flex flex-wrap justify-center gap-3 mt-10">
         {internships.map((i) => (
           <li key={i.slug}>
-            <Link to={`/internships/${i.slug}`} className="inline-flex items-center h-12 px-5 rounded-full border border-border font-medium hover:border-primary hover:text-primary transition-colors">
+            <Link to={`/internships/${i.slug}`} className="inline-flex items-center h-12 px-5 rounded-full border border-border bg-card font-medium hover:border-primary hover:text-primary transition-colors">
               {i.short} Internship
             </Link>
           </li>
         ))}
       </ul>
-    </Section>
-
-    <Section title="Technical Services" subtitle="AI, data, software and web solutions for your business needs." muted>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {services.slice(0, 8).map((s) => (
-          <LinkCard key={s.slug} to={`/services/${s.slug}`} icon={s.icon} title={s.title} desc={s.desc} action="View service" />
-        ))}
-      </div>
-      <div className="text-center mt-10">
-        <Button asChild size="lg">
-          <Link to="/services">
-            View all technical services <ArrowRight aria-hidden="true" />
-          </Link>
-        </Button>
-      </div>
     </Section>
 
     <TrustSignals />

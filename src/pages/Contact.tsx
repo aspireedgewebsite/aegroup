@@ -45,7 +45,7 @@ const Contact = () => (
   <>
     <PageHero
       title="Contact Aspireedge in Bhubaneswar"
-      lead="Ask about a course, internship, service or the AI workshop. Students, parents and businesses are all welcome."
+      lead="Ask about a service, course, internship or the AI workshop. Businesses, students and parents are all welcome."
       current="Contact"
     >
       <Button asChild variant="hero" size="lg">

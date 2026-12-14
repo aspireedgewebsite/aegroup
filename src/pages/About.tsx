@@ -20,22 +20,22 @@ const About = () => {
     <>
       <PageHero
         title="About Aspireedge"
-        lead="An EdTech and technology services company in Bhubaneswar, Odisha, for learners and businesses."
+        lead="An EdTech and technology services company in Bhubaneswar, Odisha, for businesses and learners."
         current="About"
       >
         <Button asChild variant="hero" size="lg">
-          <Link to="/courses">Explore our courses</Link>
+          <Link to="/services">See our services</Link>
         </Button>
         <Button asChild variant="hero-outline" size="lg">
-          <Link to="/services">See our services</Link>
+          <Link to="/courses">Explore our courses</Link>
         </Button>
       </PageHero>
 
       <Section title="Who We Are" narrow>
         <p className="text-lg text-foreground/90 leading-relaxed text-center">{brand.description}</p>
         <p className="text-muted-foreground leading-relaxed text-center mt-6">
-          We work to close the gap between what people study and what employers and businesses need. Our courses are practical and
-          project-based, and our technical team builds the same kinds of systems for organisations.
+          We work to close the gap between what people study and what employers and businesses need. Our technical team
+          builds systems for organisations, and our courses teach the same kinds of skills through practical projects.
         </p>
         <p className="text-center mt-4">
           <TodoNote of={company.foundingDate} /> <TodoNote of={company.founder} /> <TodoNote of={company.numberOfEmployees} />
@@ -69,13 +69,13 @@ const About = () => {
       <Section title="What We Do" narrow>
         <ul className="space-y-4 text-muted-foreground leading-relaxed">
           <li>
+            <strong className="text-foreground">Aspireedge Technical</strong> provides{" "}
+            <Link to="/services" className="text-primary underline underline-offset-4">AI, data, software and web services</Link>.
+          </li>
+          <li>
             <strong className="text-foreground">Aspireedge Learning</strong> runs our{" "}
             <Link to="/courses" className="text-primary underline underline-offset-4">courses</Link> and{" "}
             <Link to="/internships" className="text-primary underline underline-offset-4">internships</Link>.
-          </li>
-          <li>
-            <strong className="text-foreground">Aspireedge Technical</strong> provides{" "}
-            <Link to="/services" className="text-primary underline underline-offset-4">AI, data, software and web services</Link>.
           </li>
           <li>
             <strong className="text-foreground">Aspireedge Marketing</strong> is coming soon.

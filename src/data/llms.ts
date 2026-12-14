@@ -19,7 +19,7 @@ const facts = () =>
     `Phone and WhatsApp: ${brand.phone}`,
     `Email: ${brand.email}`,
     `Learning platform: ${LMS_URL}`,
-    `Units: Aspireedge Learning (courses and internships), Aspireedge Technical (AI, data, software and web services), Aspireedge Marketing (coming soon)`,
+    `Units: Aspireedge Technical (AI, data, software and web services), Aspireedge Learning (courses and internships), Aspireedge Marketing (coming soon)`,
     `Official profiles: ${Object.values(socials).map(known).filter(Boolean).join(", ")}`,
     `Not the same company as other businesses with similar names. This Aspireedge is in ${brand.city}, ${brand.region}, ${brand.country}.`,
   ]);
@@ -41,14 +41,18 @@ ${event()}
 
 ## Main pages
 
+${link("Technical services", "/services", "AI, data, software and web services for businesses")}
 ${link("Courses", "/courses", `all ${courses.length} courses`)}
 ${link("Internships", "/internships", "internships with real projects, mentorship and a certificate")}
-${link("Technical services", "/services", "AI, data, software and web services for businesses")}
 ${link("AI Agent workshop", workshop.path, `${workshop.dateText}, ₹${workshop.price}`)}
 ${link("Courses in Bhubaneswar", "/bhubaneswar", "local information")}
 ${link("FAQ", "/faq", "answers to common questions")}
 ${link("About", "/about", "who we are")}
 ${link("Contact", "/contact", "phone, WhatsApp, email and enquiry form")}
+
+## Services
+
+${services.map((s) => link(s.title, `/services/${s.slug}`, s.desc)).join("\n")}
 
 ## Courses
 
@@ -57,14 +61,10 @@ ${courses.map((c) => link(c.title, `/courses/${c.slug}`, c.desc)).join("\n")}
 ## Internships
 
 ${internships.map((i) => link(i.title, `/internships/${i.slug}`, i.desc)).join("\n")}
-
-## Services
-
-${services.map((s) => link(s.title, `/services/${s.slug}`, s.desc)).join("\n")}
 ${publishedPosts.length ? `\n## Guides\n\n${publishedPosts.map((p) => link(p.title, `/blog/${p.slug}`, p.description)).join("\n")}\n` : ""}
 ## More detail
 
-${link("Full text", "/llms-full.txt", "complete course, internship, service and FAQ text")}
+${link("Full text", "/llms-full.txt", "complete service, course, internship and FAQ text")}
 `;
 
 export const llmsFullTxt = () => `# ${brand.name}: full information
@@ -78,6 +78,31 @@ ${facts()}
 ## Upcoming event
 
 ${event()}
+
+# Services
+
+How projects run:
+${serviceProcess.map((s, i) => `${i + 1}. ${s.title}: ${s.desc}`).join("\n")}
+
+${services
+  .map(
+    (s) => `## ${s.title}
+
+URL: ${SITE_URL}/services/${s.slug}
+
+${s.desc}
+
+Problem: ${s.problem}
+
+Solution: ${s.solution}
+
+Typical deliverables:
+${bullets(s.deliverables)}
+
+${s.faq[0]}
+${s.faq[1]}`,
+  )
+  .join("\n\n")}
 
 ## How to enroll
 
@@ -127,31 +152,6 @@ What you will do:
 ${bullets(i.tasks)}
 
 Skills: ${i.skills.join(", ")}`,
-  )
-  .join("\n\n")}
-
-# Services
-
-How projects run:
-${serviceProcess.map((s, i) => `${i + 1}. ${s.title}: ${s.desc}`).join("\n")}
-
-${services
-  .map(
-    (s) => `## ${s.title}
-
-URL: ${SITE_URL}/services/${s.slug}
-
-${s.desc}
-
-Problem: ${s.problem}
-
-Solution: ${s.solution}
-
-Typical deliverables:
-${bullets(s.deliverables)}
-
-${s.faq[0]}
-${s.faq[1]}`,
   )
   .join("\n\n")}
 

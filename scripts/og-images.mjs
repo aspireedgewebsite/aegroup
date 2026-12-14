@@ -21,7 +21,7 @@ export const writeOgImages = async (pages, ogImage, dist) => {
   const logo = `data:image/png;base64,${white.toString("base64")}`;
 
   for (const page of pages) {
-    const label = page.parents?.[0]?.name ?? (page.path === "/" ? "Courses, internships and IT services" : "Aspireedge Group");
+    const label = page.parents?.[0]?.name ?? (page.path === "/" ? "IT services, courses and internships" : "Aspireedge Group");
     const svg = await satori(
       el("div", {
         width: 1200, height: 630, flexDirection: "column", justifyContent: "space-between", padding: "70px 80px 60px",

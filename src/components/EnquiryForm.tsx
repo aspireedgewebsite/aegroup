@@ -10,7 +10,7 @@ import { track } from "@/lib/analytics";
 /** Free key from web3forms.com. Without it, the form opens WhatsApp with the message filled in. */
 const FORM_KEY: string | undefined = import.meta.env.VITE_FORM_KEY;
 
-const interests = { course: "A course", internship: "An internship", service: "A service for my business", workshop: "The AI Agent workshop" };
+const interests = { service: "A service for my business", course: "A course", internship: "An internship", workshop: "The AI Agent workshop" };
 export type Interest = keyof typeof interests;
 
 interface EnquiryFormProps {

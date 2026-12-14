@@ -9,9 +9,9 @@ import { SHOW_BLOG, SHOW_VIDEOS } from "@/lib/links";
 
 const quickLinks = [
   { label: "About Aspireedge", to: "/about" },
+  { label: "Technical services", to: "/services" },
   { label: "All courses", to: "/courses" },
   { label: "Internships", to: "/internships" },
-  { label: "Technical services", to: "/services" },
   { label: "AI Agent workshop", to: workshop.path },
   { label: "Courses in Bhubaneswar", to: "/bhubaneswar" },
   ...(SHOW_BLOG ? [{ label: "Blog", to: "/blog" }] : []),
@@ -47,7 +47,7 @@ const Footer = () => {
               <Logo alt="" className="h-10 w-auto brightness-0 invert" />
             </Link>
             <p className="text-primary-foreground/80 leading-relaxed mt-5 max-w-xs">
-              Courses, internships and technology services from Bhubaneswar, Odisha.
+              Technology services, courses and internships from Bhubaneswar, Odisha.
             </p>
             <ul className="flex flex-wrap gap-3 mt-6">
               {socialProfiles.map((s) => (

@@ -132,10 +132,13 @@ export const pages: PageSeo[] = [
     // Requested wording. Longer than 60 characters, so Google may shorten the end.
     title: "Aspireedge | AI & Tech Courses, Internships & IT Services in Bhubaneswar",
     description:
-      "Aspireedge in Bhubaneswar, Odisha offers AI and tech courses, internships with certificates, and AI, data, software and web services for businesses.",
+      "Aspireedge in Bhubaneswar, Odisha offers AI, data, software and web services for businesses, AI and tech courses, and internships with certificates.",
     ogTitle: "Technology, Learning & Marketing Under One Group",
     faqs: homeFaqs,
-    schema: () => [itemList("Aspireedge courses", courses.slice(0, 8).map((c) => ({ name: c.short, path: `/courses/${c.slug}` })))],
+    schema: () => [
+      itemList("Aspireedge technical services", services.slice(0, 8).map((s) => ({ name: s.title, path: `/services/${s.slug}` }))),
+      itemList("Aspireedge courses", courses.slice(0, 8).map((c) => ({ name: c.short, path: `/courses/${c.slug}` }))),
+    ],
   },
   {
     ...base, path: "/about", name: "About", component: "About",
@@ -233,9 +236,9 @@ export const pages: PageSeo[] = [
   },
   {
     ...base, path: "/faq", name: "FAQ", component: "FaqPage",
-    title: "Aspireedge FAQ | Courses, Internships, Fees & Services",
+    title: "Aspireedge FAQ | Services, Courses, Internships & Fees",
     description:
-      "Answers to common questions about Aspireedge in Bhubaneswar: courses, internships and certificates, the AI Agent workshop, IT services and how to enroll.",
+      "Answers to common questions about Aspireedge in Bhubaneswar: IT services, courses, internships and certificates, the AI Agent workshop and how to enroll.",
     ogTitle: "Questions about Aspireedge, answered",
     faqs: allFaqs,
     schema: () => [enrollHowTo()],
@@ -244,7 +247,7 @@ export const pages: PageSeo[] = [
     ...base, path: "/contact", name: "Contact", component: "Contact",
     title: "Contact Aspireedge | Call or WhatsApp, Bhubaneswar",
     description:
-      "Contact Aspireedge in Bhubaneswar, Odisha about courses, internships, IT services or the AI workshop. Call or WhatsApp +91 7205729525, or send a message.",
+      "Contact Aspireedge in Bhubaneswar, Odisha about IT services, courses, internships or the AI workshop. Call or WhatsApp +91 7205729525, or send a message.",
     ogTitle: "Contact Aspireedge",
     faqs: [coreFaqs.contact, coreFaqs.where],
   },
@@ -279,7 +282,7 @@ export const pages: PageSeo[] = [
     ...base, path: "/terms", name: "Terms & Conditions", component: "Terms",
     title: "Terms & Conditions | Aspireedge Private Limited, Odisha",
     description:
-      "The terms that apply when you use aspireedgegroup.com, operated by Aspireedge Private Limited, Bhubaneswar, Odisha, India, including courses and services.",
+      "The terms that apply when you use aspireedgegroup.com, operated by Aspireedge Private Limited, Bhubaneswar, Odisha, India, including services and courses.",
     ogTitle: "Terms & Conditions",
   },
   {

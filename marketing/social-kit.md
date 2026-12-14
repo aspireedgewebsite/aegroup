@@ -8,28 +8,30 @@ Use the same name everywhere: **Aspireedge**. Set the location to Bhubaneswar, O
 
 <!-- limit:150 -->
 > Aspireedge | Bhubaneswar, Odisha, India
-> AI & tech courses, internships and IT services
+> IT services, AI & tech courses, internships
 > Workshops, projects, certificates
 > Start here:
 
 **X** (limit 160)
 
 <!-- limit:160 -->
-> Aspireedge, Bhubaneswar, Odisha, India. AI and tech courses, internships with certificates, and AI, software and web services for businesses.
+> Aspireedge, Bhubaneswar, Odisha, India. AI, software and web services for businesses. AI and tech courses. Internships with certificates.
 
 **Facebook intro** (limit 101)
 
 <!-- limit:101 -->
-> Aspireedge, Bhubaneswar, Odisha, India. AI & tech courses, internships and IT services.
+> Aspireedge, Bhubaneswar, Odisha, India. IT services, AI & tech courses and internships.
 
 **LinkedIn tagline** (limit 120)
 
 <!-- limit:120 -->
-> AI & tech courses, internships and IT services | Bhubaneswar, Odisha, India
+> IT services, AI & tech courses and internships | Bhubaneswar, Odisha, India
 
 **LinkedIn About, Facebook About and YouTube**
 
 > Aspireedge (Aspireedge Private Limited) is an EdTech and technology services company based in Bhubaneswar, Odisha, India. It offers industry-aligned courses, internships with certification and placement assistance, and AI, data, software and web development services for businesses.
+
+**Order.** When you list what we do, always write Technical first, then Learning, then Marketing.
 
 ## Links
 
