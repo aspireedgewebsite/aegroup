@@ -27,7 +27,55 @@ export const whenIdle = (task: () => void) => {
   };
 };
 
-const REVEAL = "h2, h3, p, .reveal, .card-elevated, details, dl, table, form, address";
+/**
+ * Letters light up in a random order. `from` is how visible they are at the start.
+ * The text is cut into letters only while it moves, and then the original text is put back.
+ */
+export const revealLetters = (el: HTMLElement, from = 0) => {
+  const texts: Text[] = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) if (walker.currentNode.textContent?.trim()) texts.push(walker.currentNode as Text);
+  const count = texts.reduce((n, t) => n + t.data.length, 0);
+  if (!count || count > 120) return;
+  const spread = Math.min(700, count * 26);
+  const named = el.hasAttribute("aria-label");
+  if (!named) el.setAttribute("aria-label", el.textContent!.replace(/\s+/g, " ").trim());
+  let place = 0;
+  const pieces = texts.map((text) => {
+    const letters = [...text.data].map((char) => {
+      place++;
+      if (!char.trim()) return document.createTextNode(char);
+      const span = document.createElement("span");
+      span.textContent = char;
+      span.animate([{ opacity: from }, { opacity: 1 }], {
+        duration: 380, easing: "ease-out", fill: "backwards",
+        delay: (place / count) * spread * 0.5 + Math.random() * spread * 0.5,
+      });
+      return span;
+    });
+    text.replaceWith(...letters);
+    return { text, letters };
+  });
+  setTimeout(() => {
+    for (const { text, letters } of pieces) {
+      letters[0].before(text);
+      letters.forEach((l) => l.remove());
+    }
+    if (!named) el.removeAttribute("aria-label");
+  }, spread + 420);
+};
+
+/** Line icons draw themselves. */
+const drawIcons = (box: Element, delay: number) =>
+  box.querySelectorAll<SVGGeometryElement>(".brand-gradient > svg *").forEach((shape) => {
+    const length = shape.getTotalLength?.();
+    if (length)
+      shape.animate([{ strokeDasharray: `${length}`, strokeDashoffset: length }, { strokeDasharray: `${length}`, strokeDashoffset: 0 }], {
+        duration: 900, delay: delay + 150, easing: "ease-in-out", fill: "backwards",
+      });
+  });
+
+const REVEAL = "h2, h3, p, .reveal, .card-elevated, details, dl, table, form, address, .heading-line";
 
 /** Headings, text and cards below the screen fade in and rise once, when they are scrolled to. */
 export const startReveal = (main: HTMLElement) => {
@@ -55,10 +103,22 @@ export const startReveal = (main: HTMLElement) => {
         target.classList.remove("motion-wait");
         const n = order.get(target.parentElement) ?? 0;
         order.set(target.parentElement, n + 1);
-        target.animate(
-          [{ opacity: 0, transform: `translateY(${phone ? 12 : 20}px)` }, { opacity: 1, transform: "none" }],
-          { duration: phone ? 350 : 550, delay: Math.min(n, 8) * (phone ? 50 : 80), easing: EASE, fill: "backwards" },
-        );
+        if (target.matches("h2")) {
+          revealLetters(target as HTMLElement);
+          continue;
+        }
+        if (target.matches(".heading-line")) {
+          target.animate([{ transform: "scaleX(0)" }, { transform: "none" }], { duration: 700, delay: 200, easing: EASE, fill: "backwards" });
+          continue;
+        }
+        // Cards come from further below than text
+        const card = target.matches(".reveal, .card-elevated");
+        const distance = card ? (phone ? 28 : 64) : phone ? 12 : 20;
+        const delay = Math.min(n, 8) * (phone ? 50 : 90);
+        target.animate([{ opacity: 0, transform: `translateY(${distance}px)` }, { opacity: 1, transform: "none" }], {
+          duration: card ? (phone ? 500 : 800) : phone ? 350 : 550, delay, easing: EASE, fill: "backwards",
+        });
+        if (card) drawIcons(target, delay);
       }
     },
     { rootMargin: "0px 0px -6% 0px" },

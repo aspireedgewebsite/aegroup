@@ -1,16 +1,15 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowRight, CheckCircle, Eye, FileCheck, MessageSquare, Users } from "lucide-react";
+import { ArrowRight, CheckCircle } from "lucide-react";
 import EnquiryForm from "@/components/EnquiryForm";
 import { IndustryPhoto, ReadyToWork } from "@/components/IndustryParts";
 import { Byline, LinkCard, PageHero, Section, Steps } from "@/components/PageParts";
+import { PhotoWithSoftware, WhyPanel } from "@/components/Showcase";
 import { ShareButtons } from "@/components/Social";
 import { Button } from "@/components/ui/button";
-import { findIndustry, industries, whyAspireedge } from "@/data/industries";
+import { findIndustry, industries } from "@/data/industries";
 import { findService, serviceProcess } from "@/data/services";
 import { whatsappUrl } from "@/lib/links";
 import NotFound from "./NotFound";
-
-const whyIcons = [Users, FileCheck, Eye, MessageSquare];
 
 const IndustryDetail = () => {
   const industry = findIndustry(useParams().slug);
@@ -38,7 +37,9 @@ const IndustryDetail = () => {
 
       <Section>
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <IndustryPhoto industry={industry} priority className="rounded-2xl shadow-lg" />
+          <PhotoWithSoftware industry={industry}>
+            <IndustryPhoto industry={industry} priority />
+          </PhotoWithSoftware>
           <div>
             <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">Aspireedge for {industry.name}</h2>
             <p className="text-lg text-muted-foreground leading-relaxed">{industry.answer}</p>
@@ -89,22 +90,7 @@ const IndustryDetail = () => {
         </div>
       </Section>
 
-      <Section title="Why Aspireedge">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {whyAspireedge.map(([title, text], i) => {
-            const Icon = whyIcons[i];
-            return (
-              <div key={title} className="reveal bg-card rounded-xl p-6 card-elevated">
-                <span className="w-12 h-12 rounded-lg brand-gradient shadow-md flex items-center justify-center mb-4">
-                  <Icon className="text-white" size={24} aria-hidden="true" />
-                </span>
-                <h3 className="font-heading font-semibold text-lg mb-2">{title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{text}</p>
-              </div>
-            );
-          })}
-        </div>
-      </Section>
+      <WhyPanel />
 
       <Section title="How We Work" muted>
         <Steps steps={serviceProcess} />

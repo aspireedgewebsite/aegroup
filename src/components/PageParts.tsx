@@ -2,6 +2,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle, ChevronRight, type LucideIcon } from "lucide-react";
+import { HeroIntro, Waves } from "@/components/HeroParts";
 import SectionHeading from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
 import type { Course } from "@/data/courses";
@@ -49,8 +50,10 @@ interface PageHeroProps {
 
 /** Blue banner at the top of every inner page: breadcrumbs, the page's only H1, a summary and the main buttons. */
 export const PageHero = ({ title, lead, parents, current, interest, children }: PageHeroProps) => (
-  <section className="hero-gradient px-4 md:px-8 lg:px-16 pt-24 pb-14 md:pb-16" data-interest={interest}>
-    <div className="container mx-auto text-center px-0">
+  <section className="page-top hero-gradient relative overflow-hidden px-4 md:px-8 lg:px-16 pt-24 pb-24 md:pb-28" data-interest={interest}>
+    <Waves />
+    <div className="container relative mx-auto text-center px-0">
+      <HeroIntro />
       <Breadcrumbs parents={parents} current={current} />
       <h1 className="font-heading text-4xl md:text-5xl font-bold text-primary-foreground mb-4 max-w-4xl mx-auto">{title}</h1>
       <p className="text-primary-foreground/85 text-lg max-w-2xl mx-auto">{lead}</p>
@@ -69,7 +72,7 @@ interface SectionProps {
 }
 
 export const Section = ({ title, subtitle, muted, narrow, id, children }: SectionProps) => (
-  <section id={id} className={`section-padding scroll-mt-16 ${muted ? "bg-muted" : "bg-background"}`}>
+  <section id={id} className={`sheet section-padding scroll-mt-16 ${muted ? "bg-muted" : "bg-background"}`}>
     <div className={`container mx-auto px-0 ${narrow ? "max-w-3xl" : ""}`}>
       {title && <SectionHeading title={title} subtitle={subtitle} />}
       {children}
@@ -220,7 +223,7 @@ export const PersonCards = ({ people }: { people: Trainer[] }) => (
 );
 
 export const Byline = ({ updated = CONTENT_UPDATED }: { updated?: string }) => (
-  <p className="text-muted-foreground text-center py-6 px-4 border-t border-border">
+  <p className="text-muted-foreground text-center pt-6 pb-16 px-4 border-t border-border">
     Written by the{" "}
     <Link to="/about#trainers" className="text-primary underline underline-offset-4">
       Aspireedge team

@@ -67,7 +67,7 @@ export const ShareButtons = ({ title }: { title: string }) => {
 export const FollowUs = () => {
   const reels = known(trust.instagramReels);
   return (
-    <section className="section-padding bg-muted">
+    <section className="sheet section-padding bg-muted">
       <div className="container mx-auto px-0 text-center">
         <SectionHeading title="Follow Aspireedge" subtitle="Short lessons, workshop news and student projects." />
         <TodoNote of={trust.instagramReels} />
@@ -132,7 +132,7 @@ export const PageVideos = () => {
   const list = videosFor(pathname);
   if (!list.length) return null;
   return (
-    <section className="section-padding bg-background">
+    <section className="sheet section-padding bg-background">
       <div className="container mx-auto max-w-3xl px-0 space-y-10">
         {list.map((v) => (
           <div key={v.slug}>
@@ -157,7 +157,7 @@ export const TrustSignals = () => {
     : [];
   if (!quotes.length && !certificate && !screenshots.length && !partners.length && !missing.length) return null;
   return (
-    <section className="section-padding bg-background">
+    <section className="sheet section-padding bg-background">
       <div className="container mx-auto px-0">
         <SectionHeading title="From Our Learners and Partners" />
         {missing.map((m) => (

@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Award, Briefcase, Calendar, ExternalLink, GraduationCap, Users } from "lucide-react";
 import FaqList from "@/components/FaqList";
+import { HeroIntro, Waves } from "@/components/HeroParts";
 import HeroVisual from "@/components/HeroVisual";
-import { CardSlider, Counter, HeroMotion, Marquee } from "@/components/HomeMotion";
+import { CardSlider, Counter, Marquee } from "@/components/HomeMotion";
 import { Byline, CourseCard, LinkCard, Section } from "@/components/PageParts";
+import { IndustryShowcase, WhyPanel } from "@/components/Showcase";
 import { FollowUs, TrustSignals } from "@/components/Social";
 import { Button } from "@/components/ui/button";
 import { courses } from "@/data/courses";
@@ -35,59 +37,60 @@ const technologies = [
 const Index = () => (
   <div className="min-h-screen">
     {/* Hero */}
-    <section className="hero-gradient min-h-screen flex items-center relative overflow-hidden">
+    <section className="page-top hero-gradient min-h-screen flex flex-col justify-center relative overflow-hidden pt-24 pb-20 lg:pt-20">
       <div className="absolute inset-0 opacity-10" aria-hidden="true">
         <div className="absolute -top-4 -left-14 w-[30rem] h-[30rem] soft-glow text-secondary" />
         <div className="absolute -bottom-4 -right-14 w-[36rem] h-[36rem] soft-glow text-accent" />
       </div>
-      <HeroMotion />
-      <div className="container mx-auto px-4 relative z-10 pt-24 pb-16 lg:pt-16 lg:pb-0 grid lg:grid-cols-2 gap-12 items-center">
+      <Waves />
+      <div className="container mx-auto px-4 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
         <div>
+          <HeroIntro />
           <h1 className="font-heading font-bold text-primary-foreground leading-tight mb-6">
-            <span data-line className="block text-5xl md:text-7xl mb-2">
+            <span className="block text-5xl md:text-7xl mb-2">
               Aspireedge <span className="text-accent">-</span>
             </span>{" "}
-            <span data-line className="block text-3xl md:text-5xl lg:text-4xl xl:text-5xl xl:leading-tight">
-              <span className="hero-word">Technology</span>, <span className="hero-word">Learning</span>
+            <span className="block text-3xl md:text-5xl lg:text-4xl xl:text-5xl xl:leading-tight">
+              <span className="hero-word">Technology</span>, <span className="hero-word hero-word-2">Learning</span>
             </span>{" "}
-            <span data-line className="block text-3xl md:text-5xl lg:text-4xl xl:text-5xl xl:leading-tight">
-              &amp; <span className="hero-word">Marketing</span>
+            <span className="block text-3xl md:text-5xl lg:text-4xl xl:text-5xl xl:leading-tight">
+              &amp; <span className="hero-word hero-word-3">Marketing</span>
             </span>{" "}
-            <span data-line className="block text-3xl md:text-5xl lg:text-4xl xl:text-5xl xl:leading-tight mt-2">
+            <span className="block text-3xl md:text-5xl lg:text-4xl xl:text-5xl xl:leading-tight mt-2">
               <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Under One Group</span>
             </span>
           </h1>
-          <p data-hero-step className="text-primary-foreground/85 text-xl mb-8 leading-relaxed">
+          <p className="text-primary-foreground/85 text-xl mb-8 leading-relaxed">
             AI, software and web services for businesses, and practical courses and internships for students and professionals.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button asChild variant="hero" size="lg" data-hero-step>
+            <Button asChild variant="hero" size="lg">
               <Link to="/services">
                 See our services <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-            <Button asChild variant="hero-outline" size="lg" data-hero-step className="border-primary-foreground/30 hover:bg-primary-foreground/10">
+            <Button asChild variant="hero-outline" size="lg" className="border-primary-foreground/30 hover:bg-primary-foreground/10">
               <Link to="/courses">Explore courses</Link>
             </Button>
           </div>
         </div>
         <HeroVisual />
       </div>
-    </section>
 
-    {/* Workshop banner */}
-    <section className="bg-navy text-primary-foreground px-4 py-10" aria-label="Upcoming workshop">
-      <div className="container mx-auto px-0 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-        <div>
-          <h2 className="font-heading text-2xl font-bold mb-2">Live workshop: {workshop.title}</h2>
-          <p className="flex items-center justify-center md:justify-start gap-2 text-primary-foreground/85">
-            <Calendar size={18} aria-hidden="true" className="shrink-0" />
-            {workshop.dateText}, {workshop.timeText}. Only ₹{workshop.price}.
-          </p>
+      {/* Workshop, on a glass strip over the waves */}
+      <div className="container mx-auto px-4 relative z-10 mt-10 lg:mt-6">
+        <div className="rounded-2xl border border-white/20 bg-white/10 lg:backdrop-blur-md text-primary-foreground px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+          <div>
+            <h2 className="font-heading text-xl md:text-2xl font-bold mb-1">Live workshop: {workshop.title}</h2>
+            <p className="flex items-center justify-center md:justify-start gap-2 text-primary-foreground/90">
+              <Calendar size={18} aria-hidden="true" className="shrink-0" />
+              {workshop.dateText}, {workshop.timeText}. Only ₹{workshop.price}.
+            </p>
+          </div>
+          <Button asChild variant="accent" size="lg" className="shrink-0">
+            <Link to={workshop.path}>See the workshop</Link>
+          </Button>
         </div>
-        <Button asChild variant="accent" size="lg" className="shrink-0">
-          <Link to={workshop.path}>See the workshop</Link>
-        </Button>
       </div>
     </section>
 
@@ -135,7 +138,7 @@ const Index = () => (
       </p>
     </Section>
 
-    <section aria-label="Aspireedge in numbers" className="bg-background px-4 md:px-8 lg:px-16 pb-20">
+    <section aria-label="Aspireedge in numbers" className="bg-background px-4 md:px-8 lg:px-16 pb-28">
       <dl className="container mx-auto px-0 max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
         {stats.map(([label, value]) => (
           <div key={label} className="flex flex-col-reverse">
@@ -162,6 +165,10 @@ const Index = () => (
       </CardSlider>
     </Section>
 
+    <IndustryShowcase />
+
+    <WhyPanel />
+
     <Section title="Aspireedge Courses" subtitle="Industry-aligned courses in Bhubaneswar and online.">
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {courses.slice(0, 8).map((c) => (
@@ -177,7 +184,7 @@ const Index = () => (
       </div>
     </Section>
 
-    <section className="bg-background pb-20 px-4 md:px-8 lg:px-16" aria-label="Technologies we teach">
+    <section className="bg-background pb-28 px-4 md:px-8 lg:px-16" aria-label="Technologies we teach">
       <p className="text-center font-medium text-muted-foreground mb-6">Technologies we teach</p>
       <Marquee items={technologies} label="Technologies we teach" />
     </section>
@@ -216,10 +223,11 @@ const Index = () => (
 
     <FollowUs />
 
-    <section className="hero-gradient px-4 py-16 text-center">
-      <h2 className="font-heading text-3xl font-bold text-primary-foreground mb-4">Ready to start?</h2>
-      <p className="text-primary-foreground/85 text-lg mb-8">Register on our learning platform, or ask us which course suits you.</p>
-      <div className="flex flex-wrap justify-center gap-4">
+    <section data-no-reveal className="sheet hero-gradient relative overflow-hidden px-4 pt-20 pb-28 text-center">
+      <Waves />
+      <h2 className="relative font-heading text-3xl font-bold text-primary-foreground mb-4">Ready to start?</h2>
+      <p className="relative text-primary-foreground/85 text-lg mb-8">Register on our learning platform, or ask us which course suits you.</p>
+      <div className="relative flex flex-wrap justify-center gap-4">
         <Button asChild variant="hero" size="lg">
           <a {...lmsLinkProps} data-track="enroll_click" data-label="Homepage">Enroll now</a>
         </Button>

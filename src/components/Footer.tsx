@@ -33,7 +33,7 @@ const linkClass =
 
 const Footer = () => {
   return (
-    <footer className="relative bg-deep text-primary-foreground overflow-hidden pb-16 md:pb-0">
+    <footer className="sheet bg-deep text-primary-foreground overflow-hidden pb-16 md:pb-0">
       {/* Brand gradient line on top */}
       <div className="h-1 brand-gradient" aria-hidden="true" />
       {/* Soft background glows */}

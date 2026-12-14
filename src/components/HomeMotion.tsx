@@ -1,52 +1,8 @@
 /** Moving parts used on the homepage only. */
-import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { EASE, isPhone, motionOff, whenIdle } from "@/lib/motion";
-
-const HeroNetwork = lazy(() => import("./HeroNetwork"));
-
-/**
- * Put inside the hero. Adds the dot network on larger screens and slides the hero text up, line by line.
- * Everything is visible from the first paint, so this only moves text and never hides it.
- */
-export const HeroMotion = () => {
-  const marker = useRef<HTMLSpanElement>(null);
-  const [network, setNetwork] = useState(false);
-
-  useEffect(
-    () =>
-      whenIdle(() => {
-        if (motionOff()) return;
-        const hero = marker.current?.parentElement;
-        const lines = [...(hero?.querySelectorAll<HTMLElement>("h1 [data-line]") ?? [])];
-        const rest = [...(hero?.querySelectorAll<HTMLElement>("[data-hero-step]") ?? [])];
-        const phone = isPhone();
-        const slide = (el: HTMLElement, step: number) =>
-          el.animate([{ transform: `translateY(${phone ? 8 : 18}px)` }, { transform: "none" }], {
-            duration: phone ? 350 : 600, delay: step * (phone ? 40 : 90), easing: EASE, fill: "backwards",
-          });
-        // Someone who has already scrolled down should not see the text jump
-        if (window.scrollY < 100) {
-          lines.forEach(slide);
-          rest.forEach((el, i) => slide(el, lines.length + i));
-        }
-        if (!phone) setNetwork(true);
-      }),
-    [],
-  );
-
-  return (
-    <>
-      <span ref={marker} hidden />
-      {network && (
-        <Suspense fallback={null}>
-          <HeroNetwork />
-        </Suspense>
-      )}
-    </>
-  );
-};
+import { isPhone, motionOff } from "@/lib/motion";
 
 /** Cards in a row that can be swiped, scrolled or moved with the arrow buttons. `children` sits between the arrows. */
 export const CardSlider = ({ label, items, children }: { label: string; items: { key: string; card: ReactNode }[]; children?: ReactNode }) => {

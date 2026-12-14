@@ -21,6 +21,16 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  /* Sections are sheets with rounded tops. Each one lies over the end of the section before it. */
+  .sheet {
+    position: relative;
+    margin-top: -2.5rem;
+    border-radius: 2.5rem 2.5rem 0 0;
+  }
+  :where(main .sheet ~ :not(.sheet)) { position: relative; background-color: hsl(var(--background)); }
+}
+
 @layer base {
   :root {
     /* Aspireedge brand palette (see "Aspireedge colour code" guidelines)
@@ -114,7 +124,7 @@
   }
 
   .section-padding {
-    @apply py-20 px-4 md:px-8 lg:px-16;
+    @apply pt-20 pb-28 px-4 md:px-8 lg:px-16;
   }
 
   /* Long text: legal pages and blog posts */
@@ -207,14 +217,45 @@
   /* Hero: an underline moves across Technology, Learning and Marketing in turn. Larger screens only. */
   @media (min-width: 1024px) {
     .js-motion .hero-word::after { animation: hero-word 6s ease-in-out infinite; }
-    .js-motion span + .hero-word::after { animation-delay: 2s; }
-    .js-motion [data-line] + [data-line] + [data-line] .hero-word::after { animation-delay: 4s; }
+    .js-motion .hero-word-2::after { animation-delay: 2s; }
+    .js-motion .hero-word-3::after { animation-delay: 4s; }
   }
 
   /* Technology strip: pauses under the pointer */
   .marquee { animation: marquee 40s linear infinite; }
   .marquee:hover { animation-play-state: paused !important; }
   .marquee-fade { mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+}
+
+/* A soft light behind the main buttons */
+.btn-glow { position: relative; isolation: isolate; }
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  z-index: -2;
+  border-radius: 20px;
+  background: radial-gradient(closest-side, hsl(var(--accent) / 0.8), transparent);
+  opacity: 0.5;
+}
+.btn-glow::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: inherit; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .burst-light { transform-origin: 390px 210px; animation: burst-light 3.5s ease-in-out infinite; }
+  .software-card { animation: card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .software-card .software-bar { transform-origin: left; animation: grow-x 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .software-card .software-column { transform-origin: bottom; animation: grow-y 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  @media (min-width: 1024px) {
+    .btn-glow::before { animation: btn-glow 3s ease-in-out infinite; }
+  }
+
+  /* Tied to scrolling: a section falls behind while the next sheet slides over it, and floating cards drift.
+     In browsers without this feature they stand still. */
+  @supports (animation-timeline: view()) {
+    main .sheet, .page-top { animation: fall-behind linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .page-top { --fall: 9rem; }
+    .drift { animation: drift linear both; animation-timeline: view(); }
+  }
 }
 
 /* The header slides up by 6px after scrolling, and its content shrinks to match. Desktop only. */
@@ -225,6 +266,28 @@
   .js-motion .site-header.is-scrolled .shrinks { transform: translateY(3px) scale(0.93); }
 }
 
+@keyframes fall-behind {
+  to { transform: translateY(var(--fall, 6rem)); }
+}
+@keyframes drift {
+  from { transform: translateY(40px); }
+  to { transform: translateY(-40px); }
+}
+@keyframes burst-light {
+  50% { transform: scale(1.25); }
+}
+@keyframes btn-glow {
+  50% { opacity: 1; }
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(30px); }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+}
+@keyframes grow-y {
+  from { transform: scaleY(0); }
+}
 @keyframes pop-in {
   from { opacity: 0; transform: scale(0.4); }
 }
