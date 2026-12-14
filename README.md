@@ -1,73 +1,48 @@
-# Welcome to your Lovable project
+# Aspireedge Group website
 
-## Project info
+The site at https://aspireedgegroup.com. React, TypeScript, Vite and Tailwind. Every page is turned into plain HTML at build time, so search engines and AI tools can read it without running JavaScript.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Vercel publishes every push to `main`.
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Run it
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm ci
+npm run dev      # development, with yellow TODO labels for missing facts
+npm run build    # full build into dist/
+npm run serve    # serve dist/ with the same redirects and headers as Vercel
+npm test
+npm run lint
+npm run check    # after a build: checks every page and rewrites reports/seo-final-report.md
+npm run check -- --external    # also checks links to other sites
 ```
 
-**Edit a file directly in GitHub**
+## Change content
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| To change | Edit |
+|---|---|
+| Address, fees, durations, trainers, testimonials, social links | `src/data/site-facts.ts` |
+| Courses, internships, services, questions | `src/data/courses.ts`, `internships.ts`, `services.ts`, `faqs.ts` |
+| Page titles and descriptions | `src/data/seo.ts` |
+| "Last updated" date | `CONTENT_UPDATED` in `src/lib/links.ts` |
+| Videos | `src/data/videos.ts` |
 
-**Use GitHub Codespaces**
+Facts we don't have yet are marked `todo("...")`. Replace the whole `todo(...)` with the real value and it appears on the site, in the structured data and in `llms.txt`. Visitors never see a TODO. `reports/todo.md` lists what is left. Never put in guesses or sample reviews.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Publish a blog post
 
-## What technologies are used for this project?
+1. Finish the Markdown file in `content/blog/` and remove every TODO.
+2. Change `draft: true` to `draft: false` and set the date.
+3. Set `SHOW_BLOG` to `true` in `src/lib/links.ts` for the first post.
 
-This project is built with:
+Until then, drafts are hidden from search engines and are not linked from the site.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Settings
 
-## How can I deploy this project?
+Copy `.env.example` to `.env`, or add the values in Vercel under Settings > Environment Variables and redeploy: contact form key, Google Analytics and Clarity. Without a form key, the forms open WhatsApp with the message filled in.
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## After a deployment
 
-## Can I connect a custom domain to my Lovable project?
+`npm run indexnow` tells Bing and Yandex which pages changed.
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Marketing documents are in `marketing/`, reports in `reports/`.
