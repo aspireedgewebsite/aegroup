@@ -49,10 +49,8 @@ export interface Person {
 
 export const company = {
   foundingDate: "2025-08-13" as Fact,
-  founder: {
-    name: "Abhilash Prasad Sahoo", role: "Founder",
-    linkedin: "https://www.linkedin.com/in/abhilash-prasad-sahoo-98aa67247",
-  } as Fact<Person>,
+  /** Hidden for now at the owner's request. To publish, write { name, role, linkedin } here. */
+  founder: todo("Leadership: name, role and LinkedIn link, when they can be public") as Fact<Person>,
   /** Shown with a plus sign: "100+". */
   numberOfEmployees: 100 as Fact<number>,
 };

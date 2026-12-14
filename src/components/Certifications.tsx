@@ -7,13 +7,13 @@ import { Button } from "@/components/ui/button";
 import { certificationGroups, type Certification } from "@/data/certifications";
 import { motionOff } from "@/lib/motion";
 
-/** The official logo when there is one, otherwise a round seal with the short name. */
+/** The official logo on a white tile when there is one, otherwise a round seal with the short name. */
 export const Seal = ({ item, large }: { item: Certification; large?: boolean }) => {
   const size = large ? "w-24 h-24" : "w-16 h-16";
   if (item.logo)
     return (
-      <span className={`${size} shrink-0 rounded-full bg-white border-2 border-primary/20 p-2 flex items-center justify-center`}>
-        <img src={item.logo} alt="" width={96} height={96} loading="lazy" className="w-full h-full object-contain" />
+      <span className={`${large ? "w-36 h-24 p-2" : "w-24 h-16 p-1.5"} shrink-0 rounded-xl bg-white border border-border flex items-center justify-center`}>
+        <img src={item.logo} alt="" width={256} height={160} loading="lazy" decoding="async" className="w-full h-full object-contain" />
       </span>
     );
   // Long names get smaller letters so that they stay inside the ring
@@ -56,7 +56,7 @@ export const CertificationWindow = ({ item, onClose }: { item: Certification | n
           >
             <X size={22} aria-hidden="true" />
           </button>
-          <div className="flex items-center gap-4 pr-10 mb-6">
+          <div className="flex flex-col items-start sm:flex-row sm:items-center gap-4 pr-10 mb-6">
             <Seal item={item} large />
             <h2 id="certification-name" className="font-heading text-2xl font-bold">{item.name}</h2>
           </div>
@@ -168,10 +168,10 @@ export const CertificationCard = ({ item, onOpen }: { item: Certification; onOpe
       type="button"
       aria-haspopup="dialog"
       onClick={onOpen}
-      className="group w-full h-full text-left bg-card rounded-2xl p-5 card-elevated flex items-start gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="group w-full h-full text-left bg-card rounded-2xl p-5 card-elevated flex flex-col gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       <Seal item={item} />
-      <span className="flex-1">
+      <span className="flex-1 w-full">
         <span className="flex items-start gap-2 font-heading font-semibold text-lg leading-snug group-hover:text-primary">
           <span className="flex-1">{item.name}</span>
           <BadgeCheck size={20} aria-hidden="true" className="text-primary shrink-0 mt-0.5" />

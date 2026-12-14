@@ -15,8 +15,12 @@ const Leadership = () => (
         <Link to="/contact">Contact our team</Link>
       </Button>
     </PageHero>
-    <Section title="Our Leaders">
-      <PersonCards people={leaders} />
+    <Section title={leaders.length ? "Our Leaders" : "Coming Soon"}>
+      {leaders.length ? (
+        <PersonCards people={leaders} />
+      ) : (
+        <p className="text-center text-lg text-muted-foreground">We will introduce our leadership team here soon.</p>
+      )}
       <p className="mt-10 text-center text-lg text-muted-foreground">
         Read more <Link to="/about" className="text-primary underline underline-offset-4">about Aspireedge</Link> or{" "}
         <Link to="/culture" className="text-primary underline underline-offset-4">how we work</Link>.

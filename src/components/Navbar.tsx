@@ -139,6 +139,9 @@ const Navbar = () => {
   const underline = <span aria-hidden="true" className="absolute left-0 right-0 bottom-3 h-[3px] rounded-full brand-gradient" />;
 
   return (
+    <>
+    {/* Outside the header, which must stay sharp above it */}
+    <div aria-hidden="true" className={`menu-backdrop hidden lg:block ${openGroup && !open ? "is-open" : ""}`} />
     <header
       className={`site-header fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-300 ${
         scrolled ? "is-scrolled shadow-[0_6px_24px_-12px_hsl(220_79%_13%/0.35)]" : ""
@@ -191,9 +194,7 @@ const Navbar = () => {
                 </button>
                 <div
                   id={id}
-                  className={`absolute left-1/2 -translate-x-1/2 top-full w-[min(70rem,calc(100vw-3rem))] pt-3 transition-[opacity,transform,visibility] duration-200 motion-reduce:transition-none ${
-                    expanded ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-2 pointer-events-none"
-                  }`}
+                  className={`menu-panel absolute left-1/2 top-full w-[min(70rem,calc(100vw-3rem))] pt-3 ${expanded ? "is-open" : ""}`}
                 >
                   {/* A card in the middle of the page. The space above it belongs to the menu, so the pointer can cross it. */}
                   <div className="bg-white rounded-3xl border border-border shadow-2xl max-h-[calc(100vh-92px)] overflow-y-auto p-6 xl:p-8 grid grid-cols-[1fr_17rem] xl:grid-cols-[1fr_22rem] gap-6 xl:gap-8">
@@ -328,6 +329,7 @@ const Navbar = () => {
         </>
       )}
     </header>
+    </>
   );
 };
 

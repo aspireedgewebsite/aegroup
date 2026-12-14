@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { Lightbulb, Target } from "lucide-react";
-import { Byline, CheckList, Nap, PageHero, PersonCards, Section } from "@/components/PageParts";
+import { Byline, CheckList, Nap, PageHero, Section } from "@/components/PageParts";
 import { PageVideos } from "@/components/Social";
 import { Button } from "@/components/ui/button";
-import { brand, company, known, leaders, office } from "@/data/site-facts";
+import { brand, company, known, office } from "@/data/site-facts";
 import { formatDate } from "@/lib/links";
 
 const whyUs = [
@@ -39,6 +39,7 @@ const About = () => {
           We work to close the gap between what people study and what employers and businesses need. Our technical team
           builds systems for organisations, and our courses teach the same kinds of skills through practical projects.
         </p>
+        {founded && <p className="text-muted-foreground text-center mt-6">Aspireedge was founded on {formatDate(founded)}.</p>}
         {employees && <p className="text-center font-heading text-xl font-semibold text-primary mt-6">A team of {employees}+ people</p>}
       </Section>
 
@@ -93,11 +94,6 @@ const About = () => {
 
       <Section title="Why Choose Aspireedge" muted narrow>
         <CheckList items={whyUs} />
-      </Section>
-
-      <Section title="Our Leadership" narrow>
-        <PersonCards people={leaders} />
-        {founded && <p className="text-center text-muted-foreground mt-8">Aspireedge was founded on {formatDate(founded)}.</p>}
       </Section>
 
       <PageVideos />

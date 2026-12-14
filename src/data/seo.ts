@@ -243,10 +243,10 @@ export const pages: PageSeo[] = [
     ogTitle: "Aspireedge case studies",
   },
   {
-    ...base, path: "/leadership", name: "Leadership Team", component: "Leadership", parents: inAbout,
+    ...base, path: "/leadership", name: "Leadership Team", component: "Leadership", noindex: isTodo(company.founder), parents: inAbout,
     title: "Aspireedge Leadership Team | Bhubaneswar, Odisha, India",
     description:
-      "Meet the leadership team of Aspireedge Private Limited, an EdTech and technology services company in Bhubaneswar, Odisha, India, and connect on LinkedIn.",
+      "Meet the leadership team of Aspireedge Private Limited, an EdTech and technology services company in Bhubaneswar, Odisha, India, and see their experience.",
     ogTitle: "Aspireedge leadership team",
   },
   {

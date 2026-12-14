@@ -2,7 +2,7 @@ import {
   BadgeCheck, BookOpen, BriefcaseBusiness, Building2, Cpu, FileText, GraduationCap, HeartPulse, Lightbulb, Megaphone, Plane, School,
   Sparkles, Sun, Users, type LucideIcon,
 } from "lucide-react";
-import { caseStudies, isTodo } from "@/data/site-facts";
+import { caseStudies, isTodo, leaders } from "@/data/site-facts";
 import { isUnitLive, units } from "@/data/units";
 import { SHOW_BLOG } from "@/lib/links";
 
@@ -82,7 +82,7 @@ export const menu: MenuEntry[] = [
     label: "About Us",
     items: [
       { label: "Overview", desc: "Who we are, what we do and where to find us.", icon: BriefcaseBusiness, to: "/about" },
-      { label: "Leadership Team", desc: "The people who lead Aspireedge.", icon: Users, to: "/leadership" },
+      { label: "Leadership Team", desc: "The people who lead Aspireedge.", icon: Users, to: "/leadership", soon: !leaders.length },
       { label: "Certifications", desc: "Our registrations and approvals, explained.", icon: BadgeCheck, to: "/certifications" },
       { label: "Our Culture", desc: "How we work with learners, clients and each other.", icon: GraduationCap, to: "/culture" },
       { label: "Thought Leadership", desc: "Our views on AI, data and skills.", icon: Lightbulb, to: "/thought-leadership" },

@@ -1,8 +1,9 @@
-# Still to fill in (60)
+# Still to fill in (61)
 
 Written by every build. Facts go in src/data/site-facts.ts, videos in src/data/videos.ts, posts in content/blog,
 and names starting with VITE_ are settings on Vercel (see .env.example).
 
+- [ ] Leadership: name, role and LinkedIn link, when they can be public
 - [ ] Google Business Profile link (Share button on the profile)
 - [ ] Google review link (Ask for reviews button on the profile)
 - [ ] Case studies: client, title, problem, solution and result, with the client's permission

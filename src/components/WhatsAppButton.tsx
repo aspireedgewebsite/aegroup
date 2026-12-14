@@ -14,7 +14,7 @@ export const openWhatsAppWithContext = (e: MouseEvent<HTMLAnchorElement>) => {
   e.currentTarget.href = whatsappUrl(interest);
 };
 
-/** Floating "Chat on WhatsApp" button, shown bottom-right on larger screens. Phones have the action bar instead. */
+/** Floating "Chat on WhatsApp" button, shown bottom-right. On phones it stands above the action bar. */
 const WhatsAppButton = () => (
   <a
     href={whatsappUrl()}
@@ -23,7 +23,7 @@ const WhatsAppButton = () => (
     rel="noopener noreferrer"
     aria-label="Chat on WhatsApp"
     title="Chat on WhatsApp"
-    className="pop-in hidden md:flex fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 items-center justify-center transition-transform hover:scale-110 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+    className="floating-whatsapp pop-in flex fixed right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 items-center justify-center transition-transform hover:scale-110 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
   >
     <WhatsAppIcon />
   </a>

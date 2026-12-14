@@ -9,7 +9,7 @@ import { brand, company, known, office, socials, workshop } from "./site-facts";
 import { LMS_URL, SITE_URL } from "@/lib/links";
 
 const link = (name: string, path: string, note: string) => `- [${name}](${SITE_URL}${path}): ${note}`;
-const bullets = (items: string[]) => items.map((i) => `- ${i}`).join("\n");
+const bullets = (items: (string | false | undefined)[]) => items.filter(Boolean).map((i) => `- ${i}`).join("\n");
 
 const facts = () =>
   bullets([
@@ -18,7 +18,7 @@ const facts = () =>
     `Address: ${known(office.street)}, ${brand.city}, ${brand.region} ${known(office.postalCode)}, ${brand.country}`,
     `Opening hours: ${office.hoursText}`,
     `Founded: ${known(company.foundingDate)}`,
-    `Founder: ${known(company.founder)?.name}`,
+    known(company.founder) && `Founder: ${known(company.founder)?.name}`,
     `Website: ${SITE_URL}`,
     `Phone and WhatsApp: ${brand.phone}`,
     `Email: ${brand.email}`,
