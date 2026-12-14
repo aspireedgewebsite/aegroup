@@ -1,7 +1,8 @@
+/// <reference types="node" />
 /** Server entry, used only at build time by scripts/postbuild.mjs. */
 import { PassThrough } from "node:stream";
 import { renderToPipeableStream } from "react-dom/server";
-import { StaticRouter } from "react-router-dom/server";
+import { StaticRouter } from "react-router-dom";
 import App from "./App";
 
 export { llmsFullTxt, llmsTxt } from "@/data/llms";
@@ -16,7 +17,7 @@ export const render = (url: string) =>
     stream.on("data", (c) => chunks.push(c));
     stream.on("end", () => resolve(Buffer.concat(chunks).toString("utf-8")));
     const { pipe } = renderToPipeableStream(
-      <StaticRouter location={url} future={{ v7_relativeSplatPath: true }}>
+      <StaticRouter location={url}>
         <App />
       </StaticRouter>,
       {
