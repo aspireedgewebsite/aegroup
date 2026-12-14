@@ -1,7 +1,7 @@
 /** Social links, share buttons, the "Follow us" block, videos and trust signals. */
 import { useState, type SVGProps } from "react";
 import { useLocation } from "react-router-dom";
-import { Check, Copy, Facebook, Instagram, Linkedin, Play, Youtube } from "lucide-react";
+import { Check, Copy, Facebook, Instagram, Linkedin, Play } from "lucide-react";
 import { TodoNote } from "@/components/PageParts";
 import SectionHeading from "@/components/SectionHeading";
 import { WhatsAppIcon } from "@/components/WhatsAppButton";
@@ -21,8 +21,6 @@ export const socialProfiles = [
   { name: "LinkedIn", icon: Linkedin, url: known(socials.linkedin) },
   { name: "Instagram", icon: Instagram, url: known(socials.instagram) },
   { name: "Facebook", icon: Facebook, url: known(socials.facebook) },
-  { name: "X", icon: XIcon, url: known(socials.x) },
-  { name: "YouTube", icon: Youtube, url: known(socials.youtube) },
 ].filter((s) => s.url);
 
 const round =

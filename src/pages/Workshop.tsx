@@ -86,7 +86,7 @@ const Workshop = () => {
         <div className="w-full space-y-6">
           {over ? <p className="text-primary-foreground text-lg">This workshop has finished.</p> : <Countdown now={now} />}
           <Register label="Top" over={over} />
-          {!over && <p className="text-primary-foreground/85">Only ₹{workshop.price}. Seats are limited.</p>}
+          {!over && <p className="text-primary-foreground/85">Only ₹{workshop.price}. Seats are limited. Register and pay safely on Razorpay.</p>}
         </div>
       </PageHero>
 

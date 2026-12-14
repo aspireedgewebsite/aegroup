@@ -211,7 +211,7 @@ ${bullets(problems, "")}
 
 ## 1. Every page
 
-Pages marked "noindex" are deliberately hidden from search engines: the thank-you page, and the blog, videos, case studies and leadership team until they have content.
+Pages marked "noindex" are deliberately hidden from search engines: the thank-you page, and the blog, videos and case studies until they have content.
 
 | Route | Status | Title (length) | Description (length) | Canonical | H1 | Words in HTML | Structured data |
 |---|---|---|---|---|---|---|---|

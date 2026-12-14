@@ -10,7 +10,7 @@ import { allFaqs, coreFaqs, courseFaqs, homeFaqs, serviceFaqs, workshopFaqs, typ
 import { industries, industryPhoto } from "./industries";
 import { internships } from "./internships";
 import { services, type Service } from "./services";
-import { brand, caseStudies, company, isTodo, known, leaders, office, socials, workshop } from "./site-facts";
+import { brand, caseStudies, company, isTodo, known, office, socials, workshop } from "./site-facts";
 import { embedUrl, readyVideos, thumbnail, videosFor, type Video } from "./videos";
 import { CONTENT_UPDATED, SITE_URL } from "@/lib/links";
 
@@ -243,11 +243,18 @@ export const pages: PageSeo[] = [
     ogTitle: "Aspireedge case studies",
   },
   {
-    ...base, path: "/leadership", name: "Leadership Team", component: "Leadership", noindex: isTodo(leaders), parents: inAbout,
+    ...base, path: "/leadership", name: "Leadership Team", component: "Leadership", parents: inAbout,
     title: "Aspireedge Leadership Team | Bhubaneswar, Odisha, India",
     description:
-      "Meet the leadership team of Aspireedge Private Limited, an EdTech and technology services company in Bhubaneswar, Odisha, India, and see their experience.",
+      "Meet the leadership team of Aspireedge Private Limited, an EdTech and technology services company in Bhubaneswar, Odisha, India, and connect on LinkedIn.",
     ogTitle: "Aspireedge leadership team",
+  },
+  {
+    ...base, path: "/certifications", name: "Certifications", component: "Certifications", parents: inAbout,
+    title: "Aspireedge Certifications and Registrations | Bhubaneswar",
+    description:
+      "See the registrations, approvals and memberships of Aspireedge in Bhubaneswar, Odisha, why each one is needed and what it means for clients and learners.",
+    ogTitle: "Aspireedge certifications and registrations",
   },
   {
     ...base, path: "/culture", name: "Our Culture", component: "Culture", parents: inAbout,
@@ -393,9 +400,9 @@ const organization = () => ({
   knowsAbout: brand.knowsAbout,
   sameAs: [...Object.values(socials), office.googleProfileUrl].map(known).filter(Boolean),
   foundingDate: known(company.foundingDate),
-  founder: known(company.founder) && { "@type": "Person", name: known(company.founder)!.name, jobTitle: known(company.founder)!.role },
+  founder: known(company.founder) && { "@type": "Person", name: known(company.founder)!.name, jobTitle: known(company.founder)!.role, sameAs: known(company.founder)!.linkedin },
   numberOfEmployees: known(company.numberOfEmployees) && {
-    "@type": "QuantitativeValue", value: Number(known(company.numberOfEmployees)),
+    "@type": "QuantitativeValue", minValue: known(company.numberOfEmployees),
   },
 });
 

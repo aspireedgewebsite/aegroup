@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { Lightbulb, Target } from "lucide-react";
-import { Byline, CheckList, Nap, PageHero, PersonCards, Section, TodoNote } from "@/components/PageParts";
+import { Byline, CheckList, Nap, PageHero, PersonCards, Section } from "@/components/PageParts";
 import { PageVideos } from "@/components/Social";
 import { Button } from "@/components/ui/button";
-import { brand, company, known, office, trainers } from "@/data/site-facts";
+import { brand, company, known, leaders, office } from "@/data/site-facts";
 import { formatDate } from "@/lib/links";
 
 const whyUs = [
@@ -16,8 +16,7 @@ const whyUs = [
 ];
 
 const About = () => {
-  const people = known(trainers);
-  const founder = known(company.founder);
+  const employees = known(company.numberOfEmployees);
   const founded = known(company.foundingDate);
   return (
     <>
@@ -40,9 +39,7 @@ const About = () => {
           We work to close the gap between what people study and what employers and businesses need. Our technical team
           builds systems for organisations, and our courses teach the same kinds of skills through practical projects.
         </p>
-        <p className="text-center mt-4">
-          <TodoNote of={company.numberOfEmployees} />
-        </p>
+        {employees && <p className="text-center font-heading text-xl font-semibold text-primary mt-6">A team of {employees}+ people</p>}
       </Section>
 
       <Section muted>
@@ -98,27 +95,9 @@ const About = () => {
         <CheckList items={whyUs} />
       </Section>
 
-      {founder && (
-        <Section title="Founder" narrow>
-          <div className="text-center">
-            <p className="font-heading font-semibold text-2xl">{founder.name}</p>
-            <p className="text-primary font-medium mt-1">{founder.role}, {brand.name}</p>
-            {founded && <p className="text-muted-foreground mt-3">Aspireedge was founded on {formatDate(founded)}.</p>}
-          </div>
-        </Section>
-      )}
-
-      <Section id="trainers" muted={Boolean(founder)} title="Our Trainers & Mentors" narrow={!people}>
-        {people ? (
-          <PersonCards people={people} />
-        ) : (
-          <p className="text-muted-foreground text-center leading-relaxed">
-            Interns work with a mentor, and our AI Agent workshop is led by an expert data scientist trainer. If you would like to know who
-            leads a particular course, please <Link to="/contact" className="text-primary underline underline-offset-4">ask our team</Link>.
-            <br />
-            <TodoNote of={trainers} />
-          </p>
-        )}
+      <Section title="Our Leadership" narrow>
+        <PersonCards people={leaders} />
+        {founded && <p className="text-center text-muted-foreground mt-8">Aspireedge was founded on {formatDate(founded)}.</p>}
       </Section>
 
       <PageVideos />

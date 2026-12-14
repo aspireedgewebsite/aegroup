@@ -227,6 +227,12 @@
   .marquee-fade { mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
 }
 
+/* Certification window */
+.certification-window::backdrop { background: hsl(var(--deep) / 0.65); }
+@media (prefers-reduced-motion: no-preference) {
+  .certification-window[open] { animation: card-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
 /* A soft light behind the main buttons */
 .btn-glow { position: relative; isolation: isolate; }
 .btn-glow::before {

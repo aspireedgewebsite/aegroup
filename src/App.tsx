@@ -22,6 +22,7 @@ const IndustryDetail = lazy(() => import("./pages/IndustryDetail"));
 const Products = lazy(() => import("./pages/Products"));
 const CaseStudies = lazy(() => import("./pages/CaseStudies"));
 const Leadership = lazy(() => import("./pages/Leadership"));
+const Certifications = lazy(() => import("./pages/Certifications"));
 const Culture = lazy(() => import("./pages/Culture"));
 const ThoughtLeadership = lazy(() => import("./pages/ThoughtLeadership"));
 const Careers = lazy(() => import("./pages/Careers"));
@@ -61,6 +62,7 @@ const App = () => (
           <Route path="/products" element={<Products />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/leadership" element={<Leadership />} />
+          <Route path="/certifications" element={<Certifications />} />
           <Route path="/culture" element={<Culture />} />
           <Route path="/thought-leadership" element={<ThoughtLeadership />} />
           <Route path="/careers" element={<Careers />} />

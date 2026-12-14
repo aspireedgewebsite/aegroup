@@ -60,6 +60,7 @@ const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [menuUsed, setMenuUsed] = useState(false);
   const { pathname } = useLocation();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const mobileRef = useRef<HTMLDivElement>(null);
@@ -105,6 +106,10 @@ const Navbar = () => {
       document.removeEventListener("pointerdown", onPointer);
     };
   }, [open, openGroup]);
+
+  useEffect(() => {
+    if (openGroup) setMenuUsed(true);
+  }, [openGroup]);
 
   useEffect(() => {
     if (open) mobileRef.current?.querySelector<HTMLElement>("a, button")?.focus();
@@ -186,23 +191,25 @@ const Navbar = () => {
                 </button>
                 <div
                   id={id}
-                  className={`absolute left-0 right-0 top-full bg-white border-t border-border shadow-xl max-h-[calc(100vh-66px)] overflow-y-auto transition-[opacity,transform,visibility] duration-200 motion-reduce:transition-none ${
+                  className={`absolute left-1/2 -translate-x-1/2 top-full w-[min(70rem,calc(100vw-3rem))] pt-3 transition-[opacity,transform,visibility] duration-200 motion-reduce:transition-none ${
                     expanded ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-2 pointer-events-none"
                   }`}
                 >
-                  <div className="container mx-auto px-8 py-8 grid grid-cols-[1fr_18rem] xl:grid-cols-[1fr_22rem] gap-8">
-                    <ul className={`content-start grid gap-2 ${entry.items.length > 4 ? "grid-cols-2 gap-x-6" : ""}`}>
+                  {/* A card in the middle of the page. The space above it belongs to the menu, so the pointer can cross it. */}
+                  <div className="bg-white rounded-3xl border border-border shadow-2xl max-h-[calc(100vh-92px)] overflow-y-auto p-6 xl:p-8 grid grid-cols-[1fr_17rem] xl:grid-cols-[1fr_22rem] gap-6 xl:gap-8">
+                    <ul className={`content-start grid gap-2 ${entry.items.length > 5 ? "grid-cols-2 gap-x-4" : ""}`}>
                       {entry.items.map((item) => (
                         <li key={item.label}>
                           <MenuRow item={item} active={Boolean(item.to && isActive(item.to))} onNavigate={closeAll} />
                         </li>
                       ))}
                     </ul>
-                    <div className="border-l border-border pl-8">
-                      <div className="hero-gradient relative overflow-hidden rounded-2xl h-32 flex items-center justify-center mb-4" aria-hidden="true">
-                        <span className="absolute w-44 h-44 rounded-full border-2 border-dashed border-accent/40" />
-                        <span className="absolute w-28 h-28 rounded-full border border-white/20" />
-                        <feature.icon size={44} className="text-white relative" />
+                    <div className="border-l border-border pl-6 xl:pl-8">
+                      <div className="hero-gradient overflow-hidden rounded-2xl aspect-[8/5] mb-5">
+                        {/* Downloaded only when a menu is opened for the first time */}
+                        {menuUsed && (
+                          <img src={`/images/industries/${feature.photo}-640.webp`} alt="" width={640} height={400} className="w-full h-full object-cover" />
+                        )}
                       </div>
                       <p className="font-heading text-xl font-bold text-foreground mb-1">{feature.title}</p>
                       <p className="text-muted-foreground mb-2">{feature.text}</p>

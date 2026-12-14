@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Logo from "@/components/Logo";
-import { Nap, TodoNote } from "@/components/PageParts";
+import { Nap } from "@/components/PageParts";
 import { socialProfiles } from "@/components/Social";
-import { brand, known, office, socials, workshop } from "@/data/site-facts";
+import { brand, known, office, workshop } from "@/data/site-facts";
 import { isUnitLive, units } from "@/data/units";
 import { SHOW_BLOG, SHOW_VIDEOS } from "@/lib/links";
 
@@ -17,6 +17,7 @@ const quickLinks = [
   { label: "Courses in Bhubaneswar", to: "/bhubaneswar" },
   ...(SHOW_BLOG ? [{ label: "Blog", to: "/blog" }] : []),
   ...(SHOW_VIDEOS ? [{ label: "Videos", to: "/videos" }] : []),
+  { label: "Certifications", to: "/certifications" },
   { label: "Career", to: "/careers" },
   { label: "FAQ", to: "/faq" },
   { label: "Contact", to: "/contact" },
@@ -66,7 +67,6 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-            <TodoNote of={socials.facebook} /> <TodoNote of={socials.x} /> <TodoNote of={socials.youtube} />
           </div>
 
           {/* Quick Links */}

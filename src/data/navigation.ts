@@ -1,8 +1,8 @@
 import {
-  BookOpen, BriefcaseBusiness, Building2, Cpu, FileText, GraduationCap, HeartPulse, Lightbulb, Megaphone, Plane, School,
+  BadgeCheck, BookOpen, BriefcaseBusiness, Building2, Cpu, FileText, GraduationCap, HeartPulse, Lightbulb, Megaphone, Plane, School,
   Sparkles, Sun, Users, type LucideIcon,
 } from "lucide-react";
-import { caseStudies, isTodo, leaders } from "@/data/site-facts";
+import { caseStudies, isTodo } from "@/data/site-facts";
 import { isUnitLive, units } from "@/data/units";
 import { SHOW_BLOG } from "@/lib/links";
 
@@ -21,7 +21,7 @@ export interface MenuGroup {
   /** Extra addresses that highlight this menu. */
   match?: string[];
   /** Card on the right of the open menu. */
-  feature: { title: string; text: string; action: string; to: string; icon: LucideIcon };
+  feature: { title: string; text: string; action: string; to: string; /** Name of a photo in public/images/industries. */ photo: string };
 }
 export type MenuEntry = MenuGroup | { label: string; to: string; soon?: boolean };
 
@@ -43,7 +43,7 @@ export const menu: MenuEntry[] = [
     ],
     match: ["/workshops"],
     feature: {
-      title: "Build your first AI agent", icon: Sparkles,
+      title: "Build your first AI agent", photo: "ai",
       text: "Join our live online workshop on 16 January 2027. The fee is ₹99.",
       action: "See the workshop", to: "/workshops/build-your-first-ai-agent",
     },
@@ -60,7 +60,7 @@ export const menu: MenuEntry[] = [
       { label: "Marketing", desc: "Campaign, lead and content software.", icon: Megaphone, to: "/industries/marketing" },
     ],
     feature: {
-      title: "Software made for your field", icon: Building2,
+      title: "Software made for your field", photo: "enterprises",
       text: "See the products we can build for your industry and the problems they solve.",
       action: "See all industries", to: "/industries",
     },
@@ -73,7 +73,7 @@ export const menu: MenuEntry[] = [
       { label: "Case Studies", desc: "The problem, the work and the result, project by project.", icon: FileText, to: "/case-studies", soon: isTodo(caseStudies) },
     ],
     feature: {
-      title: "Have a question first?", icon: Lightbulb,
+      title: "Have a question first?", photo: "marketing",
       text: "Short, direct answers about our services, courses, internships and workshop.",
       action: "Read the FAQ", to: "/faq",
     },
@@ -82,12 +82,13 @@ export const menu: MenuEntry[] = [
     label: "About Us",
     items: [
       { label: "Overview", desc: "Who we are, what we do and where to find us.", icon: BriefcaseBusiness, to: "/about" },
-      { label: "Leadership Team", desc: "The people who lead Aspireedge.", icon: Users, to: "/leadership", soon: isTodo(leaders) },
+      { label: "Leadership Team", desc: "The people who lead Aspireedge.", icon: Users, to: "/leadership" },
+      { label: "Certifications", desc: "Our registrations and approvals, explained.", icon: BadgeCheck, to: "/certifications" },
       { label: "Our Culture", desc: "How we work with learners, clients and each other.", icon: GraduationCap, to: "/culture" },
       { label: "Thought Leadership", desc: "Our views on AI, data and skills.", icon: Lightbulb, to: "/thought-leadership" },
     ],
     feature: {
-      title: "Meet Aspireedge", icon: Users,
+      title: "Meet Aspireedge", photo: "education",
       text: "An EdTech and technology services company in Bhubaneswar, Odisha, India.",
       action: "Discover Aspireedge", to: "/about",
     },

@@ -1,16 +1,10 @@
-# Still to fill in (67)
+# Still to fill in (60)
 
 Written by every build. Facts go in src/data/site-facts.ts, videos in src/data/videos.ts, posts in content/blog,
 and names starting with VITE_ are settings on Vercel (see .env.example).
 
-- [ ] Number of employees, as a number in quotes
 - [ ] Google Business Profile link (Share button on the profile)
 - [ ] Google review link (Ask for reviews button on the profile)
-- [ ] Facebook page link
-- [ ] X (Twitter) profile link
-- [ ] YouTube channel link
-- [ ] Trainer bios: name, role, experience and LinkedIn link for each trainer
-- [ ] Leadership team: name, role, experience and LinkedIn link for each leader
 - [ ] Case studies: client, title, problem, solution and result, with the client's permission
 - [ ] Open jobs, if there are any: title, type (such as full time), place and a short summary
 - [ ] Our Culture page: what a working day is like, team photos and events
@@ -22,7 +16,6 @@ and names starting with VITE_ are settings on Vercel (see .env.example).
 - [ ] Partner colleges and companies: name and logo path, with permission
 - [ ] Colleges in and around Bhubaneswar that our students come from
 - [ ] Instagram reels for the Follow us block: link, title and thumbnail path
-- [ ] Workshop registration / payment link
 - [ ] Full Stack internship: duration
 - [ ] Full Stack internship: exact mode (remote / hybrid)
 - [ ] Full Stack internship: eligibility

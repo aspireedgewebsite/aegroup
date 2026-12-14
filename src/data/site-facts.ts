@@ -40,10 +40,21 @@ export const brand = {
   ],
 };
 
+export interface Person {
+  name: string;
+  role: string;
+  experience?: string;
+  linkedin: string;
+}
+
 export const company = {
   foundingDate: "2025-08-13" as Fact,
-  founder: { name: "Abhilash Prasad Sahoo", role: "Founder" } as Fact<{ name: string; role: string }>,
-  numberOfEmployees: todo("Number of employees, as a number in quotes") as Fact,
+  founder: {
+    name: "Abhilash Prasad Sahoo", role: "Founder",
+    linkedin: "https://www.linkedin.com/in/abhilash-prasad-sahoo-98aa67247",
+  } as Fact<Person>,
+  /** Shown with a plus sign: "100+". */
+  numberOfEmployees: 100 as Fact<number>,
 };
 
 /** Must match the Google Business Profile exactly. */
@@ -67,24 +78,11 @@ export const office = {
 export const socials = {
   linkedin: "https://www.linkedin.com/company/aspireedgeprivatelimited/" as Fact,
   instagram: "https://www.instagram.com/aspireedgegroup" as Fact,
-  facebook: todo("Facebook page link") as Fact,
-  x: todo("X (Twitter) profile link") as Fact,
-  youtube: todo("YouTube channel link") as Fact,
+  facebook: "https://www.facebook.com/profile.php?id=61592120931911" as Fact,
 };
 
-export interface Trainer {
-  name: string;
-  role: string;
-  experience: string;
-  linkedin: string;
-}
-/** Add one entry per trainer, with their permission. */
-export const trainers = todo(
-  "Trainer bios: name, role, experience and LinkedIn link for each trainer",
-) as Fact<Trainer[]>;
-
-/** Founders, directors and managers, shown on /leadership. Same format as the trainers. */
-export const leaders = todo("Leadership team: name, role, experience and LinkedIn link for each leader") as Fact<Trainer[]>;
+/** Founders, directors and managers, shown on /leadership. Add one entry per person. */
+export const leaders: Person[] = [known(company.founder)].filter((p) => p !== undefined);
 
 export interface CaseStudy {
   client: string;
@@ -159,8 +157,8 @@ export const workshop = {
   timeText: "3:00-6:00 PM IST",
   venue: "Live on Zoom / Google Meet",
   price: 99,
-  /** Until this is filled in, Register buttons open the form on the workshop page. */
-  registrationUrl: todo("Workshop registration / payment link") as Fact,
+  /** Razorpay page where visitors register and pay. */
+  registrationUrl: "https://rzp.io/rzp/s11aSt2" as Fact,
 };
 
 /** Every unfinished fact, for the build report. */
@@ -170,6 +168,6 @@ export const listTodos = (...more: unknown[]): string[] => {
     if (isTodo(v)) found.push(v.todo);
     else if (v && typeof v === "object") Object.values(v).forEach(walk);
   };
-  [company, office, socials, { trainers, leaders, caseStudies, openings, teamLife, moreProducts }, trust, workshop, internshipFacts, ...more].forEach(walk);
+  [company, office, socials, { caseStudies, openings, teamLife, moreProducts }, trust, workshop, internshipFacts, ...more].forEach(walk);
   return found;
 };

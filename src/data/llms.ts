@@ -55,6 +55,7 @@ ${link("Product", "/products", "our own product, in development and coming soon"
 ${link("FAQ", "/faq", "answers to common questions")}
 ${link("About", "/about", "who we are")}
 ${link("Our culture", "/culture", "how we work")}
+${link("Certifications", "/certifications", "registrations, approvals and memberships")}
 ${link("Thought leadership", "/thought-leadership", "our views on AI, data and skills")}
 ${link("Careers", "/careers", "jobs and internships")}
 ${link("Contact", "/contact", "phone, WhatsApp, email and enquiry form")}

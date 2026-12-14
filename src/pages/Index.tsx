@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Award, Briefcase, Calendar, ExternalLink, GraduationCap, Users } from "lucide-react";
+import { CertificationStrip } from "@/components/Certifications";
 import FaqList from "@/components/FaqList";
 import { HeroIntro, Waves } from "@/components/HeroParts";
 import HeroVisual from "@/components/HeroVisual";
@@ -12,7 +13,7 @@ import { courses } from "@/data/courses";
 import { homeFaqs } from "@/data/faqs";
 import { internships } from "@/data/internships";
 import { services } from "@/data/services";
-import { brand, workshop } from "@/data/site-facts";
+import { brand, company, known, workshop } from "@/data/site-facts";
 import { isUnitLive, units } from "@/data/units";
 import { lmsLinkProps } from "@/lib/links";
 
@@ -23,11 +24,11 @@ const internshipHighlights = [
   { icon: Users, title: "Mentorship", desc: "Get guidance from a mentor as you work." },
 ];
 
-const stats: [label: string, value: number][] = [
+const stats: [label: string, value: number, after?: string][] = [
   ["Technical services", services.length],
   ["Courses", courses.length],
   ["Internships", internships.length],
-  ["Units", units.length],
+  ["People in our team", known(company.numberOfEmployees) ?? 0, "+"],
 ];
 
 const technologies = [
@@ -140,10 +141,10 @@ const Index = () => (
 
     <section aria-label="Aspireedge in numbers" className="bg-background px-4 md:px-8 lg:px-16 pb-28">
       <dl className="container mx-auto px-0 max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-        {stats.map(([label, value]) => (
+        {stats.map(([label, value, after]) => (
           <div key={label} className="flex flex-col-reverse">
             <dt className="text-muted-foreground">{label}</dt>
-            <dd className="font-heading text-4xl md:text-5xl font-bold text-primary"><Counter value={value} /></dd>
+            <dd className="font-heading text-4xl md:text-5xl font-bold text-primary"><Counter value={value} />{after}</dd>
           </div>
         ))}
       </dl>
@@ -168,6 +169,8 @@ const Index = () => (
     <IndustryShowcase />
 
     <WhyPanel />
+
+    <CertificationStrip />
 
     <Section title="Aspireedge Courses" subtitle="Industry-aligned courses in Bhubaneswar and online.">
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

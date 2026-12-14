@@ -1,12 +1,12 @@
 /** Building blocks shared by the inner pages. */
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle, ChevronRight, type LucideIcon } from "lucide-react";
+import { ArrowRight, CheckCircle, ChevronRight, Linkedin, type LucideIcon } from "lucide-react";
 import { HeroIntro, Waves } from "@/components/HeroParts";
 import SectionHeading from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
 import type { Course } from "@/data/courses";
-import { brand, isTodo, known, office, type Fact, type Trainer } from "@/data/site-facts";
+import { brand, isTodo, known, office, type Fact, type Person } from "@/data/site-facts";
 import { CONTENT_UPDATED, formatDate, lmsLinkProps } from "@/lib/links";
 
 /** Yellow reminder for missing facts. Only ever shown on the dev server. */
@@ -207,16 +207,21 @@ export const Nap = ({ className = "" }: { className?: string }) => (
   </address>
 );
 
-export const PersonCards = ({ people }: { people: Trainer[] }) => (
-  <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+export const PersonCards = ({ people }: { people: Person[] }) => (
+  <ul className="flex flex-wrap justify-center gap-6">
     {people.map((t) => (
-      <li key={t.name} className="bg-card rounded-xl p-6 card-elevated">
-        <h3 className="font-heading font-semibold text-lg">{t.name}</h3>
-        <p className="text-primary font-medium mb-2">{t.role}</p>
-        <p className="text-muted-foreground mb-4">{t.experience}</p>
-        <a href={t.linkedin} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">
-          {t.name} on LinkedIn
-        </a>
+      <li key={t.name} className="w-full max-w-sm bg-card rounded-2xl p-8 card-elevated text-center">
+        <span className="w-24 h-24 mx-auto mb-5 rounded-full brand-gradient text-white font-heading text-3xl font-bold flex items-center justify-center shadow-md" aria-hidden="true">
+          {t.name.split(" ").map((n) => n[0]).join("")}
+        </span>
+        <h3 className="font-heading font-semibold text-xl">{t.name}</h3>
+        <p className="text-primary font-medium mt-1 mb-5">{t.role}</p>
+        {t.experience && <p className="text-muted-foreground mb-5">{t.experience}</p>}
+        <Button asChild variant="outline">
+          <a href={t.linkedin} target="_blank" rel="noopener noreferrer">
+            <Linkedin aria-hidden="true" /> LinkedIn<span className="sr-only"> profile of {t.name} (opens in a new tab)</span>
+          </a>
+        </Button>
       </li>
     ))}
   </ul>
@@ -225,7 +230,7 @@ export const PersonCards = ({ people }: { people: Trainer[] }) => (
 export const Byline = ({ updated = CONTENT_UPDATED }: { updated?: string }) => (
   <p className="text-muted-foreground text-center pt-6 pb-16 px-4 border-t border-border">
     Written by the{" "}
-    <Link to="/about#trainers" className="text-primary underline underline-offset-4">
+    <Link to="/about" className="text-primary underline underline-offset-4">
       Aspireedge team
     </Link>
     , Bhubaneswar. Last updated: <time dateTime={updated}>{formatDate(updated)}</time>
