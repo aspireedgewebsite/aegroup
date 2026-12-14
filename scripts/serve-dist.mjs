@@ -44,12 +44,13 @@ http
     }
     const ext = path.extname(file);
     res.setHeader("Content-Type", types[ext] ?? "application/octet-stream");
-    if (!cache.has(file)) {
+    const key = `${file}:${fs.statSync(file, { throwIfNoEntry: false })?.mtimeMs}`; // a new build is picked up without a restart
+    if (!cache.has(key)) {
       const raw = fs.existsSync(file) ? fs.readFileSync(file) : Buffer.from("Not found");
       const zip = /html|javascript|css|json|xml|plain|svg/.test(types[ext] ?? "");
-      cache.set(file, { zip, body: zip ? zlib.gzipSync(raw) : raw });
+      cache.set(key, { zip, body: zip ? zlib.gzipSync(raw) : raw });
     }
-    const { zip, body } = cache.get(file);
+    const { zip, body } = cache.get(key);
     if (zip) res.setHeader("Content-Encoding", "gzip");
     res.writeHead(status);
     res.end(body);

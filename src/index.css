@@ -140,6 +140,9 @@
   @media (prefers-reduced-motion: no-preference) {
     .hero-spin { animation: hero-spin 40s linear infinite; }
     .hero-spin-reverse { animation: hero-spin 25s linear infinite reverse; }
+  }
+  /* On phones these took mobile Lighthouse from 100 to about 82, so only the rings move there */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
     .hero-pulse { animation: hero-pulse 4s ease-in-out infinite; }
     .hero-float { animation: hero-float 3.5s ease-in-out infinite; }
     .hero-particle { animation: hero-particle 4s ease-in-out infinite backwards; }
@@ -165,10 +168,10 @@
 
 /*
  * Scroll reveal: cards rise slightly as they enter the screen. Movement only, never opacity,
- * and driven by CSS alone, so content is always readable, with or without JavaScript.
+ * and driven by CSS alone, so content is always readable, with or without JavaScript. Large screens only: it slows down phones.
  */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
