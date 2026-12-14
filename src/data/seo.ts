@@ -7,7 +7,7 @@
 import { posts, publishedPosts, type Post } from "./blog";
 import { courses, enrollSteps, type Course } from "./courses";
 import { allFaqs, coreFaqs, courseFaqs, homeFaqs, serviceFaqs, workshopFaqs, type Faq } from "./faqs";
-import { industries } from "./industries";
+import { industries, industryPhoto } from "./industries";
 import { internships } from "./internships";
 import { services, type Service } from "./services";
 import { brand, caseStudies, company, isTodo, known, leaders, office, socials, workshop } from "./site-facts";
@@ -218,9 +218,9 @@ export const pages: PageSeo[] = [
   })),
   {
     ...base, path: "/industries", name: "Industries", component: "Industries",
-    title: "Industries We Help: AI, Data, Software & Web | Aspireedge",
+    title: "Software Products by Industry | Aspireedge, Bhubaneswar",
     description:
-      "AI, data, software and web solutions by industry: medical and pharma, education, solar, travel, enterprises, AI and marketing. Aspireedge, Bhubaneswar.",
+      "Aspireedge builds software products for medical and pharma, education, solar, travel, enterprises, AI and marketing. See what we can build for your field.",
     ogTitle: "Technology solutions by industry",
     schema: () => [itemList("Industries Aspireedge can help", industries.map((i) => ({ name: i.name, path: `/industries/${i.slug}` })))],
   },
@@ -230,10 +230,10 @@ export const pages: PageSeo[] = [
   })),
   {
     ...base, path: "/products", name: "Product", component: "Products",
-    title: "Aspireedge Learning Platform (LMS) for Online Courses",
+    title: "Aspireedge Product | Coming Soon from Bhubaneswar, India",
     description:
-      "The Aspireedge learning platform: register for courses and internships, open your materials online, complete your modules and receive your certificate.",
-    ogTitle: "Aspireedge Learning Platform",
+      "Aspireedge is building its own product in Bhubaneswar, Odisha, and it is coming soon. Ask us to tell you when it is ready, or see our services today.",
+    ogTitle: "Our own product is coming soon",
   },
   {
     ...base, path: "/case-studies", name: "Case Studies", component: "CaseStudies", noindex: isTodo(caseStudies),
@@ -363,6 +363,7 @@ export const ogImage = (page: { path: string }) => `/og/aspireedge${page.path ==
 /** Images belonging to a page, for the image sitemap. */
 export const pageImages = (page: PageSeo) => [
   ogImage(page),
+  ...(page.component === "IndustryDetail" ? [industryPhoto(page.path.split("/").pop()!)] : []),
   ...(page.path === "/" ? ["/images/aspireedge-logo.png", "/icons/aspireedge-icon-512.png"] : []),
 ];
 

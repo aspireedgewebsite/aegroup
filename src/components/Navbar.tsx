@@ -7,8 +7,8 @@ import { menu, type MenuGroup, type MenuItem } from "@/data/navigation";
 const contactPath = "/contact";
 const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
-const Soon = () => (
-  <span className="ml-2 text-xs font-semibold uppercase tracking-wide text-primary bg-primary/10 rounded-full px-2 py-0.5 align-middle">Soon</span>
+const Soon = ({ className = "" }: { className?: string }) => (
+  <span className={`${className} ml-2 text-xs font-semibold uppercase tracking-wide text-primary bg-primary/10 rounded-full px-2 py-0.5 align-middle`}>Soon</span>
 );
 
 /** One row in an open menu: icon, name, one line of text and an arrow. */
@@ -153,6 +153,7 @@ const Navbar = () => {
                 <li key={entry.label}>
                   <Link to={entry.to} aria-current={active ? "page" : undefined} className={topLink(active)}>
                     {entry.label}
+                    {entry.soon && <Soon className="hidden xl:inline" />}
                     {active && underline}
                   </Link>
                 </li>
@@ -274,7 +275,10 @@ const Navbar = () => {
                   return (
                     <li key={entry.label}>
                       <Link to={entry.to} onClick={closeAll} aria-current={isActive(entry.to) ? "page" : undefined} className={top(isActive(entry.to))}>
-                        {entry.label}
+                        <span>
+                          {entry.label}
+                          {entry.soon && <Soon />}
+                        </span>
                       </Link>
                     </li>
                   );

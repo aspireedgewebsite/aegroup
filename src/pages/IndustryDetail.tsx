@@ -1,18 +1,21 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle, Eye, FileCheck, MessageSquare, Users } from "lucide-react";
 import EnquiryForm from "@/components/EnquiryForm";
-import { Byline, LinkCard, PageHero, QuickAnswer, Section, Steps } from "@/components/PageParts";
+import { IndustryPhoto, ReadyToWork } from "@/components/IndustryParts";
+import { Byline, LinkCard, PageHero, Section, Steps } from "@/components/PageParts";
 import { ShareButtons } from "@/components/Social";
 import { Button } from "@/components/ui/button";
-import { findIndustry, industries } from "@/data/industries";
+import { findIndustry, industries, whyAspireedge } from "@/data/industries";
 import { findService, serviceProcess } from "@/data/services";
 import { whatsappUrl } from "@/lib/links";
 import NotFound from "./NotFound";
 
+const whyIcons = [Users, FileCheck, Eye, MessageSquare];
+
 const IndustryDetail = () => {
   const industry = findIndustry(useParams().slug);
   if (!industry) return <NotFound />;
-  const about = `technology solutions for ${industry.name}`;
+  const about = `software products for ${industry.name}`;
 
   return (
     <>
@@ -33,11 +36,40 @@ const IndustryDetail = () => {
         </Button>
       </PageHero>
 
-      <Section narrow>
-        <QuickAnswer>{industry.answer}</QuickAnswer>
+      <Section>
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <IndustryPhoto industry={industry} priority className="rounded-2xl shadow-lg" />
+          <div>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">Aspireedge for {industry.name}</h2>
+            <p className="text-lg text-muted-foreground leading-relaxed">{industry.answer}</p>
+            <ul className="mt-6 space-y-3">
+              {industry.products.slice(0, 4).map(([title]) => (
+                <li key={title} className="flex items-center gap-3 font-medium">
+                  <CheckCircle className="text-primary shrink-0" size={20} aria-hidden="true" /> {title}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </Section>
 
-      <Section title="Common Challenges" muted>
+      <Section title="What We Can Build for You" subtitle="Choose one product, or connect several into one system." muted>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {industry.products.map(([title, text]) => (
+            <div key={title} className="reveal bg-card rounded-xl p-6 card-elevated flex gap-4">
+              <span className="w-12 h-12 rounded-lg brand-gradient shadow-md flex items-center justify-center shrink-0">
+                <industry.icon className="text-white" size={24} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="font-heading font-semibold text-lg mb-2">{title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="What We Can Solve" subtitle="Problems we often see in this field.">
         <div className="grid md:grid-cols-3 gap-6">
           {industry.challenges.map(([title, text]) => (
             <div key={title} className="reveal bg-card rounded-xl p-6 card-elevated">
@@ -48,11 +80,28 @@ const IndustryDetail = () => {
         </div>
       </Section>
 
-      <Section title="How We Can Help" subtitle="Choose one service or combine several.">
+      <Section title="How We Solve It" subtitle="The services behind every product we build." muted>
         <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {industry.solutions.map(([slug, text]) => {
             const s = findService(slug)!;
             return <LinkCard key={slug} to={`/services/${slug}`} icon={s.icon} title={s.title} desc={text} action="See the service" />;
+          })}
+        </div>
+      </Section>
+
+      <Section title="Why Aspireedge">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {whyAspireedge.map(([title, text], i) => {
+            const Icon = whyIcons[i];
+            return (
+              <div key={title} className="reveal bg-card rounded-xl p-6 card-elevated">
+                <span className="w-12 h-12 rounded-lg brand-gradient shadow-md flex items-center justify-center mb-4">
+                  <Icon className="text-white" size={24} aria-hidden="true" />
+                </span>
+                <h3 className="font-heading font-semibold text-lg mb-2">{title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{text}</p>
+              </div>
+            );
           })}
         </div>
       </Section>
@@ -80,6 +129,7 @@ const IndustryDetail = () => {
       </Section>
       <ShareButtons title={`${industry.heading}: Aspireedge, Bhubaneswar`} />
       <Byline />
+      <ReadyToWork about={about} />
     </>
   );
 };

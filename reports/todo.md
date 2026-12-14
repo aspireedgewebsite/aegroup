@@ -14,7 +14,7 @@ and names starting with VITE_ are settings on Vercel (see .env.example).
 - [ ] Case studies: client, title, problem, solution and result, with the client's permission
 - [ ] Open jobs, if there are any: title, type (such as full time), place and a short summary
 - [ ] Our Culture page: what a working day is like, team photos and events
-- [ ] Product page: any other Aspireedge products, with name, purpose and link
+- [ ] Product page: the name, purpose and launch date of our own product, when it can be announced
 - [ ] Real testimonials: quote, name and course, with permission
 - [ ] Real placement stories: quote, name and role, with permission
 - [ ] Sample certificate image: save it in public/images/ and put its path here

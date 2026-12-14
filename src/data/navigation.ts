@@ -23,7 +23,7 @@ export interface MenuGroup {
   /** Card on the right of the open menu. */
   feature: { title: string; text: string; action: string; to: string; icon: LucideIcon };
 }
-export type MenuEntry = MenuGroup | { label: string; to: string };
+export type MenuEntry = MenuGroup | { label: string; to: string; soon?: boolean };
 
 const marketing = units.find((u) => u.name === "Aspireedge Marketing");
 
@@ -51,21 +51,21 @@ export const menu: MenuEntry[] = [
   {
     label: "Industry",
     items: [
-      { label: "Medical & Pharma", desc: "Less paperwork, easier access to records and reports.", icon: HeartPulse, to: "/industries/medical-pharma" },
-      { label: "Education", desc: "Websites, portals and AI help for schools and colleges.", icon: School, to: "/industries/education" },
-      { label: "Solar", desc: "Enquiries, quotes and plant data in one place.", icon: Sun, to: "/industries/solar" },
-      { label: "Travel & Hospitality", desc: "Direct bookings and faster answers for guests.", icon: Plane, to: "/industries/travel-hospitality" },
-      { label: "Enterprises", desc: "Connected systems, reporting and AI agents for teams.", icon: Building2, to: "/industries/enterprises" },
-      { label: "AI", desc: "Data, engineering and interfaces for AI products.", icon: Sparkles, to: "/industries/ai" },
-      { label: "Marketing", desc: "Campaign data, landing pages and content workflows.", icon: Megaphone, to: "/industries/marketing" },
+      { label: "Medical & Pharma", desc: "Clinic, pharmacy and patient software.", icon: HeartPulse, to: "/industries/medical-pharma" },
+      { label: "Education", desc: "Learning platforms, school software and student apps.", icon: School, to: "/industries/education" },
+      { label: "Solar", desc: "Software products for solar companies.", icon: Sun, to: "/industries/solar" },
+      { label: "Travel & Hospitality", desc: "A connected ecosystem for travel agencies and hotels.", icon: Plane, to: "/industries/travel-hospitality" },
+      { label: "Enterprises", desc: "ERP, CRM, workflows and AI agents for teams.", icon: Building2, to: "/industries/enterprises" },
+      { label: "AI", desc: "AI agents, chatbots and AI products.", icon: Sparkles, to: "/industries/ai" },
+      { label: "Marketing", desc: "Campaign, lead and content software.", icon: Megaphone, to: "/industries/marketing" },
     ],
     feature: {
-      title: "Technology that fits your field", icon: Building2,
-      text: "See the common problems in each industry and how our technical team can help.",
+      title: "Software made for your field", icon: Building2,
+      text: "See the products we can build for your industry and the problems they solve.",
       action: "See all industries", to: "/industries",
     },
   },
-  { label: "Product", to: "/products" },
+  { label: "Product", to: "/products", soon: true },
   {
     label: "Insight",
     items: [

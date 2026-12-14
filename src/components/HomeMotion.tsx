@@ -19,8 +19,7 @@ export const HeroMotion = () => {
       whenIdle(() => {
         if (motionOff()) return;
         const hero = marker.current?.parentElement;
-        const words = [...(hero?.querySelectorAll<HTMLElement>("h1 [data-word]") ?? [])];
-        const lines = [...new Set(words.map((w) => w.offsetTop))];
+        const lines = [...(hero?.querySelectorAll<HTMLElement>("h1 [data-line]") ?? [])];
         const rest = [...(hero?.querySelectorAll<HTMLElement>("[data-hero-step]") ?? [])];
         const phone = isPhone();
         const slide = (el: HTMLElement, step: number) =>
@@ -29,7 +28,7 @@ export const HeroMotion = () => {
           });
         // Someone who has already scrolled down should not see the text jump
         if (window.scrollY < 100) {
-          words.forEach((w) => slide(w, lines.indexOf(w.offsetTop)));
+          lines.forEach(slide);
           rest.forEach((el, i) => slide(el, lines.length + i));
         }
         if (!phone) setNetwork(true);
@@ -45,36 +44,6 @@ export const HeroMotion = () => {
           <HeroNetwork />
         </Suspense>
       )}
-    </>
-  );
-};
-
-/**
- * Splits text into words that can move on their own. The text in the HTML stays the same.
- * With "gradient", the colours run across the whole phrase, as they would on one piece of text.
- */
-export const Words = ({ text, gradient = "" }: { text: string; gradient?: string }) => {
-  const words = text.split(" ");
-  let before = 0;
-  return (
-    <>
-      {words.map((word, i) => {
-        const start = before / text.length;
-        const width = word.length / text.length;
-        before += word.length + 1;
-        return (
-          <span key={i}>
-            <span
-              data-word
-              className={`inline-block ${gradient && `${gradient} pb-[0.12em] -mb-[0.12em]`}`}
-              style={gradient ? { backgroundSize: `${100 / width}% 100%`, backgroundPosition: `${(start / (1 - width)) * 100}% 0` } : undefined}
-            >
-              {word}
-            </span>
-            {i < words.length - 1 && " "}
-          </span>
-        );
-      })}
     </>
   );
 };

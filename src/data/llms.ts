@@ -46,12 +46,12 @@ ${event()}
 ## Main pages
 
 ${link("Technical services", "/services", "AI, data, software and web services for businesses")}
-${link("Industries", "/industries", "how our technical services can help each industry")}
+${link("Industries", "/industries", "software products we build for each industry")}
 ${link("Courses", "/courses", `all ${courses.length} courses`)}
 ${link("Internships", "/internships", "internships with real projects, mentorship and a certificate")}
 ${link("AI Agent workshop", workshop.path, `${workshop.dateText}, ₹${workshop.price}`)}
 ${link("Courses in Bhubaneswar", "/bhubaneswar", "local information")}
-${link("Learning platform", "/products", "where students register and study")}
+${link("Product", "/products", "our own product, in development and coming soon")}
 ${link("FAQ", "/faq", "answers to common questions")}
 ${link("About", "/about", "who we are")}
 ${link("Our culture", "/culture", "how we work")}
@@ -122,6 +122,9 @@ ${industries
 URL: ${SITE_URL}/industries/${i.slug}
 
 ${i.answer}
+
+Software Aspireedge can build:
+${bullets(i.products.map(([name, text]) => `${name}: ${text}`))}
 
 Common challenges:
 ${bullets(i.challenges.map(([name, text]) => `${name}: ${text}`))}`,

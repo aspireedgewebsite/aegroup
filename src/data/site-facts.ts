@@ -106,7 +106,7 @@ export interface Opening {
 export const openings = todo("Open jobs, if there are any: title, type (such as full time), place and a short summary") as Fact<Opening[]>;
 
 export const teamLife = todo("Our Culture page: what a working day is like, team photos and events") as Fact;
-export const moreProducts = todo("Product page: any other Aspireedge products, with name, purpose and link") as Fact;
+export const moreProducts = todo("Product page: the name, purpose and launch date of our own product, when it can be announced") as Fact;
 
 export interface Testimonial {
   quote: string;

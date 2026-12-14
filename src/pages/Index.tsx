@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Award, Briefcase, Calendar, ExternalLink, GraduationCap, Users } from "lucide-react";
 import FaqList from "@/components/FaqList";
 import HeroVisual from "@/components/HeroVisual";
-import { CardSlider, Counter, HeroMotion, Marquee, Words } from "@/components/HomeMotion";
+import { CardSlider, Counter, HeroMotion, Marquee } from "@/components/HomeMotion";
 import { Byline, CourseCard, LinkCard, Section } from "@/components/PageParts";
 import { FollowUs, TrustSignals } from "@/components/Social";
 import { Button } from "@/components/ui/button";
@@ -43,9 +43,19 @@ const Index = () => (
       <HeroMotion />
       <div className="container mx-auto px-4 relative z-10 pt-24 pb-16 lg:pt-16 lg:pb-0 grid lg:grid-cols-2 gap-12 items-center">
         <div>
-          <h1 className="font-heading text-4xl md:text-6xl font-bold text-primary-foreground leading-tight mb-6">
-            <Words text="Aspireedge - Technology, Learning &amp; Marketing" />{" "}
-            <Words text="Under One Group" gradient="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent" />
+          <h1 className="font-heading font-bold text-primary-foreground leading-tight mb-6">
+            <span data-line className="block text-5xl md:text-7xl mb-2">
+              Aspireedge <span className="text-accent">-</span>
+            </span>{" "}
+            <span data-line className="block text-3xl md:text-5xl lg:text-4xl xl:text-5xl xl:leading-tight">
+              <span className="hero-word">Technology</span>, <span className="hero-word">Learning</span>
+            </span>{" "}
+            <span data-line className="block text-3xl md:text-5xl lg:text-4xl xl:text-5xl xl:leading-tight">
+              &amp; <span className="hero-word">Marketing</span>
+            </span>{" "}
+            <span data-line className="block text-3xl md:text-5xl lg:text-4xl xl:text-5xl xl:leading-tight mt-2">
+              <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Under One Group</span>
+            </span>
           </h1>
           <p data-hero-step className="text-primary-foreground/85 text-xl mb-8 leading-relaxed">
             AI, software and web services for businesses, and practical courses and internships for students and professionals.

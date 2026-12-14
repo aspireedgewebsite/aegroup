@@ -8,25 +8,38 @@ export interface Industry {
   seoDescription: string;
   heading: string;
   lead: string;
+  /** Photo in public/images/industries/<slug>.webp (sources in reports/photo-credits.md). */
+  photoAlt: string;
   /** Two or three sentences that answer "how can Aspireedge help this industry?" */
   answer: string;
+  /** Software we can build for this industry. Possible products, not finished ones. */
+  products: [title: string, text: string][];
   challenges: [title: string, text: string][];
   /** Service slug, and what that service can do in this industry. */
   solutions: [service: string, text: string][];
 }
 
 /**
- * What our services can do for each industry. These describe common problems and possible solutions.
+ * The software we build for each industry. These describe common problems and products we can build, not past projects.
  * Do not add client names, results or numbers here: those belong in caseStudies in site-facts.ts, with permission.
  */
 export const industries: Industry[] = [
   {
     slug: "medical-pharma", name: "Medical & Pharma", icon: HeartPulse,
-    seoTitle: "AI & Software for Medical and Pharma Teams | Aspireedge",
-    seoDescription: "AI, data, software and web solutions for clinics, hospitals and pharma companies, from Aspireedge in Bhubaneswar, Odisha. Tell us what slows your team down.",
-    heading: "Technology for Medical and Pharma",
-    lead: "AI, data, software and web solutions for clinics, hospitals, diagnostic centres and pharma companies.",
-    answer: "Aspireedge can help medical and pharma organisations with document search, appointment and enquiry systems, reporting and websites. Our tools support staff with information and routine work. Medical decisions always stay with qualified professionals.",
+    seoTitle: "Medical & Pharma Software Development | Aspireedge",
+    seoDescription: "Aspireedge builds software for clinics, hospitals and pharma companies: appointments, patient portals, stock, dashboards and AI help. Bhubaneswar, Odisha.",
+    heading: "Software Products for Medical and Pharma",
+    lead: "We build software for clinics, hospitals, diagnostic centres and pharma companies.",
+    photoAlt: "Stethoscope beside a person typing on a laptop",
+    answer: "Aspireedge builds software products for medical and pharma organisations, from appointment booking and patient portals to stock tracking and AI document search. Our tools support staff with information and routine work. Medical decisions always stay with qualified professionals.",
+    products: [
+      ["Clinic Management Software", "Appointments, patient visits, billing and daily reports in one system."],
+      ["Patient Portal", "Book a visit, see reports and receive reminders from a phone."],
+      ["Pharmacy and Stock System", "Track batches, expiry dates and stock levels, with alerts before items run out."],
+      ["Pharma Field Sales App", "Visits, orders and samples recorded by the field team as they work."],
+      ["AI Document Assistant", "Answers staff questions from your approved documents and shows the source."],
+      ["Health Dashboards", "Appointments, sales and stock on one screen."],
+    ],
     challenges: [
       ["Information is scattered", "Policies, product documents and reports sit in different folders, and staff lose time looking for the right version."],
       ["Too many routine calls", "Front-desk teams answer the same questions about timings, services and preparation all day."],
@@ -41,11 +54,20 @@ export const industries: Industry[] = [
   },
   {
     slug: "education", name: "Education", icon: School,
-    seoTitle: "AI, Web and Software Solutions for Education | Aspireedge",
-    seoDescription: "Websites, portals, dashboards and AI assistants for schools, colleges and institutes, from Aspireedge, an EdTech company in Bhubaneswar, Odisha, India.",
-    heading: "Technology for Schools, Colleges and Institutes",
-    lead: "Websites, portals, data and AI tools, from a company that runs its own courses and learning platform.",
-    answer: "Aspireedge can help schools, colleges and training institutes with admission enquiries, student portals, reporting and AI assistants. We run our own online courses, so we know the work from both sides: teaching and technology.",
+    seoTitle: "Education Software & Learning Products | Aspireedge",
+    seoDescription: "Aspireedge builds education software: learning platforms, school and college management, student apps, online exams and AI tutors. Based in Bhubaneswar, Odisha.",
+    heading: "Education Software and Learning Products",
+    lead: "We build software products for schools, colleges, coaching institutes and training companies, and we run our own courses too.",
+    photoAlt: "Students studying at long tables in a university library",
+    answer: "Aspireedge builds software products for education and learning, such as learning platforms, student portals, online exams and AI study assistants. We also teach: we run our own courses and internships, so we know what students, teachers and administrators need from software.",
+    products: [
+      ["Learning Management System", "Courses, videos, assignments, progress and certificates on one platform."],
+      ["School and College Management Software", "Admissions, attendance, fees, timetables and results in one place."],
+      ["Student and Parent App", "Notices, homework, results and fee reminders on the phone."],
+      ["Online Exam Platform", "Question banks, timed tests, marking and result reports."],
+      ["AI Study Assistant", "Answers questions from your own course material and suggests what to practise."],
+      ["Admissions Website", "Course pages and enquiry forms that send every lead to one list."],
+    ],
     challenges: [
       ["Enquiries get lost", "Admission questions arrive by phone, email and WhatsApp, and nobody sees the full list."],
       ["Students need quick answers", "The same questions on dates, fees and documents come back every term."],
@@ -60,11 +82,20 @@ export const industries: Industry[] = [
   },
   {
     slug: "solar", name: "Solar", icon: Sun,
-    seoTitle: "Software, Data and Web Solutions for Solar | Aspireedge",
-    seoDescription: "Websites, quotation tools, dashboards and AI assistants for solar installers and energy companies, from Aspireedge in Bhubaneswar, Odisha. Ask for a quote.",
-    heading: "Technology for Solar Companies",
-    lead: "Websites, quotation tools, dashboards and AI assistants for solar installers, dealers and plant operators.",
-    answer: "Aspireedge can help solar companies collect enquiries, prepare quotes faster, track installations and read plant data. We build the website, the internal tools and the dashboards, and connect them so that your team enters information once.",
+    seoTitle: "Solar Software Products for Solar Companies | Aspireedge",
+    seoDescription: "Aspireedge builds solar software for solar companies: quotation tools, installation tracking, plant monitoring, service apps and customer portals. Odisha.",
+    heading: "Solar Software Products for Solar Companies",
+    lead: "We build software for solar installers, dealers, EPC companies and plant operators.",
+    photoAlt: "Workers on a lift installing solar panels on a canopy",
+    answer: "Aspireedge builds solar software products for solar companies. They cover the whole job: collecting enquiries, preparing quotes, tracking installations, monitoring generation and handling service requests. Your team enters information once and everyone works from the same record.",
+    products: [
+      ["Solar CRM", "Every enquiry, site visit and follow-up in one list."],
+      ["Quotation Software", "System size, components, price and savings estimate in a ready-to-send quote."],
+      ["Installation Tracker", "Survey, approvals, material, installation and handover, step by step for each site."],
+      ["Plant Monitoring Dashboard", "Generation from several sites on one screen, with alerts for unusual drops."],
+      ["Service and Maintenance App", "Complaints, visits, photos and spare parts recorded by technicians on site."],
+      ["Customer Portal", "Documents, warranty details, generation and service requests for each customer."],
+    ],
     challenges: [
       ["Slow quotes", "Each quote is worked out by hand, and interested customers move on while they wait."],
       ["No view of installations", "Site visits, approvals and installation dates are followed in calls and chat messages."],
@@ -79,11 +110,20 @@ export const industries: Industry[] = [
   },
   {
     slug: "travel-hospitality", name: "Travel & Hospitality", icon: Plane,
-    seoTitle: "AI & Web Solutions for Travel and Hospitality | Aspireedge",
-    seoDescription: "Booking websites, AI assistants and dashboards for hotels, travel agencies and tour operators, from Aspireedge in Bhubaneswar, Odisha. Talk to our team.",
-    heading: "Technology for Travel and Hospitality",
-    lead: "Booking websites, AI assistants and dashboards for hotels, travel agencies, tour operators and restaurants.",
-    answer: "Aspireedge can help hotels, travel agencies and tour operators take direct enquiries and bookings, answer guests faster and understand demand. We build the website, the booking flow and the reports behind it.",
+    seoTitle: "Travel Agency Software & Hotel Systems | Aspireedge",
+    seoDescription: "Aspireedge builds a complete digital ecosystem for travel agencies and hotels: booking website, CRM, itinerary builder, payments, apps and AI help in one.",
+    heading: "A Complete Digital Ecosystem for Travel Agencies and Hotels",
+    lead: "We build connected software for travel agencies, tour operators, hotels and restaurants.",
+    photoAlt: "Reception desk in a hotel lobby",
+    answer: "Aspireedge builds a connected ecosystem for travel agencies and hotels: the booking website, customer records, itineraries, payments, partner access and reports all share the same data. You can start with one part and add the others when you need them.",
+    products: [
+      ["Booking Website and App", "Packages, rooms, dates and prices, with online enquiry or booking."],
+      ["Travel CRM", "Every lead, traveller, conversation and follow-up in one place."],
+      ["Itinerary and Quote Builder", "Day-by-day plans with hotels, transport and prices, ready to send."],
+      ["Agent and Supplier Portal", "Rates, availability and bookings shared with your partners."],
+      ["Payments and Accounts", "Advance, balance, refunds and supplier dues for each booking."],
+      ["AI Travel Assistant", "Answers common questions at any hour and passes the rest to your team."],
+    ],
     challenges: [
       ["Few direct bookings", "Guests find you on other platforms because your own website is slow or cannot take a booking."],
       ["Questions at all hours", "Travellers ask about rooms, routes and rules when the desk is closed."],
@@ -98,11 +138,20 @@ export const industries: Industry[] = [
   },
   {
     slug: "enterprises", name: "Enterprises", icon: Building2,
-    seoTitle: "Enterprise AI, Data & Software Solutions | Aspireedge",
-    seoDescription: "AI agents, data platforms, custom software and technology advice for enterprises, from Aspireedge in Bhubaneswar, Odisha. Start with one clear problem.",
-    heading: "AI, Data and Software for Enterprises",
-    lead: "AI agents, data platforms, custom software and advice for organisations with several teams and systems.",
-    answer: "Aspireedge can help enterprises connect separate systems, agree on one set of figures and automate repeated work with AI agents. We suggest starting with one well-defined problem, measuring the result and then deciding what comes next.",
+    seoTitle: "Enterprise Software, AI & Data Products | Aspireedge",
+    seoDescription: "Aspireedge builds enterprise software: ERP and CRM modules, workflow automation, AI agents and dashboards for growing companies. Based in Bhubaneswar, Odisha.",
+    heading: "Enterprise Software, AI and Data Products",
+    lead: "We build software, AI agents and data platforms for organisations with several teams and systems.",
+    photoAlt: "Modern office building with coloured glass panels",
+    answer: "Aspireedge builds software products for enterprises, such as ERP and CRM modules, approval workflows, AI agents and management dashboards. We connect them to the systems you already run. We suggest starting with one well-defined problem and measuring the result.",
+    products: [
+      ["Custom ERP Modules", "Purchase, inventory, projects and finance, built around your own process."],
+      ["CRM Platform", "Leads, customers, quotes and support in one record."],
+      ["Workflow Automation", "Requests and approvals that move by themselves, with a full history."],
+      ["AI Agents for Teams", "Agents for defined internal tasks, with people approving important steps."],
+      ["Management Dashboards", "One set of figures for every department."],
+      ["Employee Portal", "Leave, documents, notices and training in one place."],
+    ],
     challenges: [
       ["Systems do not talk", "Teams copy the same information between tools, and mistakes follow."],
       ["Different numbers for one question", "Two departments report two figures, and meetings are spent finding out why."],
@@ -117,11 +166,20 @@ export const industries: Industry[] = [
   },
   {
     slug: "ai", name: "AI", icon: Sparkles,
-    seoTitle: "Engineering and Data Support for AI Teams | Aspireedge",
-    seoDescription: "Data pipelines, AI agents, cloud software and interface design for AI startups and product teams, from Aspireedge in Bhubaneswar, Odisha. Tell us your idea.",
-    heading: "Engineering for AI Startups and Product Teams",
-    lead: "Data pipelines, agents, cloud software and interface design for teams that are building with AI.",
-    answer: "Aspireedge can help AI startups and product teams turn a prototype into something people can use. We work on the parts around the model: clean data, retrieval, testing, cloud software and an interface that people understand.",
+    seoTitle: "AI Product Development for Startups & Teams | Aspireedge",
+    seoDescription: "Aspireedge builds AI products: agents, chatbots, document search, voice assistants and prediction tools for startups and businesses. Bhubaneswar, Odisha, India.",
+    heading: "AI Product Development",
+    lead: "We build AI products for startups, product teams and businesses, from first prototype to working software.",
+    photoAlt: "Program code on a computer monitor",
+    answer: "Aspireedge builds AI products such as agents, chatbots, document search and prediction tools. We work on the whole product and not only the model: clean data, testing on real questions, cloud software and an interface that people understand.",
+    products: [
+      ["AI Agents", "Software that plans, uses your tools and completes a defined task."],
+      ["Business Chatbots", "Website and WhatsApp assistants that answer from your own content."],
+      ["AI Document Search", "Ask a question and get the answer with its source."],
+      ["Voice Assistants", "Speech-based help for calls, forms and field work."],
+      ["Prediction Tools", "Models that estimate demand, risk or delays from your past records."],
+      ["AI Features for Your App", "Add summaries, recommendations or smart search to software you already have."],
+    ],
     challenges: [
       ["The demo works, the product does not", "A prototype answers well in a meeting but fails on real questions."],
       ["Data is not ready", "Documents and records need cleaning before a model can use them."],
@@ -136,11 +194,20 @@ export const industries: Industry[] = [
   },
   {
     slug: "marketing", name: "Marketing", icon: Megaphone,
-    seoTitle: "AI, Data & Web Tools for Marketing Teams | Aspireedge",
-    seoDescription: "Landing pages, campaign dashboards and AI content workflows for marketing teams and agencies, from Aspireedge in Bhubaneswar, Odisha. Ask us for a quote.",
-    heading: "Technology for Marketing Teams and Agencies",
-    lead: "Landing pages, campaign dashboards and AI-assisted workflows for marketing teams and agencies.",
-    answer: "Aspireedge can help marketing teams and agencies build landing pages, bring campaign figures into one report and use AI for first drafts, with a person approving the final version. Our own digital marketing service, Aspireedge Marketing, is coming soon.",
+    seoTitle: "Marketing Software & AI Tools for Agencies | Aspireedge",
+    seoDescription: "Aspireedge builds marketing software: campaign dashboards, lead management, landing page builders and AI content tools for teams and agencies. Odisha, India.",
+    heading: "Marketing Software Products for Teams and Agencies",
+    lead: "We build software that helps marketing teams and agencies plan, publish and measure.",
+    photoAlt: "Laptop on a desk showing charts and graphs",
+    answer: "Aspireedge builds software products for marketing teams and agencies, such as campaign dashboards, lead management and AI content tools. A person always approves the final content. Our own digital marketing service, Aspireedge Marketing, is coming soon.",
+    products: [
+      ["Campaign Dashboard", "Ads, social media and website results in one report."],
+      ["Lead Management System", "Leads from every channel, scored, assigned and followed up."],
+      ["Landing Page Builder", "Pages in your brand style that the team can publish without a developer."],
+      ["AI Content Studio", "First drafts that follow your brand guide, with an approval step."],
+      ["Social Media Planner", "A shared calendar for posts, approvals and results."],
+      ["Client Portal for Agencies", "Reports, files and approvals for each client in one place."],
+    ],
     challenges: [
       ["Figures in many places", "Ads, social media and website results each have their own report."],
       ["Landing pages take weeks", "Campaigns wait while a small page goes through a long queue."],
@@ -154,5 +221,15 @@ export const industries: Industry[] = [
     ],
   },
 ];
+
+/** The same for every industry. Facts only: no client numbers or ratings. */
+export const whyAspireedge: [title: string, text: string][] = [
+  ["One Team for the Whole Job", "AI, data, software, websites and design are handled by one team, so you do not have to connect several suppliers."],
+  ["Plan and Cost in Writing", "We agree the scope, deliverables, timeline and cost in writing before any work starts."],
+  ["You See the Progress", "We work in stages and show you each one, so you can give feedback while changes are still easy."],
+  ["We Explain What We Build", "We also teach technology, so you get clear handover and documentation that your team can follow."],
+];
+
+export const industryPhoto = (slug: string, small = false) => `/images/industries/${slug}${small ? "-640" : ""}.webp`;
 
 export const findIndustry = (slug?: string) => industries.find((i) => i.slug === slug);
