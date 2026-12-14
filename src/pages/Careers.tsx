@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail } from "lucide-react";
-import { Byline, LinkCard, PageHero, Section, TodoNote } from "@/components/PageParts";
+import { Byline, LinkCard, PageHero, Section, TodoNote, WithPhoto } from "@/components/PageParts";
 import { Button } from "@/components/ui/button";
 import { internships } from "@/data/internships";
 import { brand, known, openings } from "@/data/site-facts";
@@ -59,10 +59,12 @@ const Careers = () => {
         </div>
       </Section>
 
-      <Section title="How We Work" narrow>
-        <p className="text-lg text-muted-foreground leading-relaxed text-center">
+      <Section title="How We Work">
+        <WithPhoto photo="office-desk">
+        <p className="text-lg text-muted-foreground leading-relaxed">
           Read about <Link to="/culture" className="text-primary underline underline-offset-4">our culture</Link> before you apply.
         </p>
+        </WithPhoto>
       </Section>
       <Byline />
     </>

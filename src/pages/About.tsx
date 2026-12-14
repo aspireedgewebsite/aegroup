@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Lightbulb, Target } from "lucide-react";
-import { Byline, CheckList, Nap, PageHero, Section } from "@/components/PageParts";
+import { Byline, CheckList, Nap, PageHero, Section, WithPhoto } from "@/components/PageParts";
 import { PageVideos } from "@/components/Social";
 import { Button } from "@/components/ui/button";
 import { brand, company, known, office } from "@/data/site-facts";
@@ -33,14 +33,16 @@ const About = () => {
         </Button>
       </PageHero>
 
-      <Section title="Who We Are" narrow>
-        <p className="text-lg text-foreground/90 leading-relaxed text-center">{brand.description}</p>
-        <p className="text-muted-foreground leading-relaxed text-center mt-6">
+      <Section title="Who We Are">
+        <WithPhoto photo="meeting">
+        <p className="text-lg text-foreground/90 leading-relaxed">{brand.description}</p>
+        <p className="text-muted-foreground leading-relaxed mt-6">
           We work to close the gap between what people study and what employers and businesses need. Our technical team
           builds systems for organisations, and our courses teach the same kinds of skills through practical projects.
         </p>
-        {founded && <p className="text-muted-foreground text-center mt-6">Aspireedge was founded on {formatDate(founded)}.</p>}
-        {employees && <p className="text-center font-heading text-xl font-semibold text-primary mt-6">A team of {employees}+ people</p>}
+        {founded && <p className="text-muted-foreground mt-6">Aspireedge was founded on {formatDate(founded)}.</p>}
+        {employees && <p className="font-heading text-xl font-semibold text-primary mt-6">A team of {employees}+ people</p>}
+        </WithPhoto>
       </Section>
 
       <Section muted>

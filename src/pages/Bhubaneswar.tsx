@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import FaqList from "@/components/FaqList";
-import { Byline, CourseCard, Nap, PageHero, QuickAnswer, Section, TodoNote } from "@/components/PageParts";
+import { Byline, CourseCard, Nap, PageHero, QuickAnswer, Section, TodoNote, WithPhoto } from "@/components/PageParts";
 import { Button } from "@/components/ui/button";
 import { courseCategories, courses } from "@/data/courses";
 import { coreFaqs } from "@/data/faqs";
@@ -27,7 +27,8 @@ const Bhubaneswar = () => {
         </Button>
       </PageHero>
 
-      <Section narrow>
+      <Section>
+        <WithPhoto photo={"study"}>
         <QuickAnswer>
           Aspireedge is based in Bhubaneswar, Odisha, and offers {courses.length} courses in AI, data, software, cloud, business and
           design. Lessons run on our online learning platform, so you can study from any part of the city or the state, with a local team
@@ -45,6 +46,7 @@ const Bhubaneswar = () => {
           {colleges && <p>Our students come from colleges including {colleges.join(", ")}.</p>}
           <TodoNote of={trust.studentColleges} />
         </div>
+        </WithPhoto>
       </Section>
 
       {courseCategories.map((category, i) => (

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Hammer, HeartHandshake, MessageSquare, Scale } from "lucide-react";
-import { Byline, PageHero, Section, TodoNote } from "@/components/PageParts";
+import { Byline, PageHero, Section, TodoNote, WithPhoto } from "@/components/PageParts";
 import { Button } from "@/components/ui/button";
 import { teamLife } from "@/data/site-facts";
 
@@ -41,12 +41,14 @@ const Culture = () => (
       </div>
     </Section>
 
-    <Section title="Technology and Teaching Together" muted narrow>
-      <p className="text-lg text-muted-foreground leading-relaxed text-center">
+    <Section title="Technology and Teaching Together" muted>
+      <WithPhoto photo="study">
+      <p className="text-lg text-muted-foreground leading-relaxed">
         Aspireedge builds technology for businesses and teaches technology to learners. Each side helps the other: project work keeps our
         courses practical, and teaching keeps our explanations clear.
       </p>
-      <p className="text-center mt-4"><TodoNote of={teamLife} /></p>
+      <p className="mt-4"><TodoNote of={teamLife} /></p>
+      </WithPhoto>
     </Section>
     <Byline />
   </>

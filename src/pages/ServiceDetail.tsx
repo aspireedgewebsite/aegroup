@@ -2,12 +2,13 @@ import { useParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import EnquiryForm from "@/components/EnquiryForm";
 import FaqList from "@/components/FaqList";
-import { Byline, CheckList, CourseCard, LinkCard, PageHero, QuickAnswer, Section, Steps } from "@/components/PageParts";
+import { Byline, CheckList, CourseCard, LinkCard, PageHero, QuickAnswer, Section, Steps, WithPhoto } from "@/components/PageParts";
 import { ShareButtons } from "@/components/Social";
 import { Button } from "@/components/ui/button";
 import { findCourse } from "@/data/courses";
 import { serviceFaqs } from "@/data/faqs";
 import { findInternship } from "@/data/internships";
+import { servicePhotos } from "@/data/photos";
 import { findService, serviceProcess } from "@/data/services";
 import { whatsappUrl } from "@/lib/links";
 import NotFound from "./NotFound";
@@ -40,10 +41,12 @@ const ServiceDetail = () => {
         </Button>
       </PageHero>
 
-      <Section narrow>
+      <Section>
+        <WithPhoto photo={servicePhotos[service.slug]}>
         <QuickAnswer>
           Aspireedge provides {service.title} from Bhubaneswar, Odisha, India. {service.solution}
         </QuickAnswer>
+        </WithPhoto>
       </Section>
 
       <Section muted>

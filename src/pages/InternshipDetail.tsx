@@ -2,12 +2,13 @@ import { useParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import EnquiryForm from "@/components/EnquiryForm";
 import FaqList from "@/components/FaqList";
-import { Byline, CheckList, CourseCard, FactTable, LinkCard, PageHero, QuickAnswer, Section } from "@/components/PageParts";
+import { Byline, CheckList, CourseCard, FactTable, LinkCard, PageHero, QuickAnswer, Section, WithPhoto } from "@/components/PageParts";
 import { ShareButtons } from "@/components/Social";
 import { Button } from "@/components/ui/button";
 import { findCourse } from "@/data/courses";
 import { coreFaqs, list } from "@/data/faqs";
 import { findInternship, internshipBenefits } from "@/data/internships";
+import { internshipPhotos } from "@/data/photos";
 import { findService } from "@/data/services";
 import { internshipFacts } from "@/data/site-facts";
 import { lmsLinkProps, whatsappUrl } from "@/lib/links";
@@ -43,11 +44,13 @@ const InternshipDetail = () => {
         </Button>
       </PageHero>
 
-      <Section narrow>
+      <Section>
+        <WithPhoto photo={internshipPhotos[internship.slug]}>
         <QuickAnswer>
           The Aspireedge {name} gives you real project work in {list(internship.skills.slice(0, 3))}, with mentorship, a
           certificate and placement assistance. Aspireedge is based in Bhubaneswar, Odisha, and offers remote and hybrid options.
         </QuickAnswer>
+        </WithPhoto>
       </Section>
 
       <Section title="What You'll Do" muted narrow>

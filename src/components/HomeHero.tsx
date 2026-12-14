@@ -60,6 +60,8 @@ const useSlidingLine = () => {
       bar.style.opacity = "1";
     }, motionOff() ? 0 : 1100);
     const timer = motionOff() ? undefined : setInterval(() => {
+      // Phones: wait for the first touch, as the waves do
+      if (isPhone() && !document.documentElement.classList.contains("touched")) return;
       if (document.hidden || window.scrollY > window.innerHeight) return;
       active = (active + 1) % words.length;
       place();
@@ -88,9 +90,10 @@ const useEntrance = () => {
         duration: phone ? 350 : 450, delay: i * (phone ? 50 : 90), easing: EASE, fill: "backwards",
       }),
     );
+    if (phone) return;
     hero.current!.querySelectorAll<HTMLElement>("[data-step]").forEach((el, i) =>
-      el.animate([{ opacity: phone ? 1 : 0, transform: `translateY(${phone ? 8 : 18}px)` }, { opacity: 1, transform: "none" }], {
-        duration: 350, delay: (phone ? 150 : 400) + i * 80, easing: EASE, fill: "backwards",
+      el.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], {
+        duration: 350, delay: 400 + i * 80, easing: EASE, fill: "backwards",
       }),
     );
   }, []);

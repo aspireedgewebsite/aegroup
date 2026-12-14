@@ -2,12 +2,13 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import EnquiryForm from "@/components/EnquiryForm";
 import FaqList from "@/components/FaqList";
-import { Byline, CheckList, CompareTable, CourseCard, CourseInfoButton, LinkCard, PageHero, QuickAnswer, Section, Steps } from "@/components/PageParts";
+import { Byline, CheckList, CompareTable, CourseCard, CourseInfoButton, LinkCard, PageHero, QuickAnswer, Section, Steps, WithPhoto } from "@/components/PageParts";
 import { PageVideos, ShareButtons, TrustSignals } from "@/components/Social";
 import { Button } from "@/components/ui/button";
 import { comparisons, enrollSteps, findCourse } from "@/data/courses";
 import { courseFaqs, list } from "@/data/faqs";
 import { findInternship } from "@/data/internships";
+import { coursePhotos } from "@/data/photos";
 import { findService } from "@/data/services";
 import { known, office } from "@/data/site-facts";
 import { lmsLinkProps, whatsappUrl } from "@/lib/links";
@@ -44,7 +45,8 @@ const CourseDetail = () => {
         </Button>
       </PageHero>
 
-      <Section narrow>
+      <Section>
+        <WithPhoto photo={coursePhotos[course.slug]}>
         <QuickAnswer>
           The Aspireedge {name} covers {list(course.topics.map(([t]) => t))}. It is run by Aspireedge in Bhubaneswar, Odisha,
           through an online learning platform, and includes hands-on projects and a certificate when you complete it.
@@ -53,6 +55,7 @@ const CourseDetail = () => {
           <h2 className="font-heading text-3xl font-bold mb-4">Overview</h2>
           <p className="text-muted-foreground leading-relaxed text-lg">{course.about}</p>
         </div>
+        </WithPhoto>
       </Section>
 
       <Section title={`What You'll Learn in ${course.short}`} muted>

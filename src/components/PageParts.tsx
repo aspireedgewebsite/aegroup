@@ -7,6 +7,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
 import type { Course } from "@/data/courses";
 import { brand, isTodo, known, office, type Fact, type Person } from "@/data/site-facts";
+import { photoAlt, photoFile, photoWidth, type Photo } from "@/data/photos";
 import { CONTENT_UPDATED, formatDate, lmsLinkProps } from "@/lib/links";
 
 /** Yellow reminder for missing facts. Only ever shown on the dev server. */
@@ -79,6 +80,29 @@ export const Section = ({ title, subtitle, muted, narrow, id, children }: Sectio
     </div>
   </section>
 );
+
+/** Text with a photo beside it (under it on phones). The photo is only downloaded when it is near the screen. */
+export const WithPhoto = ({ photo, children }: { photo: Photo; children: ReactNode }) => {
+  const file = photoFile(photo);
+  return (
+    <div className="grid lg:grid-cols-2 gap-10 items-center">
+      <div>{children}</div>
+      <div className="reveal rounded-3xl overflow-hidden shadow-xl aspect-[8/5] bg-muted">
+        <img
+          src={`${file}.webp`}
+          srcSet={`${file}-640.webp 640w, ${file}.webp ${photoWidth(photo)}w`}
+          sizes="(min-width: 1024px) 40rem, 100vw"
+          alt={photoAlt(photo)}
+          width={1080}
+          height={675}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+  );
+};
 
 /** Two or three plain sentences that search engines and AI tools can quote. */
 export const QuickAnswer = ({ children }: { children: ReactNode }) => (

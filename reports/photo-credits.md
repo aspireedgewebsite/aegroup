@@ -12,6 +12,28 @@ All photos are from Wikimedia Commons and are CC0 or public domain. They were cr
 | ai | Code on computer monitor (Unsplash).jpg | CC0 | https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg |
 | marketing | Laptop with many charts on screen on cluttered desk.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Laptop_with_many_charts_on_screen_on_cluttered_desk.jpg |
 
+# Page photos (public/images/photos)
+
+Also from Wikimedia Commons, CC0 or public domain, cropped and resized.
+
+| File | Photo | Licence | Source |
+| --- | --- | --- | --- |
+| robot | Alex Knight 2017-01-30 (Unsplash).jpg | CC0 | https://commons.wikimedia.org/wiki/File:Alex_Knight_2017-01-30_(Unsplash).jpg |
+| dashboard | Statistics on a laptop (Unsplash).jpg | CC0 | https://commons.wikimedia.org/wiki/File:Statistics_on_a_laptop_(Unsplash).jpg |
+| analytics | Analytics graphs on a MacBook screen.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Analytics_graphs_on_a_MacBook_screen.jpg |
+| data-centre | Data center roof.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Data_center_roof.jpg |
+| typing | Laptop and hands and wrists.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Laptop_and_hands_and_wrists.jpg |
+| online-shop | Online store on a screen (Unsplash).jpg | CC0 | https://commons.wikimedia.org/wiki/File:Online_store_on_a_screen_(Unsplash).jpg |
+| wireframes | Designer sketching Wireframes (Unsplash).jpg | CC0 | https://commons.wikimedia.org/wiki/File:Designer_sketching_Wireframes_(Unsplash).jpg |
+| desk | Laptop on a desk (Unsplash).jpg | CC0 | https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_(Unsplash).jpg |
+| office-desk | Laptop on desk book stacks (Unsplash).jpg | CC0 | https://commons.wikimedia.org/wiki/File:Laptop_on_desk_book_stacks_(Unsplash).jpg |
+| workspace | Laptop and coffee on a desk.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Laptop_and_coffee_on_a_desk.jpg |
+| meeting | Discussing business strategy (Unsplash).jpg | CC0 | https://commons.wikimedia.org/wiki/File:Discussing_business_strategy_(Unsplash).jpg |
+| padlock | James Sutton 2017-01-10 (Unsplash).jpg | CC0 | https://commons.wikimedia.org/wiki/File:James_Sutton_2017-01-10_(Unsplash).jpg |
+| blueprint | Original Blueprint of United States National Agricultural Library.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Original_Blueprint_of_United_States_National_Agricultural_Library.jpg |
+| circuit | Arduino ftdi chip-1.jpg | Public domain | https://commons.wikimedia.org/wiki/File:Arduino_ftdi_chip-1.jpg |
+| electric-car | EV Type2 Charging Cable.jpg | CC0 | https://commons.wikimedia.org/wiki/File:EV_Type2_Charging_Cable.jpg |
+
 # Certification logos
 
 Downloaded in December 2026 from the home page of each organisation. The logos belong to those organisations. The State Emblem of India was cropped out where it stood beside a logo, because its use is restricted by law.
