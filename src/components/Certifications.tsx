@@ -125,7 +125,8 @@ export const CertificationStrip = () => {
       <div className="px-4">
         <SectionHeading title="Certifications and Registrations" subtitle="Press a badge to see why it is needed and what we can do with it." />
       </div>
-      <div ref={box} data-no-reveal className="space-y-4">
+      {/* Not drawn until it is near the screen. The fixed height (three rows) keeps the page from moving. */}
+      <div ref={box} data-no-reveal className="space-y-4 h-80 [content-visibility:auto]">
         {rows.map((items, i) => (
           <div key={i} className={`${moving ? "overflow-hidden" : "overflow-x-auto no-scrollbar"} marquee-fade`}>
             <div

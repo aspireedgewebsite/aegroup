@@ -151,6 +151,10 @@
     .hero-spin { animation: hero-spin 40s linear infinite; }
     .hero-spin-reverse { animation: hero-spin 25s linear infinite reverse; }
   }
+  /* On phones the rings start at the first touch or scroll (see Waves in HeroParts.tsx), so the page loads faster */
+  @media (max-width: 767px) {
+    html:not(.touched) .hero-spin, html:not(.touched) .hero-spin-reverse { animation: none; }
+  }
   /* On phones these took mobile Lighthouse from 100 to about 82, so only the rings move there */
   @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
     .hero-pulse { animation: hero-pulse 4s ease-in-out infinite; }
