@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar } from "lucide-react";
-import { Waves } from "@/components/HeroParts";
 import HeroVisual from "@/components/HeroVisual";
 import { Button } from "@/components/ui/button";
 import { workshop } from "@/data/site-facts";
@@ -38,43 +37,6 @@ const Countdown = () => {
       ))}
     </div>
   );
-};
-
-/** One bar that slides from word to word. It lies below the letters' tails and is as wide as the whole word. */
-const useSlidingLine = () => {
-  const title = useRef<HTMLHeadingElement>(null);
-  const line = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const bar = line.current!;
-    const words = [...title.current!.querySelectorAll<HTMLElement>("[data-word]")];
-    let active = 0;
-    const place = () => {
-      const box = title.current!.getBoundingClientRect();
-      const word = words[active].getBoundingClientRect();
-      bar.style.transform = `translate(${word.left - box.left}px, ${word.bottom - box.top - 2}px) scaleX(${word.width / 100})`;
-    };
-    // Wait until the opening animation has put the words in their place
-    const show = setTimeout(() => {
-      place();
-      bar.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
-      bar.style.opacity = "1";
-    }, motionOff() ? 0 : 1100);
-    const timer = motionOff() ? undefined : setInterval(() => {
-      // Phones: wait for the first touch, as the waves do
-      if (isPhone() && !document.documentElement.classList.contains("touched")) return;
-      if (document.hidden || window.scrollY > window.innerHeight) return;
-      active = (active + 1) % words.length;
-      place();
-    }, 2400);
-    const size = new ResizeObserver(place);
-    size.observe(title.current!);
-    return () => {
-      clearTimeout(show);
-      clearInterval(timer);
-      size.disconnect();
-    };
-  }, []);
-  return { title, line };
 };
 
 /** The heading's lines slide up from behind an edge, then the rest rises. Nothing moves if the visitor has already started to read. */
@@ -158,7 +120,6 @@ const edge = "block overflow-hidden pb-[0.2em] -mb-[0.2em]";
 
 const HomeHero = () => {
   const hero = useEntrance();
-  const { title, line } = useSlidingLine();
   useParallax(hero);
 
   return (
@@ -170,24 +131,20 @@ const HomeHero = () => {
         <div className="absolute -top-4 -left-14 w-[30rem] h-[30rem] soft-glow text-secondary" />
         <div className="absolute -bottom-4 -right-14 w-[36rem] h-[36rem] soft-glow text-accent" />
       </div>
-      {/* Larger than the hero, so that its edges stay hidden while it follows the mouse */}
-      <div data-depth="-12" className="hero-light absolute -inset-4">
-        <Waves />
-      </div>
       <div className="container mx-auto px-4 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
         <div>
-          <h1 ref={title} className="relative font-heading font-bold text-primary-foreground leading-tight mb-6">
+          <h1 className="font-heading font-bold text-primary-foreground leading-tight mb-6">
             <span className={edge}>
               <span data-line className="hero-name block text-5xl md:text-7xl">Aspireedge</span>
             </span>{" "}
             <span className={`${edge} mt-2`}>
               <span data-line className={`block ${lineText}`}>
-                <span data-word>Technology</span>, <span data-word>Learning</span>
+                <span data-word="Technology">Technology</span>, <span data-word="Learning">Learning</span>
               </span>
             </span>{" "}
             <span className={`${edge} mt-1`}>
               <span data-line className={`block ${lineText}`}>
-                &amp; <span data-word>Marketing</span>
+                &amp; <span data-word="Marketing">Marketing</span>
               </span>
             </span>{" "}
             <span className={`${edge} mt-3`}>
@@ -195,7 +152,6 @@ const HomeHero = () => {
                 <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Under One Group</span>
               </span>
             </span>
-            <span ref={line} aria-hidden="true" className="sliding-line" />
           </h1>
           <p data-step className="text-primary-foreground/85 text-xl mb-8 leading-relaxed">
             AI, software and web services for businesses, and practical courses and internships for students and professionals.
@@ -214,9 +170,9 @@ const HomeHero = () => {
         <div className="hero-visual"><HeroVisual /></div>
       </div>
 
-      {/* Workshop, on a glass strip over the waves */}
+      {/* Workshop, on a glass strip */}
       <div data-step className="container mx-auto px-4 relative z-10 mt-10 lg:mt-6">
-        <div className="relative rounded-2xl border border-white/20 bg-white/10 lg:backdrop-blur-md text-primary-foreground px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+        <div className="relative rounded-2xl border border-white/20 bg-white/10 text-primary-foreground px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
           <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none" aria-hidden="true">
             <div className="shimmer" />
           </div>

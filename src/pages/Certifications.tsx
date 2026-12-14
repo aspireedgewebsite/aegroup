@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { CertificationCard, CertificationWindow } from "@/components/Certifications";
+import { CertificationCard, CertificationWindow, useLogosEarly } from "@/components/Certifications";
 import { ReadyToWork } from "@/components/IndustryParts";
 import { Byline, PageHero, Section } from "@/components/PageParts";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,7 @@ import { certificationGroups, type Certification } from "@/data/certifications";
 
 const Certifications = () => {
   const [picked, setPicked] = useState<Certification | null>(null);
+  const early = useLogosEarly();
   return (
     <>
       <PageHero
@@ -40,7 +41,7 @@ const Certifications = () => {
           <ul className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
             {g.items.map((item) => (
               <li key={item.name}>
-                <CertificationCard item={item} onOpen={() => setPicked(item)} />
+                <CertificationCard item={item} early={early} onOpen={() => setPicked(item)} />
               </li>
             ))}
           </ul>

@@ -10,7 +10,7 @@ fs.mkdirSync("public/icons", { recursive: true });
 
 for (const width of [160, 320, 640]) {
   const name = `public/images/aspireedge-logo${width === 640 ? "" : `-${width}`}`;
-  await sharp(logo).resize(width).webp({ quality: 90, alphaQuality: 95 }).toFile(`${name}.webp`);
+  await sharp(logo).resize(width).webp({ quality: 74, alphaQuality: 85, effort: 6 }).toFile(`${name}.webp`);
 }
 await sharp(logo).png({ palette: true, quality: 95 }).toFile("public/images/aspireedge-logo.png");
 

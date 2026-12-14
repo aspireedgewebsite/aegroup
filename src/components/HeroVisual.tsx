@@ -31,7 +31,7 @@ const particles = [
  * Layers with data-depth follow the mouse (see HomeHero).
  */
 const HeroVisual = () => (
-  <div className="relative mx-auto w-full max-w-[26rem] aspect-square select-none" aria-hidden="true">
+  <div className="relative mx-auto w-full max-w-[min(17.5rem,68vw)] sm:max-w-[26rem] aspect-square select-none" aria-hidden="true">
     {/* Soft glow */}
     <div className="absolute -inset-[8%] hero-glow" />
 

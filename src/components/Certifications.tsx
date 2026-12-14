@@ -5,15 +5,31 @@ import { ArrowRight, BadgeCheck, Pause, Play, X } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { certificationGroups, type Certification } from "@/data/certifications";
-import { motionOff } from "@/lib/motion";
+import { isPhone, motionOff, whenIdle } from "@/lib/motion";
+
+/**
+ * True soon after the page has loaded. The logos (about 170 KB together) are then downloaded ahead of time, so they are
+ * already there when the visitor scrolls to them. Phones wait for the first scroll or touch, to load the page itself first.
+ */
+export const useLogosEarly = () => {
+  const [early, setEarly] = useState(false);
+  useEffect(() => {
+    const go = () => setEarly(true);
+    if (!isPhone()) return whenIdle(go);
+    const events = ["touchstart", "scroll"] as const;
+    events.forEach((e) => window.addEventListener(e, go, { passive: true, once: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, go));
+  }, []);
+  return early;
+};
 
 /** The official logo on a white tile when there is one, otherwise a round seal with the short name. */
-export const Seal = ({ item, large }: { item: Certification; large?: boolean }) => {
+export const Seal = ({ item, large, early }: { item: Certification; large?: boolean; early?: boolean }) => {
   const size = large ? "w-24 h-24" : "w-16 h-16";
   if (item.logo)
     return (
       <span className={`${large ? "w-36 h-24 p-2" : "w-24 h-16 p-1.5"} shrink-0 rounded-xl bg-white border border-border flex items-center justify-center`}>
-        <img src={item.logo} alt="" width={256} height={160} loading="lazy" decoding="async" className="w-full h-full object-contain" />
+        <img src={item.logo} alt="" width={256} height={160} loading={large || early ? "eager" : "lazy"} className="w-full h-full object-contain" />
       </span>
     );
   // Long names get smaller letters so that they stay inside the ring
@@ -90,6 +106,7 @@ export const CertificationStrip = () => {
   const [moving, setMoving] = useState(false);
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(true);
+  const early = useLogosEarly();
 
   useEffect(() => {
     if (motionOff()) return;
@@ -112,7 +129,7 @@ export const CertificationStrip = () => {
             onClick={() => setPicked(item)}
             className="group h-24 pl-4 pr-6 flex items-center gap-4 rounded-2xl border border-border bg-card text-left transition-colors hover:border-primary hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
           >
-            <Seal item={item} />
+            <Seal item={item} early={early} />
             <span className="font-heading font-semibold max-w-40 leading-snug group-hover:text-primary">{item.name}</span>
           </button>
         </li>
@@ -162,7 +179,7 @@ export const CertificationStrip = () => {
 };
 
 /** One card on the certifications page. */
-export const CertificationCard = ({ item, onOpen }: { item: Certification; onOpen: () => void }) => (
+export const CertificationCard = ({ item, early, onOpen }: { item: Certification; early: boolean; onOpen: () => void }) => (
   <div className="reveal h-full">
     <button
       type="button"
@@ -170,7 +187,7 @@ export const CertificationCard = ({ item, onOpen }: { item: Certification; onOpe
       onClick={onOpen}
       className="group w-full h-full text-left bg-card rounded-2xl p-5 card-elevated flex flex-col gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
-      <Seal item={item} />
+      <Seal item={item} early={early} />
       <span className="flex-1 w-full">
         <span className="flex items-start gap-2 font-heading font-semibold text-lg leading-snug group-hover:text-primary">
           <span className="flex-1">{item.name}</span>
