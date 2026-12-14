@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
-import { Byline, CompareTable, LinkCard, PageHero, Section, Steps } from "@/components/PageParts";
+import { Byline, CompareTable, CourseCard, PageHero, Section, Steps } from "@/components/PageParts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { comparisons, courseCategories, courses, enrollSteps } from "@/data/courses";
@@ -72,7 +72,7 @@ const Courses = () => {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {shown.map((c) => (
-            <LinkCard key={c.slug} to={`/courses/${c.slug}`} icon={c.icon} title={c.title} desc={c.desc} action="View course" />
+            <CourseCard key={c.slug} course={c} />
           ))}
         </div>
         {!shown.length && (

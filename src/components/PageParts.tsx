@@ -3,8 +3,10 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle, ChevronRight, type LucideIcon } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
+import { Button } from "@/components/ui/button";
+import type { Course } from "@/data/courses";
 import { brand, isTodo, known, office, type Fact, type Trainer } from "@/data/site-facts";
-import { CONTENT_UPDATED, formatDate } from "@/lib/links";
+import { CONTENT_UPDATED, formatDate, lmsLinkProps } from "@/lib/links";
 
 /** Yellow reminder for missing facts. Only ever shown on the dev server. */
 export const TodoNote = ({ of }: { of: unknown }) =>
@@ -118,26 +120,51 @@ interface LinkCardProps {
   desc: string;
   /** Visible link text; the item's name is added for screen readers and search engines. */
   action: string;
+  /** A second link at the bottom of the card. */
+  extra?: ReactNode;
 }
 
-export const LinkCard = ({ to, icon: Icon, title, desc, action }: LinkCardProps) => (
+export const LinkCard = ({ to, icon: Icon, title, desc, action, extra }: LinkCardProps) => (
   <div className="reveal">
-    <Link
-      to={to}
-      className="group h-full bg-card rounded-xl p-6 card-elevated flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-    >
+    <div className="group relative h-full bg-card rounded-xl p-6 card-elevated flex flex-col has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-primary">
       <span className="w-12 h-12 rounded-lg brand-gradient shadow-md flex items-center justify-center mb-4">
         <Icon className="text-white" size={24} aria-hidden="true" />
       </span>
       <h3 className="font-heading font-semibold text-lg mb-2">{title}</h3>
       <p className="text-muted-foreground flex-1">{desc}</p>
-      <span className="mt-4 inline-flex items-center gap-1 font-medium text-primary">
+      {/* This link covers the whole card */}
+      <Link
+        to={to}
+        data-card-link
+        className="mt-4 inline-flex items-center gap-1 font-medium text-primary focus-visible:outline-none after:absolute after:inset-0 after:rounded-xl"
+      >
         {action}
         <span className="sr-only">: {title}</span>
         <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-      </span>
-    </Link>
+      </Link>
+      {extra && <div className="relative z-10 mt-4">{extra}</div>}
+    </div>
   </div>
+);
+
+/** Opens the learning platform, where the duration, fees and syllabus of every course are kept. */
+export const CourseInfoButton = ({ name, variant = "outline" }: { name: string; variant?: "outline" | "default" }) => (
+  <Button asChild variant={variant} className="w-full h-auto min-h-12 whitespace-normal text-center">
+    <a {...lmsLinkProps}>
+      View duration, fees &amp; syllabus<span className="sr-only"> of the {name} (opens in a new tab)</span>
+    </a>
+  </Button>
+);
+
+export const CourseCard = ({ course, title, action = "View course" }: { course: Course; title?: string; action?: string }) => (
+  <LinkCard
+    to={`/courses/${course.slug}`}
+    icon={course.icon}
+    title={title ?? course.title}
+    desc={course.desc}
+    action={action}
+    extra={<CourseInfoButton name={`${course.short} course`} />}
+  />
 );
 
 /** Facts as a table. Missing ones are left out on the live site. */
@@ -170,6 +197,8 @@ export const Nap = ({ className = "" }: { className?: string }) => (
     <TodoNote of={office.street} /> <TodoNote of={office.postalCode} />
     {brand.city}, {brand.region}
     {known(office.postalCode) ? ` ${known(office.postalCode)}` : ""}, {brand.country}
+    <br />
+    <span className="text-sm">Plus code: {office.plusCode}</span>
     <br />
     {brand.phone}
   </address>

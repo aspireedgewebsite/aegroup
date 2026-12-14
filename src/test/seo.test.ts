@@ -7,7 +7,7 @@ import { internships } from "@/data/internships";
 import { menu } from "@/data/navigation";
 import { pages, renderHead, structuredData } from "@/data/seo";
 import { services } from "@/data/services";
-import { courseFacts, internshipFacts } from "@/data/site-facts";
+import { internshipFacts } from "@/data/site-facts";
 import { readyVideos } from "@/data/videos";
 import { SHOW_BLOG, SHOW_VIDEOS } from "@/lib/links";
 
@@ -50,8 +50,7 @@ describe("content", () => {
     const inMenu = group && "items" in group ? group.items.map((i) => i.to) : [];
     expect(inMenu).toEqual(industries.map((i) => `/industries/${i.slug}`));
   });
-  it("has a facts entry for every course and internship", () => {
-    expect(Object.keys(courseFacts).sort()).toEqual(courses.map((c) => c.slug).sort());
+  it("has a facts entry for every internship", () => {
     expect(Object.keys(internshipFacts).sort()).toEqual(internships.map((i) => i.slug).sort());
   });
   it("links every blog post to at least two courses", () => {

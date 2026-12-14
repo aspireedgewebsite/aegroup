@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import { ArrowUp, ArrowUpRight, Mail, Phone } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Logo from "@/components/Logo";
 import { Nap, TodoNote } from "@/components/PageParts";
 import { socialProfiles } from "@/components/Social";
-import { brand, socials, workshop } from "@/data/site-facts";
+import { brand, known, office, socials, workshop } from "@/data/site-facts";
 import { isUnitLive, units } from "@/data/units";
 import { SHOW_BLOG, SHOW_VIDEOS } from "@/lib/links";
 
@@ -125,6 +125,12 @@ const Footer = () => {
             <h2 className={headingClass}>Get in Touch</h2>
             <Nap className="text-primary-foreground/80 mb-3" />
             <ul>
+              <li>
+                <a href={known(office.directionsUrl)} target="_blank" rel="noopener noreferrer" className={`gap-3 ${linkClass}`}>
+                  <MapPin size={18} className="text-accent" aria-hidden="true" /> Get directions
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
               <li>
                 <a href={`tel:${brand.phoneE164}`} className={`gap-3 ${linkClass}`}>
                   <Phone size={18} className="text-accent" aria-hidden="true" /> Call Aspireedge

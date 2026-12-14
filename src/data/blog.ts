@@ -1,7 +1,6 @@
 /**
  * Blog posts, read from content/blog/*.md (see markdown-plugin.ts for the file format).
- * A post with "draft: true" is left off the blog, the sitemap and search engines. On the live site it can only be
- * opened by someone who has its address. Change it to "draft: false" to publish.
+ * A post with "draft: true" is shown on the dev server only and is not part of the built site. Change it to "draft: false" to publish.
  */
 export interface Post {
   slug: string;
@@ -19,8 +18,10 @@ export interface Post {
   html: string;
 }
 
-const files = import.meta.glob<Post>("/content/blog/*.md", { eager: true, import: "default" });
+const files = import.meta.glob<Post | null>("/content/blog/*.md", { eager: true, import: "default" });
 
-export const posts: Post[] = Object.values(files).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+export const posts: Post[] = Object.values(files)
+  .filter((p): p is Post => p !== null)
+  .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 export const publishedPosts = posts.filter((p) => !p.draft);
 export const findPost = (slug?: string) => posts.find((p) => p.slug === slug);

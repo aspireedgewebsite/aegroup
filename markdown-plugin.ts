@@ -9,9 +9,14 @@ const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").repla
  * Each file starts with "key: value" lines between two --- lines:
  * title, seoTitle (50-60 characters), description (140-160), date, updated, author, draft, courses (comma separated).
  */
-export const markdownPlugin = (): Plugin => ({
+export const markdownPlugin = (): Plugin => {
+  let building = false;
+  return {
   name: "aspireedge-markdown",
   enforce: "pre",
+  configResolved(config) {
+    building = config.command === "build";
+  },
   transform(source, id) {
     if (!id.endsWith(".md")) return;
     const match = source.replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -42,6 +47,8 @@ export const markdownPlugin = (): Plugin => ({
       headings,
       html,
     };
-    return { code: `export default ${JSON.stringify(post)}`, map: null };
+    // Drafts never reach the live site, only the dev server and the tests
+    return { code: `export default ${building && post.draft ? "null" : JSON.stringify(post)}`, map: null };
   },
-});
+  };
+};

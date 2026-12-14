@@ -10,19 +10,18 @@ import { coreFaqs } from "@/data/faqs";
 import { brand, known, office } from "@/data/site-facts";
 import { whatsappUrl } from "@/lib/links";
 
-const CITY_MAP = "https://www.google.com/maps?q=Bhubaneswar,+Odisha,+India&z=12&output=embed";
 const iconBox = "w-12 h-12 rounded-lg brand-gradient shadow-md flex items-center justify-center shrink-0 text-white";
 
 /** The map is only downloaded when someone asks for it. */
 const MapOnClick = () => {
   const [open, setOpen] = useState(false);
-  const exact = known(office.mapEmbedUrl);
   return (
     <div className="rounded-xl overflow-hidden border border-border bg-muted h-[300px]">
       {open ? (
         <iframe
-          title={exact ? "Map of the Aspireedge office" : "Map of Bhubaneswar, Odisha"}
-          src={exact ?? CITY_MAP}
+          title="Map of the Aspireedge office"
+          src={known(office.mapEmbedUrl)}
+          loading="lazy"
           width="100%"
           height="300"
           style={{ border: 0 }}
@@ -33,7 +32,7 @@ const MapOnClick = () => {
         <div className="h-full flex flex-col items-center justify-center gap-4 p-6 text-center">
           <MapPin size={32} className="text-primary" aria-hidden="true" />
           <Button type="button" onClick={() => setOpen(true)}>
-            {exact ? "Show our office on the map" : "Show Bhubaneswar on the map"}
+            Show our office on the map
           </Button>
         </div>
       )}
@@ -86,8 +85,8 @@ const Contact = () => (
               <div>
                 <h3 className="font-medium">Address</h3>
                 <Nap className="text-muted-foreground" />
-                {known(office.openingHours) && <p className="text-muted-foreground mt-2">Open: {known(office.openingHours)!.join(", ")}</p>}
-                <TodoNote of={office.openingHours} />
+                <h3 className="font-medium mt-4">Opening hours</h3>
+                <p className="text-muted-foreground">{office.hoursText}</p>
               </div>
             </li>
           </ul>
@@ -95,7 +94,7 @@ const Contact = () => (
           <div className="flex flex-wrap gap-4 mt-6">
             {known(office.directionsUrl) && (
               <Button asChild variant="outline">
-                <a href={known(office.directionsUrl)} target="_blank" rel="noopener noreferrer">Get directions to Aspireedge</a>
+                <a href={known(office.directionsUrl)} target="_blank" rel="noopener noreferrer">Get directions<span className="sr-only"> to Aspireedge</span></a>
               </Button>
             )}
             {known(office.googleReviewUrl) && (
@@ -104,7 +103,7 @@ const Contact = () => (
               </Button>
             )}
           </div>
-          <TodoNote of={office.mapEmbedUrl} /> <TodoNote of={office.directionsUrl} /> <TodoNote of={office.googleReviewUrl} />
+          <TodoNote of={office.googleReviewUrl} />
         </div>
       </div>
     </Section>

@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import { Byline, LinkCard, PageHero, Section } from "@/components/PageParts";
+import { Byline, CourseCard, LinkCard, PageHero, Section } from "@/components/PageParts";
 import { ShareButtons } from "@/components/Social";
 import { Sparkles } from "lucide-react";
 import { findPost, publishedPosts } from "@/data/blog";
@@ -44,7 +44,7 @@ const BlogPost = () => {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {post.courses.map((slug) => {
             const c = findCourse(slug)!;
-            return <LinkCard key={slug} to={`/courses/${slug}`} icon={c.icon} title={`${c.short} Course`} desc={c.desc} action="See the course" />;
+            return <CourseCard key={slug} course={c} title={`${c.short} Course`} action="See the course" />;
           })}
           <LinkCard to={workshop.path} icon={Sparkles} title="AI Agent Workshop" desc={`Live on ${workshop.dateText}. ₹${workshop.price}.`} action="See the workshop" />
         </div>

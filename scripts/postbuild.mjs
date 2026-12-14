@@ -119,7 +119,8 @@ const todos = [
   ...env("VITE_FORM_KEY", "Web3Forms key, so forms send email instead of opening WhatsApp"),
   ...env("VITE_GA_ID", "Google Analytics 4 measurement ID"),
   ...env("VITE_CLARITY_ID", "Microsoft Clarity project ID"),
-  ...pages.filter((p) => p.component === "BlogPost" && p.noindex).map((p) => `Blog draft to finish and publish: ${p.name}`),
+  ...fs.readdirSync("content/blog").map((f) => fs.readFileSync(`content/blog/${f}`, "utf-8"))
+    .filter((t) => !/^draft: *false/m.test(t)).map((t) => `Blog draft to finish and publish: ${t.match(/^title: *(.+)$/m)[1].trim()}`),
 ];
 fs.mkdirSync("reports", { recursive: true });
 fs.writeFileSync(

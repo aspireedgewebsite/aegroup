@@ -9,13 +9,15 @@ Copy these word for word everywhere. Even small differences ("Pvt Ltd" in one pl
 | Field | Value |
 |---|---|
 | Name | Aspireedge Private Limited |
-| Address | TODO: street and area, Bhubaneswar, Odisha, TODO: PIN code, India |
+| Address | 2nd Floor, Tower-A, Odisha Startup Incubation Centre (O-Hub), SEZ Road, Chandaka Industrial Estate, Patharagadia, Bhubaneswar, Odisha 751024, India |
+| Plus code | 9R32+P44 Bhubaneswar |
+| Opening hours | Monday – Friday, 9:00 AM – 6:00 PM (closed Saturday & Sunday) |
 | Phone | +91 7205729525 |
 | Email | connect@aspireedgegroup.com |
 | Website | https://aspireedgegroup.com |
 | Description | Aspireedge (Aspireedge Private Limited) is an EdTech and technology services company based in Bhubaneswar, Odisha, India. It offers industry-aligned courses, internships with certification and placement assistance, and AI, data, software and web development services for businesses. |
 
-Decide the address first. Put it in `src/data/site-facts.ts` and the Google Business Profile, then fill in the listings below.
+Use the same address on the Google Business Profile, then fill in the listings below. The website reads it from `src/data/site-facts.ts`.
 
 **Name clash.** Another company uses the name "AspireEdge Solutions Private Limited". Always write "Bhubaneswar, Odisha, India" next to our name, and never accept a directory's suggestion to merge the two.
 

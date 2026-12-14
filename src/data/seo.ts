@@ -10,7 +10,7 @@ import { allFaqs, coreFaqs, courseFaqs, homeFaqs, serviceFaqs, workshopFaqs, typ
 import { industries } from "./industries";
 import { internships } from "./internships";
 import { services, type Service } from "./services";
-import { brand, caseStudies, company, courseFacts, isTodo, known, leaders, office, socials, workshop } from "./site-facts";
+import { brand, caseStudies, company, isTodo, known, leaders, office, socials, workshop } from "./site-facts";
 import { embedUrl, readyVideos, thumbnail, videosFor, type Video } from "./videos";
 import { CONTENT_UPDATED, SITE_URL } from "@/lib/links";
 
@@ -56,19 +56,16 @@ const offerFor = (price: string, url: string) => ({
   "@type": "Offer", price, priceCurrency: "INR", url: SITE_URL + url,
 });
 
-const courseSchema = (c: Course) => {
-  const fee = known(courseFacts[c.slug].fee);
-  return {
-    "@type": "Course",
-    "@id": `${SITE_URL}/courses/${c.slug}#course`,
-    name: `${c.short} Course`,
-    description: c.desc,
-    url: `${SITE_URL}/courses/${c.slug}`,
-    provider: ORG,
-    teaches: c.topics.map(([name]) => name),
-    ...(fee && /\d/.test(fee) ? { offers: offerFor(fee.replace(/[^\d.]/g, ""), `/courses/${c.slug}`) } : {}),
-  };
-};
+/** No price or duration here: those are kept on the learning platform. */
+const courseSchema = (c: Course) => ({
+  "@type": "Course",
+  "@id": `${SITE_URL}/courses/${c.slug}#course`,
+  name: `${c.short} Course`,
+  description: c.desc,
+  url: `${SITE_URL}/courses/${c.slug}`,
+  provider: ORG,
+  teaches: c.topics.map(([name]) => name),
+});
 
 const serviceSchema = (s: Service) => ({
   "@type": "Service",
@@ -395,7 +392,7 @@ const organization = () => ({
   knowsAbout: brand.knowsAbout,
   sameAs: [...Object.values(socials), office.googleProfileUrl].map(known).filter(Boolean),
   foundingDate: known(company.foundingDate),
-  founder: known(company.founder) && { "@type": "Person", name: known(company.founder) },
+  founder: known(company.founder) && { "@type": "Person", name: known(company.founder)!.name, jobTitle: known(company.founder)!.role },
   numberOfEmployees: known(company.numberOfEmployees) && {
     "@type": "QuantitativeValue", value: Number(known(company.numberOfEmployees)),
   },

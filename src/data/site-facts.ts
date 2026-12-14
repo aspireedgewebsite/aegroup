@@ -41,22 +41,26 @@ export const brand = {
 };
 
 export const company = {
-  foundingDate: todo("Founding year or date, e.g. 2024-06-01") as Fact,
-  founder: todo("Founder's full name") as Fact,
+  foundingDate: "2025-08-13" as Fact,
+  founder: { name: "Abhilash Prasad Sahoo", role: "Founder" } as Fact<{ name: string; role: string }>,
   numberOfEmployees: todo("Number of employees, as a number in quotes") as Fact,
 };
 
 /** Must match the Google Business Profile exactly. */
 export const office = {
-  street: todo("Street address (building, street, area)") as Fact,
-  postalCode: todo("PIN code") as Fact,
-  latitude: todo("Latitude of the office") as Fact,
-  longitude: todo("Longitude of the office") as Fact,
-  openingHours: todo('Opening hours, written like ["Mo-Sa 10:00-19:00"]') as Fact<string[]>,
+  street:
+    "2nd Floor, Tower-A, Odisha Startup Incubation Centre (O-Hub), SEZ Road, Chandaka Industrial Estate, Patharagadia" as Fact,
+  postalCode: "751024" as Fact,
+  plusCode: "9R32+P44 Bhubaneswar",
+  latitude: 20.35401 as Fact<number>,
+  longitude: 85.80033 as Fact<number>,
+  /** For search engines. Change hoursText with it. */
+  openingHours: ["Mo-Fr 09:00-18:00"] as Fact<string[]>,
+  hoursText: "Monday – Friday, 9:00 AM – 6:00 PM (closed Saturday & Sunday)",
   googleProfileUrl: todo("Google Business Profile link (Share button on the profile)") as Fact,
   googleReviewUrl: todo("Google review link (Ask for reviews button on the profile)") as Fact,
-  mapEmbedUrl: todo("Google Maps embed link for the exact office (Share > Embed a map > src)") as Fact,
-  directionsUrl: todo("Google Maps directions link to the office") as Fact,
+  mapEmbedUrl: "https://www.google.com/maps?q=20.35401,85.80033&z=17&output=embed" as Fact,
+  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=20.35401,85.80033" as Fact,
 };
 
 /** Icons with a TODO link are hidden on the live site. */
@@ -123,39 +127,6 @@ export const trust = {
   >,
 };
 
-export interface CourseFacts {
-  duration: Fact;
-  mode: Fact;
-  fee: Fact;
-  syllabusUrl: Fact;
-}
-const courseTodo = (course: string): CourseFacts => ({
-  duration: todo(`${course} course: duration`),
-  mode: todo(`${course} course: mode (online / classroom / hybrid)`),
-  fee: todo(`${course} course: fee`),
-  syllabusUrl: todo(`${course} course: syllabus PDF link`),
-});
-/** Keyed by the course slug in src/data/courses.ts. */
-export const courseFacts: Record<string, CourseFacts> = {
-  "ai-machine-learning": courseTodo("AI & ML"),
-  "data-science": courseTodo("Data Science"),
-  "data-analytics": courseTodo("Data Analytics"),
-  "python-programming": courseTodo("Python Programming"),
-  "full-stack-python": courseTodo("Full Stack Python"),
-  "full-stack-java": courseTodo("Full Stack Java"),
-  "mern-stack": courseTodo("MERN Stack"),
-  cybersecurity: courseTodo("Cybersecurity"),
-  "human-resource-management": courseTodo("Human Resource Management"),
-  "cloud-computing-devops": courseTodo("Cloud Computing & DevOps"),
-  "digital-marketing": courseTodo("Digital Marketing"),
-  "financial-modelling": courseTodo("Financial Modelling"),
-  "business-analytics": courseTodo("Business Analytics"),
-  "hybrid-electric-vehicle": courseTodo("Hybrid Electric Vehicle"),
-  "internet-of-things": courseTodo("IoT"),
-  "ui-ux-design": courseTodo("UI/UX Design"),
-  autocad: courseTodo("AutoCAD"),
-};
-
 export interface InternshipFacts {
   duration: Fact;
   mode: Fact;
@@ -199,6 +170,6 @@ export const listTodos = (...more: unknown[]): string[] => {
     if (isTodo(v)) found.push(v.todo);
     else if (v && typeof v === "object") Object.values(v).forEach(walk);
   };
-  [company, office, socials, { trainers, leaders, caseStudies, openings, teamLife, moreProducts }, trust, workshop, courseFacts, internshipFacts, ...more].forEach(walk);
+  [company, office, socials, { trainers, leaders, caseStudies, openings, teamLife, moreProducts }, trust, workshop, internshipFacts, ...more].forEach(walk);
   return found;
 };

@@ -14,7 +14,7 @@ export const coreFaqs = {
   },
   where: {
     q: "Where is Aspireedge located?",
-    a: "Aspireedge is located in Bhubaneswar, the capital of Odisha, India. You can reach the team by phone or WhatsApp on +91 7205729525 or by email at connect@aspireedgegroup.com. Please contact us before planning a visit, so that we can confirm a time and make sure the right person is available to help you.",
+    a: "Aspireedge is located at 2nd Floor, Tower-A, Odisha Startup Incubation Centre (O-Hub), SEZ Road, Chandaka Industrial Estate, Patharagadia, Bhubaneswar, Odisha 751024, India. The office is open Monday to Friday, 9:00 AM to 6:00 PM. Call or WhatsApp +91 7205729525 before you visit, so the right person is available.",
   },
   bhubaneswar: {
     q: "Is Aspireedge in Bhubaneswar?",
@@ -73,7 +73,7 @@ export const courseFaqs = (c: Course): Faq[] => [
       `You will learn about ${list(c.topics.map(([name]) => name))}. ${c.about}`,
       "You practise on hands-on projects as you work through the modules.",
       "You receive a certificate when you complete the course.",
-      "Contact us for the current syllabus.",
+      "The full syllabus is on our learning platform.",
     ),
   },
   {
@@ -86,7 +86,7 @@ export const courseFaqs = (c: Course): Faq[] => [
   },
   {
     q: `How do I join the ${c.short} course in Bhubaneswar or online?`,
-    a: `Register on the Aspireedge learning platform at lms.aspireedgegroup.com, and our team will review your application. Once approved, you can open the ${c.short} course materials online. For the current fee, batch dates and mode, call or WhatsApp +91 7205729525 or email connect@aspireedgegroup.com before you enroll.`,
+    a: `Register on the Aspireedge learning platform at lms.aspireedgegroup.com, and our team will review your application. Once approved, you can open the ${c.short} course materials online. The duration, fees and syllabus are listed on the same platform. If you have a question before you enroll, call or WhatsApp +91 7205729525.`,
   },
 ];
 

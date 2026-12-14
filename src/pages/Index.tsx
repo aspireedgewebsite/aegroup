@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Award, Briefcase, Calendar, ExternalLink, GraduationCap, Users } from "lucide-react";
 import FaqList from "@/components/FaqList";
 import HeroVisual from "@/components/HeroVisual";
-import { Byline, LinkCard, Section } from "@/components/PageParts";
+import { Byline, CourseCard, LinkCard, Section } from "@/components/PageParts";
 import { FollowUs, TrustSignals } from "@/components/Social";
 import { Button } from "@/components/ui/button";
 import { courses } from "@/data/courses";
@@ -30,7 +30,6 @@ const Index = () => (
       </div>
       <div className="container mx-auto px-4 relative z-10 pt-24 pb-16 lg:pt-16 lg:pb-0 grid lg:grid-cols-2 gap-12 items-center">
         <div>
-          <p className="text-accent font-medium mb-4 tracking-wide uppercase">Bhubaneswar, Odisha, India</p>
           <h1 className="font-heading text-4xl md:text-6xl font-bold text-primary-foreground leading-tight mb-6">
             Aspireedge — Technology, Learning &amp; Marketing{" "}
             <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">Under One Group</span>
@@ -131,7 +130,7 @@ const Index = () => (
     <Section title="Aspireedge Courses" subtitle="Industry-aligned courses in Bhubaneswar and online.">
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {courses.slice(0, 8).map((c) => (
-          <LinkCard key={c.slug} to={`/courses/${c.slug}`} icon={c.icon} title={c.title} desc={c.desc} action="View course" />
+          <CourseCard key={c.slug} course={c} />
         ))}
       </div>
       <div className="text-center mt-10">

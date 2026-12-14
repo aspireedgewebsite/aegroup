@@ -5,7 +5,7 @@ import { allFaqs } from "./faqs";
 import { industries } from "./industries";
 import { internshipBenefits, internships } from "./internships";
 import { serviceProcess, services } from "./services";
-import { brand, known, socials, workshop } from "./site-facts";
+import { brand, company, known, office, socials, workshop } from "./site-facts";
 import { LMS_URL, SITE_URL } from "@/lib/links";
 
 const link = (name: string, path: string, note: string) => `- [${name}](${SITE_URL}${path}): ${note}`;
@@ -15,11 +15,14 @@ const facts = () =>
   bullets([
     `Legal name: ${brand.legalName}`,
     `Also written: ${brand.alternateNames.join(", ")}`,
-    `Location: ${brand.city}, ${brand.region}, ${brand.country}`,
+    `Address: ${known(office.street)}, ${brand.city}, ${brand.region} ${known(office.postalCode)}, ${brand.country}`,
+    `Opening hours: ${office.hoursText}`,
+    `Founded: ${known(company.foundingDate)}`,
+    `Founder: ${known(company.founder)?.name}`,
     `Website: ${SITE_URL}`,
     `Phone and WhatsApp: ${brand.phone}`,
     `Email: ${brand.email}`,
-    `Learning platform: ${LMS_URL}`,
+    `Learning platform: ${LMS_URL} (course duration, fees and syllabus)`,
     `Units: Aspireedge Technical (AI, data, software and web services), Aspireedge Learning (courses and internships), Aspireedge Marketing (coming soon)`,
     `Official profiles: ${Object.values(socials).map(known).filter(Boolean).join(", ")}`,
     `Not the same company as other businesses with similar names. This Aspireedge is in ${brand.city}, ${brand.region}, ${brand.country}.`,

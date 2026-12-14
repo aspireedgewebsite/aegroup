@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import FaqList from "@/components/FaqList";
-import { Byline, LinkCard, Nap, PageHero, QuickAnswer, Section, TodoNote } from "@/components/PageParts";
+import { Byline, CourseCard, Nap, PageHero, QuickAnswer, Section, TodoNote } from "@/components/PageParts";
 import { Button } from "@/components/ui/button";
 import { courseCategories, courses } from "@/data/courses";
 import { coreFaqs } from "@/data/faqs";
-import { known, trust } from "@/data/site-facts";
+import { known, office, trust } from "@/data/site-facts";
 import { lmsLinkProps } from "@/lib/links";
 
 const Bhubaneswar = () => {
@@ -53,7 +53,7 @@ const Bhubaneswar = () => {
             {courses
               .filter((c) => c.category === category)
               .map((c) => (
-                <LinkCard key={c.slug} to={`/courses/${c.slug}`} icon={c.icon} title={`${c.short} Course`} desc={c.desc} action="View course" />
+                <CourseCard key={c.slug} course={c} title={`${c.short} Course`} />
               ))}
           </div>
         </Section>
@@ -61,6 +61,7 @@ const Bhubaneswar = () => {
 
       <Section title="Contact Us in Bhubaneswar" narrow muted={false}>
         <Nap className="text-center text-lg" />
+        <p className="text-center text-lg text-muted-foreground mt-4">{office.hoursText}</p>
         <p className="mt-6 text-center">
           Looking for experience as well as a course? See our{" "}
           <Link to="/internships" className="text-primary underline underline-offset-4">internships with a certificate</Link>. Running a

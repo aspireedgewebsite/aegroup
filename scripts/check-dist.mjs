@@ -249,7 +249,7 @@ Every block was checked against the official schema.org vocabulary (types and al
 
 ${bullets(problems.filter((p) => /schema|property|allowed on|missing|not visible/.test(p)), "All blocks passed.")}
 
-Courses do not show a price yet, because fees are still missing. Google also needs the street address before it can use the LocalBusiness data fully.
+Courses show no price or duration on purpose: those details are on the learning platform.
 
 ## 5. Images and links
 

@@ -3,7 +3,8 @@ import { Lightbulb, Target } from "lucide-react";
 import { Byline, CheckList, Nap, PageHero, PersonCards, Section, TodoNote } from "@/components/PageParts";
 import { PageVideos } from "@/components/Social";
 import { Button } from "@/components/ui/button";
-import { brand, company, known, trainers } from "@/data/site-facts";
+import { brand, company, known, office, trainers } from "@/data/site-facts";
+import { formatDate } from "@/lib/links";
 
 const whyUs = [
   "Industry-aligned courses",
@@ -16,6 +17,8 @@ const whyUs = [
 
 const About = () => {
   const people = known(trainers);
+  const founder = known(company.founder);
+  const founded = known(company.foundingDate);
   return (
     <>
       <PageHero
@@ -38,7 +41,7 @@ const About = () => {
           builds systems for organisations, and our courses teach the same kinds of skills through practical projects.
         </p>
         <p className="text-center mt-4">
-          <TodoNote of={company.foundingDate} /> <TodoNote of={company.founder} /> <TodoNote of={company.numberOfEmployees} />
+          <TodoNote of={company.numberOfEmployees} />
         </p>
       </Section>
 
@@ -95,7 +98,17 @@ const About = () => {
         <CheckList items={whyUs} />
       </Section>
 
-      <Section id="trainers" title="Our Trainers & Mentors" narrow={!people}>
+      {founder && (
+        <Section title="Founder" narrow>
+          <div className="text-center">
+            <p className="font-heading font-semibold text-2xl">{founder.name}</p>
+            <p className="text-primary font-medium mt-1">{founder.role}, {brand.name}</p>
+            {founded && <p className="text-muted-foreground mt-3">Aspireedge was founded on {formatDate(founded)}.</p>}
+          </div>
+        </Section>
+      )}
+
+      <Section id="trainers" muted={Boolean(founder)} title="Our Trainers & Mentors" narrow={!people}>
         {people ? (
           <PersonCards people={people} />
         ) : (
@@ -110,8 +123,9 @@ const About = () => {
 
       <PageVideos />
 
-      <Section title="Where to Find Us" muted narrow>
+      <Section title="Where to Find Us" narrow>
         <Nap className="text-center text-lg" />
+        <p className="text-center text-lg text-muted-foreground mt-4">{office.hoursText}</p>
       </Section>
       <Byline />
     </>

@@ -2,14 +2,14 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import EnquiryForm from "@/components/EnquiryForm";
 import FaqList from "@/components/FaqList";
-import { Byline, CheckList, CompareTable, FactTable, LinkCard, PageHero, QuickAnswer, Section, Steps } from "@/components/PageParts";
+import { Byline, CheckList, CompareTable, CourseCard, CourseInfoButton, LinkCard, PageHero, QuickAnswer, Section, Steps } from "@/components/PageParts";
 import { PageVideos, ShareButtons, TrustSignals } from "@/components/Social";
 import { Button } from "@/components/ui/button";
 import { comparisons, enrollSteps, findCourse } from "@/data/courses";
 import { courseFaqs, list } from "@/data/faqs";
 import { findInternship } from "@/data/internships";
 import { findService } from "@/data/services";
-import { courseFacts, known, office } from "@/data/site-facts";
+import { known, office } from "@/data/site-facts";
 import { lmsLinkProps, whatsappUrl } from "@/lib/links";
 import NotFound from "./NotFound";
 
@@ -18,8 +18,6 @@ const CourseDetail = () => {
   if (!course) return <NotFound />;
 
   const name = `${course.short} Course`;
-  const facts = courseFacts[course.slug];
-  const syllabus = known(facts.syllabusUrl);
   const internship = findInternship(course.internship);
   const service = findService(course.service);
   const tables = comparisons.filter((t) => t.slugs.includes(course.slug));
@@ -81,26 +79,23 @@ const CourseDetail = () => {
         <div className="text-center mt-10">{enroll}</div>
       </Section>
 
-      <Section title="Duration, Fee and Syllabus" narrow>
-        <FactTable
-          rows={[["Duration", facts.duration], ["Mode", facts.mode], ["Fee", facts.fee], ["Syllabus", facts.syllabusUrl]]}
-        />
-        <p className="text-muted-foreground leading-relaxed text-center">
-          Batches change through the year. For the current fee, duration, timings and full syllabus,{" "}
+      <Section title="Duration, Fees and Syllabus" narrow>
+        <p className="text-muted-foreground leading-relaxed text-center mb-6">
+          The current duration, fees and full syllabus of the {name} are on our learning platform.
+        </p>
+        <div className="max-w-sm mx-auto">
+          <CourseInfoButton name={name} variant="default" />
+        </div>
+        <p className="text-muted-foreground leading-relaxed text-center mt-6">
+          Have a question first?{" "}
           <a
-            href={whatsappUrl(`the ${course.short} course. Please share the fee, duration and syllabus`)}
+            href={whatsappUrl(`the ${course.short} course`)}
             target="_blank"
             rel="noopener noreferrer"
             className="text-primary underline underline-offset-4"
           >
-            ask us on WhatsApp
+            Ask us on WhatsApp
           </a>
-          {syllabus && (
-            <>
-              {" "}
-              or <a href={syllabus} className="text-primary underline underline-offset-4">download the {course.short} syllabus</a>
-            </>
-          )}
           .
         </p>
       </Section>
@@ -139,7 +134,7 @@ const CourseDetail = () => {
           )}
           {course.related.map((slug) => {
             const c = findCourse(slug)!;
-            return <LinkCard key={slug} to={`/courses/${slug}`} icon={c.icon} title={`${c.short} Course`} desc={c.desc} action="See the course" />;
+            return <CourseCard key={slug} course={c} title={`${c.short} Course`} action="See the course" />;
           })}
         </div>
         {known(office.googleReviewUrl) && (

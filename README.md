@@ -37,7 +37,7 @@ Facts we don't have yet are marked `todo("...")`. Replace the whole `todo(...)` 
 2. Change `draft: true` to `draft: false` and set the date.
 3. Set `SHOW_BLOG` to `true` in `src/lib/links.ts` for the first post.
 
-Until then, drafts are hidden from search engines and are not linked from the site.
+Until then, drafts appear only on the dev server. They are not part of the built site.
 
 ## Settings
 

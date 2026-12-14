@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import EnquiryForm from "@/components/EnquiryForm";
 import FaqList from "@/components/FaqList";
-import { Byline, CheckList, FactTable, LinkCard, PageHero, QuickAnswer, Section } from "@/components/PageParts";
+import { Byline, CheckList, CourseCard, FactTable, LinkCard, PageHero, QuickAnswer, Section } from "@/components/PageParts";
 import { ShareButtons } from "@/components/Social";
 import { Button } from "@/components/ui/button";
 import { findCourse } from "@/data/courses";
@@ -101,7 +101,7 @@ const InternshipDetail = () => {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {internship.courses.map((slug) => {
             const c = findCourse(slug)!;
-            return <LinkCard key={slug} to={`/courses/${slug}`} icon={c.icon} title={`${c.short} Course`} desc={c.desc} action="See the course" />;
+            return <CourseCard key={slug} course={c} title={`${c.short} Course`} action="See the course" />;
           })}
           {service && (
             <LinkCard to={`/services/${service.slug}`} icon={service.icon} title={service.title} desc={service.desc} action="See the service" />
