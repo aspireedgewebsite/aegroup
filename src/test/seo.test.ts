@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { posts, publishedPosts } from "@/data/blog";
 import { courses } from "@/data/courses";
 import { allFaqs, countWords, courseFaqs, serviceFaqs, workshopFaqs } from "@/data/faqs";
+import { industries } from "@/data/industries";
 import { internships } from "@/data/internships";
+import { menu } from "@/data/navigation";
 import { pages, renderHead, structuredData } from "@/data/seo";
 import { services } from "@/data/services";
 import { courseFacts, internshipFacts } from "@/data/site-facts";
@@ -37,9 +39,16 @@ describe("content", () => {
       ...courses.flatMap((c) => [...c.related.map((r) => `/courses/${r}`), c.internship && `/internships/${c.internship}`, c.service && `/services/${c.service}`]),
       ...internships.flatMap((i) => [...i.courses.map((r) => `/courses/${r}`), `/services/${i.service}`]),
       ...services.flatMap((s) => [...s.related.map((r) => `/services/${r}`), `/courses/${s.course}`, `/internships/${s.internship}`]),
+      ...industries.flatMap((i) => i.solutions.map(([s]) => `/services/${s}`)),
+      ...menu.flatMap((m) => ("to" in m ? [m.to] : [...m.items.map((i) => i.to), m.feature.to])).filter((l) => l?.startsWith("/")),
       ...posts.flatMap((p) => p.courses.map((r) => `/courses/${r}`)),
     ].filter(Boolean) as string[];
     expect(links.filter((l) => !has(l))).toEqual([]);
+  });
+  it("lists every industry in the header menu", () => {
+    const group = menu.find((m) => m.label === "Industry");
+    const inMenu = group && "items" in group ? group.items.map((i) => i.to) : [];
+    expect(inMenu).toEqual(industries.map((i) => `/industries/${i.slug}`));
   });
   it("has a facts entry for every course and internship", () => {
     expect(Object.keys(courseFacts).sort()).toEqual(courses.map((c) => c.slug).sort());

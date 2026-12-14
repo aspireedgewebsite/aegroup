@@ -2,6 +2,7 @@
 import { publishedPosts } from "./blog";
 import { comparisons, courses, enrollSteps } from "./courses";
 import { allFaqs } from "./faqs";
+import { industries } from "./industries";
 import { internshipBenefits, internships } from "./internships";
 import { serviceProcess, services } from "./services";
 import { brand, known, socials, workshop } from "./site-facts";
@@ -42,12 +43,17 @@ ${event()}
 ## Main pages
 
 ${link("Technical services", "/services", "AI, data, software and web services for businesses")}
+${link("Industries", "/industries", "how our technical services can help each industry")}
 ${link("Courses", "/courses", `all ${courses.length} courses`)}
 ${link("Internships", "/internships", "internships with real projects, mentorship and a certificate")}
 ${link("AI Agent workshop", workshop.path, `${workshop.dateText}, ₹${workshop.price}`)}
 ${link("Courses in Bhubaneswar", "/bhubaneswar", "local information")}
+${link("Learning platform", "/products", "where students register and study")}
 ${link("FAQ", "/faq", "answers to common questions")}
 ${link("About", "/about", "who we are")}
+${link("Our culture", "/culture", "how we work")}
+${link("Thought leadership", "/thought-leadership", "our views on AI, data and skills")}
+${link("Careers", "/careers", "jobs and internships")}
 ${link("Contact", "/contact", "phone, WhatsApp, email and enquiry form")}
 
 ## Services
@@ -101,6 +107,21 @@ ${bullets(s.deliverables)}
 
 ${s.faq[0]}
 ${s.faq[1]}`,
+  )
+  .join("\n\n")}
+
+# Industries
+
+${industries
+  .map(
+    (i) => `## ${i.name}
+
+URL: ${SITE_URL}/industries/${i.slug}
+
+${i.answer}
+
+Common challenges:
+${bullets(i.challenges.map(([name, text]) => `${name}: ${text}`))}`,
   )
   .join("\n\n")}
 

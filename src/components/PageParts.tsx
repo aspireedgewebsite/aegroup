@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle, ChevronRight, type LucideIcon } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
-import { brand, isTodo, known, office, type Fact } from "@/data/site-facts";
+import { brand, isTodo, known, office, type Fact, type Trainer } from "@/data/site-facts";
 import { CONTENT_UPDATED, formatDate } from "@/lib/links";
 
 /** Yellow reminder for missing facts. Only ever shown on the dev server. */
@@ -173,6 +173,21 @@ export const Nap = ({ className = "" }: { className?: string }) => (
     <br />
     {brand.phone}
   </address>
+);
+
+export const PersonCards = ({ people }: { people: Trainer[] }) => (
+  <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {people.map((t) => (
+      <li key={t.name} className="bg-card rounded-xl p-6 card-elevated">
+        <h3 className="font-heading font-semibold text-lg">{t.name}</h3>
+        <p className="text-primary font-medium mb-2">{t.role}</p>
+        <p className="text-muted-foreground mb-4">{t.experience}</p>
+        <a href={t.linkedin} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">
+          {t.name} on LinkedIn
+        </a>
+      </li>
+    ))}
+  </ul>
 );
 
 export const Byline = ({ updated = CONTENT_UPDATED }: { updated?: string }) => (

@@ -1,59 +1,137 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
-import { units, isUnitLive } from "@/data/units";
+import { menu, type MenuGroup, type MenuItem } from "@/data/navigation";
 
-/** Main links; "Contact Us" is shown separately as a button. `match` lists extra paths that also highlight the link. */
-const navLinks: { label: string; path: string; match?: string[] }[] = [
-  { label: "Home", path: "/" },
-  { label: "About", path: "/about" },
-  { label: "Technical Services", path: "/services" },
-  { label: "Courses / Internships", path: "/courses", match: ["/internships"] },
-];
 const contactPath = "/contact";
+const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
-/**
- * "Marketing" follows the Aspireedge Marketing unit in src/data/units.ts:
- * a "Soon" label until that unit is set live with a URL, then a link to it (new tab).
- */
-const marketingUnit = units.find((u) => u.name === "Aspireedge Marketing");
-const marketingUrl = marketingUnit && isUnitLive(marketingUnit) ? marketingUnit.url : "";
+const Soon = () => (
+  <span className="ml-2 text-xs font-semibold uppercase tracking-wide text-primary bg-primary/10 rounded-full px-2 py-0.5 align-middle">Soon</span>
+);
 
+/** One row in an open menu: icon, name, one line of text and an arrow. */
+const MenuRow = ({ item, active, onNavigate }: { item: MenuItem; active: boolean; onNavigate: () => void }) => {
+  const body = (
+    <>
+      <span
+        className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+          active ? "brand-gradient text-white shadow-md" : "bg-primary/10 text-primary group-hover/row:bg-primary group-hover/row:text-white"
+        }`}
+      >
+        <item.icon size={24} aria-hidden="true" />
+      </span>
+      <span className="flex-1 min-w-0">
+        <span className="block font-semibold text-foreground">
+          {item.label}
+          {item.soon && <Soon />}
+        </span>
+        <span className="block text-muted-foreground leading-snug mt-0.5">{item.desc}</span>
+      </span>
+    </>
+  );
+  const row = "flex items-center gap-4 rounded-2xl p-3";
+  if (!item.to) return <div className={row}>{body}</div>;
+  const className = `group/row ${row} transition-colors ${focusRing} ${active ? "bg-primary/5" : "hover:bg-primary/5 focus-visible:bg-primary/5"}`;
+  const arrow = (
+    <ArrowRight
+      size={20}
+      aria-hidden="true"
+      className={`shrink-0 transition-all group-hover/row:translate-x-1 group-hover/row:text-primary ${active ? "text-primary" : "text-muted-foreground/60"}`}
+    />
+  );
+  return item.to.startsWith("/") ? (
+    <Link to={item.to} onClick={onNavigate} aria-current={active ? "page" : undefined} className={className}>
+      {body}
+      {arrow}
+    </Link>
+  ) : (
+    <a href={item.to} target="_blank" rel="noopener noreferrer" onClick={onNavigate} className={className}>
+      {body}
+      <span className="sr-only">(opens in a new tab)</span>
+      {arrow}
+    </a>
+  );
+};
+
+/** Menus are always in the page's HTML (only hidden), so search engines can follow every link. */
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
+  const { pathname } = useLocation();
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const mobileRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const closeTimer = useRef<number>();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(closeTimer.current);
+    };
   }, []);
 
-  // Close the mobile menu when the page changes
-  useEffect(() => setOpen(false), [location.pathname]);
+  const closeAll = () => {
+    window.clearTimeout(closeTimer.current);
+    setOpen(false);
+    setOpenGroup(null);
+  };
 
-  // While the mobile menu is open: Esc closes it (focus goes back to the toggle) and focus moves into it
+  // Close everything when the page changes
+  useEffect(closeAll, [pathname]);
+
+  // Esc closes the open menu and gives focus back to its button; clicking elsewhere closes it too
   useEffect(() => {
-    if (!open) return;
+    if (!open && !openGroup) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        toggleRef.current?.focus();
-      }
+      if (e.key !== "Escape") return;
+      if (open) toggleRef.current?.focus();
+      else if (navRef.current?.contains(document.activeElement))
+        navRef.current.querySelector<HTMLButtonElement>(`button[data-group="${openGroup}"]`)?.focus();
+      closeAll();
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (!open && !navRef.current?.contains(e.target as Node)) setOpenGroup(null);
     };
     document.addEventListener("keydown", onKey);
-    menuRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open, openGroup]);
+
+  useEffect(() => {
+    if (open) mobileRef.current?.querySelector<HTMLElement>("a, button")?.focus();
   }, [open]);
 
-  const isActive = (path: string, match: string[] = []) =>
-    [path, ...match].some((p) => location.pathname === p || (p !== "/" && location.pathname.startsWith(`${p}/`)));
-  const close = () => setOpen(false);
+  const isActive = (path: string) => pathname === path || (path !== "/" && pathname.startsWith(`${path}/`));
+  const isGroupActive = (g: MenuGroup) => [...g.items.map((i) => i.to ?? ""), ...(g.match ?? [])].some((p) => p.startsWith("/") && isActive(p)) ||
+    (g.label === "Industry" && pathname === "/industries");
+
+  // Mouse: open on hover, with a short delay before closing so the pointer can travel to the panel
+  const hover = (label: string | null) => (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(closeTimer.current);
+    if (label) setOpenGroup(label);
+    else closeTimer.current = window.setTimeout(() => setOpenGroup(null), 180);
+  };
+  /** A mouse click never closes a menu that hovering has just opened. Touch and keyboard switch it on and off. */
+  const toggleGroup = (label: string) => (e: React.MouseEvent) => {
+    const byMouse = e.detail > 0 && window.matchMedia("(hover: hover)").matches;
+    setOpenGroup((g) => (g === label && !byMouse ? null : label));
+  };
+
+  const topLink = (active: boolean) =>
+    `relative flex items-center gap-1 h-16 text-base font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:text-primary focus-visible:underline underline-offset-8 ${
+      active ? "text-primary" : "text-foreground/80 hover:text-primary"
+    }`;
+  const underline = <span aria-hidden="true" className="absolute left-0 right-0 bottom-3 h-[3px] rounded-full brand-gradient" />;
 
   return (
     <header
@@ -61,66 +139,92 @@ const Navbar = () => {
         scrolled ? "shadow-[0_6px_24px_-12px_hsl(220_79%_13%/0.35)]" : ""
       }`}
     >
-      <nav aria-label="Main" className="container mx-auto h-16 px-4 md:px-8 flex items-center gap-6">
+      <nav ref={navRef} aria-label="Main" className="container mx-auto h-16 px-4 md:px-8 flex items-center gap-6">
         <Link to="/" className="flex items-center shrink-0" aria-label="Aspireedge home">
           <Logo alt="" priority className="h-8 md:h-9 w-auto" />
         </Link>
 
-        {/* Desktop links, centred */}
-        <ul className="hidden lg:flex flex-1 items-center justify-center gap-7 xl:gap-9">
-          {navLinks.map((link) => {
-            const active = isActive(link.path, link.match);
+        {/* Desktop menu */}
+        <ul className="hidden lg:flex flex-1 items-center justify-center gap-4 xl:gap-8">
+          {menu.map((entry) => {
+            if ("to" in entry) {
+              const active = isActive(entry.to);
+              return (
+                <li key={entry.label}>
+                  <Link to={entry.to} aria-current={active ? "page" : undefined} className={topLink(active)}>
+                    {entry.label}
+                    {active && underline}
+                  </Link>
+                </li>
+              );
+            }
+            const expanded = openGroup === entry.label && !open;
+            const active = isGroupActive(entry);
+            const id = `menu-${entry.label.toLowerCase().replace(/\W+/g, "-")}`;
+            const { feature } = entry;
             return (
-              <li key={link.path} className="relative group">
-                <Link
-                  to={link.path}
-                  aria-current={active ? "page" : undefined}
-                  className={`block py-5 text-base font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:text-primary ${
-                    active ? "text-primary" : "text-foreground/80 hover:text-primary"
+              <li
+                key={entry.label}
+                onPointerEnter={hover(entry.label)}
+                onPointerLeave={hover(null)}
+                onBlur={(e) => {
+                  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpenGroup((g) => (g === entry.label ? null : g));
+                }}
+              >
+                <button
+                  type="button"
+                  data-group={entry.label}
+                  aria-expanded={expanded}
+                  aria-controls={id}
+                  onClick={toggleGroup(entry.label)}
+                  className={topLink(active || expanded)}
+                >
+                  {entry.label}
+                  <ChevronDown size={16} aria-hidden="true" className={`transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} />
+                  {active && underline}
+                </button>
+                <div
+                  id={id}
+                  className={`absolute left-0 right-0 top-full bg-white border-t border-border shadow-xl max-h-[calc(100vh-66px)] overflow-y-auto transition-[opacity,transform,visibility] duration-200 motion-reduce:transition-none ${
+                    expanded ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1 pointer-events-none"
                   }`}
                 >
-                  {link.label}
-                </Link>
-                {active ? (
-                  <span aria-hidden="true" className="absolute left-0 right-0 bottom-3 h-[3px] rounded-full brand-gradient" />
-                ) : (
-                  // Subtle hover / focus underline for the other links
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-0 right-0 bottom-3 h-[2px] rounded-full bg-primary/40 origin-left scale-x-0 transition-transform duration-200 group-hover:scale-x-100 group-focus-within:scale-x-100"
-                  />
-                )}
+                  <div className="container mx-auto px-8 py-8 grid grid-cols-[1fr_18rem] xl:grid-cols-[1fr_22rem] gap-8">
+                    <ul className={`content-start grid gap-2 ${entry.items.length > 4 ? "grid-cols-2 gap-x-6" : ""}`}>
+                      {entry.items.map((item) => (
+                        <li key={item.label}>
+                          <MenuRow item={item} active={Boolean(item.to && isActive(item.to))} onNavigate={closeAll} />
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="border-l border-border pl-8">
+                      <div className="hero-gradient relative overflow-hidden rounded-2xl h-32 flex items-center justify-center mb-4" aria-hidden="true">
+                        <span className="absolute w-44 h-44 rounded-full border-2 border-dashed border-accent/40" />
+                        <span className="absolute w-28 h-28 rounded-full border border-white/20" />
+                        <feature.icon size={44} className="text-white relative" />
+                      </div>
+                      <p className="font-heading text-xl font-bold text-foreground mb-1">{feature.title}</p>
+                      <p className="text-muted-foreground mb-2">{feature.text}</p>
+                      <Link
+                        to={feature.to}
+                        onClick={closeAll}
+                        className={`group/cta inline-flex items-center gap-2 min-h-12 rounded font-semibold text-primary ${focusRing}`}
+                      >
+                        {feature.action}
+                        <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover/cta:translate-x-1" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               </li>
             );
           })}
-          <li className="relative group">
-            {marketingUrl ? (
-              <a
-                href={marketingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 py-5 text-base font-medium whitespace-nowrap text-foreground/80 hover:text-primary transition-colors focus-visible:outline-none focus-visible:text-primary"
-              >
-                Marketing
-                <ArrowUpRight size={14} aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 py-5 text-base font-medium whitespace-nowrap text-foreground/75 cursor-default">
-                Marketing
-                <span className="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 rounded-full px-2 py-0.5">
-                  Soon
-                </span>
-              </span>
-            )}
-          </li>
         </ul>
 
-        {/* Contact button, far right */}
         <Link
           to={contactPath}
           aria-current={isActive(contactPath) ? "page" : undefined}
-          className={`hidden lg:inline-flex ml-auto lg:ml-0 shrink-0 group items-center gap-2 h-12 px-5 rounded-full text-base font-semibold text-white brand-gradient shadow-md transition-all hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+          className={`hidden lg:inline-flex shrink-0 group items-center gap-2 h-12 px-5 rounded-full text-base font-semibold text-white brand-gradient shadow-md transition-all hover:shadow-lg hover:-translate-y-0.5 ${focusRing} focus-visible:ring-offset-2 ${
             isActive(contactPath) ? "ring-2 ring-primary/30 ring-offset-2" : ""
           }`}
         >
@@ -132,8 +236,11 @@ const Navbar = () => {
         <button
           ref={toggleRef}
           type="button"
-          className="lg:hidden ml-auto w-12 h-12 rounded-lg text-foreground hover:bg-muted flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          onClick={() => setOpen((o) => !o)}
+          className={`lg:hidden ml-auto w-12 h-12 rounded-lg text-foreground hover:bg-muted flex items-center justify-center ${focusRing}`}
+          onClick={() => {
+            setOpenGroup(null);
+            setOpen((o) => !o);
+          }}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -146,75 +253,69 @@ const Navbar = () => {
       <div className="h-[2px] brand-gradient opacity-80" aria-hidden="true" />
 
       {/* Mobile menu */}
-        {open && (
-          <>
-            {/* Backdrop: tapping outside the menu closes it */}
-            <div
-              className="lg:hidden fixed inset-0 top-[66px] -z-10 bg-deep/30"
-              aria-hidden="true"
-              onClick={close}
-            />
-            <div
-              id="mobile-menu"
-              ref={menuRef}
-              role="region"
-              aria-label="Mobile menu"
-              className="lg:hidden bg-white border-t border-border overflow-hidden shadow-lg"
-            >
-              <ul className="container mx-auto px-4 md:px-8 py-3 space-y-1">
-                {navLinks.map((link) => (
-                  <li key={link.path}>
-                    <Link
-                      to={link.path}
-                      onClick={close}
-                      aria-current={isActive(link.path, link.match) ? "page" : undefined}
-                      className={`flex items-center justify-between px-3 py-3 rounded-lg text-base font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                        isActive(link.path, link.match) ? "text-primary bg-primary/5" : "text-foreground/80 hover:bg-muted hover:text-primary"
-                      }`}
+      {open && (
+        <>
+          {/* Backdrop: tapping outside the menu closes it */}
+          <div className="lg:hidden fixed inset-0 top-[66px] -z-10 bg-deep/30" aria-hidden="true" onClick={closeAll} />
+          <div
+            id="mobile-menu"
+            ref={mobileRef}
+            role="region"
+            aria-label="Mobile menu"
+            className="lg:hidden bg-white border-t border-border shadow-lg max-h-[calc(100dvh-66px)] overflow-y-auto overscroll-contain"
+          >
+            <ul className="container mx-auto px-4 md:px-8 pt-3 pb-24 md:pb-6 space-y-1">
+              {menu.map((entry) => {
+                const top = (active: boolean) =>
+                  `w-full min-h-12 flex items-center justify-between px-3 py-3 rounded-lg text-base font-medium text-left ${focusRing} ${
+                    active ? "text-primary bg-primary/5" : "text-foreground/80 hover:bg-muted hover:text-primary"
+                  }`;
+                if ("to" in entry)
+                  return (
+                    <li key={entry.label}>
+                      <Link to={entry.to} onClick={closeAll} aria-current={isActive(entry.to) ? "page" : undefined} className={top(isActive(entry.to))}>
+                        {entry.label}
+                      </Link>
+                    </li>
+                  );
+                const expanded = openGroup === entry.label;
+                const id = `mobile-${entry.label.toLowerCase().replace(/\W+/g, "-")}`;
+                return (
+                  <li key={entry.label}>
+                    <button
+                      type="button"
+                      aria-expanded={expanded}
+                      aria-controls={id}
+                      onClick={() => setOpenGroup(expanded ? null : entry.label)}
+                      className={top(isGroupActive(entry))}
                     >
-                      {link.label}
-                      {isActive(link.path, link.match) && (
-                        <span className="w-1.5 h-1.5 rounded-full brand-gradient" aria-hidden="true" />
-                      )}
-                    </Link>
+                      {entry.label}
+                      <ChevronDown size={20} aria-hidden="true" className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
+                    </button>
+                    <ul id={id} hidden={!expanded} className="py-1">
+                      {entry.items.map((item) => (
+                        <li key={item.label}>
+                          <MenuRow item={item} active={Boolean(item.to && isActive(item.to))} onNavigate={closeAll} />
+                        </li>
+                      ))}
+                    </ul>
                   </li>
-                ))}
-                <li>
-                  {marketingUrl ? (
-                    <a
-                      href={marketingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={close}
-                      className="flex items-center justify-between px-3 py-3 rounded-lg text-base font-medium text-foreground/80 hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    >
-                      Marketing
-                      <ArrowUpRight size={16} aria-hidden="true" />
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    <span className="flex items-center justify-between px-3 py-3 rounded-lg text-base font-medium text-foreground/75">
-                      Marketing
-                      <span className="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 rounded-full px-2 py-0.5">
-                        Soon
-                      </span>
-                    </span>
-                  )}
-                </li>
-                <li className="pt-2">
-                  <Link
-                    to={contactPath}
-                    onClick={close}
-                    aria-current={isActive(contactPath) ? "page" : undefined}
-                    className="flex items-center justify-center gap-2 h-12 rounded-full text-base font-semibold text-white brand-gradient focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                  >
-                    Contact Us <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </>
-        )}
+                );
+              })}
+              <li className="pt-2">
+                <Link
+                  to={contactPath}
+                  onClick={closeAll}
+                  aria-current={isActive(contactPath) ? "page" : undefined}
+                  className={`flex items-center justify-center gap-2 h-12 rounded-full text-base font-semibold text-white brand-gradient ${focusRing} focus-visible:ring-offset-2`}
+                >
+                  Contact Us <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </>
+      )}
     </header>
   );
 };

@@ -79,6 +79,31 @@ export const trainers = todo(
   "Trainer bios: name, role, experience and LinkedIn link for each trainer",
 ) as Fact<Trainer[]>;
 
+/** Founders, directors and managers, shown on /leadership. Same format as the trainers. */
+export const leaders = todo("Leadership team: name, role, experience and LinkedIn link for each leader") as Fact<Trainer[]>;
+
+export interface CaseStudy {
+  client: string;
+  title: string;
+  problem: string;
+  solution: string;
+  result: string;
+}
+/** Shown on /case-studies. Real projects only, with the client's permission. */
+export const caseStudies = todo("Case studies: client, title, problem, solution and result, with the client's permission") as Fact<CaseStudy[]>;
+
+export interface Opening {
+  title: string;
+  type: string;
+  place: string;
+  summary: string;
+}
+/** Shown on /careers. Remove a job here when it is filled. */
+export const openings = todo("Open jobs, if there are any: title, type (such as full time), place and a short summary") as Fact<Opening[]>;
+
+export const teamLife = todo("Our Culture page: what a working day is like, team photos and events") as Fact;
+export const moreProducts = todo("Product page: any other Aspireedge products, with name, purpose and link") as Fact;
+
 export interface Testimonial {
   quote: string;
   name: string;
@@ -174,6 +199,6 @@ export const listTodos = (...more: unknown[]): string[] => {
     if (isTodo(v)) found.push(v.todo);
     else if (v && typeof v === "object") Object.values(v).forEach(walk);
   };
-  [company, office, socials, { trainers }, trust, workshop, courseFacts, internshipFacts, ...more].forEach(walk);
+  [company, office, socials, { trainers, leaders, caseStudies, openings, teamLife, moreProducts }, trust, workshop, courseFacts, internshipFacts, ...more].forEach(walk);
   return found;
 };

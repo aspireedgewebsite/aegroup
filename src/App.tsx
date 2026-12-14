@@ -16,6 +16,14 @@ const Internships = lazy(() => import("./pages/Internships"));
 const InternshipDetail = lazy(() => import("./pages/InternshipDetail"));
 const ITServices = lazy(() => import("./pages/ITServices"));
 const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
+const Industries = lazy(() => import("./pages/Industries"));
+const IndustryDetail = lazy(() => import("./pages/IndustryDetail"));
+const Products = lazy(() => import("./pages/Products"));
+const CaseStudies = lazy(() => import("./pages/CaseStudies"));
+const Leadership = lazy(() => import("./pages/Leadership"));
+const Culture = lazy(() => import("./pages/Culture"));
+const ThoughtLeadership = lazy(() => import("./pages/ThoughtLeadership"));
+const Careers = lazy(() => import("./pages/Careers"));
 const Workshop = lazy(() => import("./pages/Workshop"));
 const Bhubaneswar = lazy(() => import("./pages/Bhubaneswar"));
 const FaqPage = lazy(() => import("./pages/FaqPage"));
@@ -47,6 +55,14 @@ const App = () => (
           <Route path="/internships/:slug" element={<InternshipDetail />} />
           <Route path="/services" element={<ITServices />} />
           <Route path="/services/:slug" element={<ServiceDetail />} />
+          <Route path="/industries" element={<Industries />} />
+          <Route path="/industries/:slug" element={<IndustryDetail />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/leadership" element={<Leadership />} />
+          <Route path="/culture" element={<Culture />} />
+          <Route path="/thought-leadership" element={<ThoughtLeadership />} />
+          <Route path="/careers" element={<Careers />} />
           <Route path="/workshops/build-your-first-ai-agent" element={<Workshop />} />
           <Route path="/bhubaneswar" element={<Bhubaneswar />} />
           <Route path="/faq" element={<FaqPage />} />

@@ -1,4 +1,4 @@
-# Still to fill in (139)
+# Still to fill in (144)
 
 Written by every build. Facts go in src/data/site-facts.ts, videos in src/data/videos.ts, posts in content/blog,
 and names starting with VITE_ are settings on Vercel (see .env.example).
@@ -19,6 +19,11 @@ and names starting with VITE_ are settings on Vercel (see .env.example).
 - [ ] X (Twitter) profile link
 - [ ] YouTube channel link
 - [ ] Trainer bios: name, role, experience and LinkedIn link for each trainer
+- [ ] Leadership team: name, role, experience and LinkedIn link for each leader
+- [ ] Case studies: client, title, problem, solution and result, with the client's permission
+- [ ] Open jobs, if there are any: title, type (such as full time), place and a short summary
+- [ ] Our Culture page: what a working day is like, team photos and events
+- [ ] Product page: any other Aspireedge products, with name, purpose and link
 - [ ] Real testimonials: quote, name and course, with permission
 - [ ] Real placement stories: quote, name and role, with permission
 - [ ] Sample certificate image: save it in public/images/ and put its path here

@@ -3,7 +3,7 @@ import { brand } from "@/data/site-facts";
 export const SITE_URL = "https://aspireedgegroup.com";
 
 /** Shown as "Last updated" and used in the sitemap. Change it when you change page content. */
-export const CONTENT_UPDATED = "2026-12-14";
+export const CONTENT_UPDATED = "2026-12-15";
 
 /**
  * Aspireedge Learning platform (LMS). Every Apply / Enroll / Register button sends people here.

@@ -7,9 +7,10 @@
 import { posts, publishedPosts, type Post } from "./blog";
 import { courses, enrollSteps, type Course } from "./courses";
 import { allFaqs, coreFaqs, courseFaqs, homeFaqs, serviceFaqs, workshopFaqs, type Faq } from "./faqs";
+import { industries } from "./industries";
 import { internships } from "./internships";
 import { services, type Service } from "./services";
-import { brand, company, courseFacts, known, office, socials, workshop } from "./site-facts";
+import { brand, caseStudies, company, courseFacts, isTodo, known, leaders, office, socials, workshop } from "./site-facts";
 import { embedUrl, readyVideos, thumbnail, videosFor, type Video } from "./videos";
 import { CONTENT_UPDATED, SITE_URL } from "@/lib/links";
 
@@ -124,6 +125,7 @@ const courseExtras = [
 const base = { updated: CONTENT_UPDATED };
 const inCourses = [{ name: "Courses", path: "/courses" }];
 const inInternships = [{ name: "Internships", path: "/internships" }];
+const inAbout = [{ name: "About", path: "/about" }];
 const inServices = [{ name: "Technical Services", path: "/services" }];
 
 export const pages: PageSeo[] = [
@@ -217,6 +219,60 @@ export const pages: PageSeo[] = [
     faqs: serviceFaqs(s),
     schema: () => [serviceSchema(s)],
   })),
+  {
+    ...base, path: "/industries", name: "Industries", component: "Industries",
+    title: "Industries We Help: AI, Data, Software & Web | Aspireedge",
+    description:
+      "AI, data, software and web solutions by industry: medical and pharma, education, solar, travel, enterprises, AI and marketing. Aspireedge, Bhubaneswar.",
+    ogTitle: "Technology solutions by industry",
+    schema: () => [itemList("Industries Aspireedge can help", industries.map((i) => ({ name: i.name, path: `/industries/${i.slug}` })))],
+  },
+  ...industries.map((i): PageSeo => ({
+    ...base, path: `/industries/${i.slug}`, name: i.name, component: "IndustryDetail", parents: [{ name: "Industries", path: "/industries" }],
+    title: i.seoTitle, description: i.seoDescription, ogTitle: i.heading,
+  })),
+  {
+    ...base, path: "/products", name: "Product", component: "Products",
+    title: "Aspireedge Learning Platform (LMS) for Online Courses",
+    description:
+      "The Aspireedge learning platform: register for courses and internships, open your materials online, complete your modules and receive your certificate.",
+    ogTitle: "Aspireedge Learning Platform",
+  },
+  {
+    ...base, path: "/case-studies", name: "Case Studies", component: "CaseStudies", noindex: isTodo(caseStudies),
+    title: "Case Studies | AI, Software & Web Projects | Aspireedge",
+    description:
+      "Aspireedge case studies: real AI, data, software and web projects from our team in Bhubaneswar, Odisha, with the problem, the solution and the result.",
+    ogTitle: "Aspireedge case studies",
+  },
+  {
+    ...base, path: "/leadership", name: "Leadership Team", component: "Leadership", noindex: isTodo(leaders), parents: inAbout,
+    title: "Aspireedge Leadership Team | Bhubaneswar, Odisha, India",
+    description:
+      "Meet the leadership team of Aspireedge Private Limited, an EdTech and technology services company in Bhubaneswar, Odisha, India, and see their experience.",
+    ogTitle: "Aspireedge leadership team",
+  },
+  {
+    ...base, path: "/culture", name: "Our Culture", component: "Culture", parents: inAbout,
+    title: "Our Culture | How We Work at Aspireedge, Bhubaneswar",
+    description:
+      "How Aspireedge works with learners, clients and each other in Bhubaneswar, Odisha: learning by doing, plain words, honest promises and room for everyone.",
+    ogTitle: "Our culture at Aspireedge",
+  },
+  {
+    ...base, path: "/thought-leadership", name: "Thought Leadership", component: "ThoughtLeadership", parents: inAbout,
+    title: "Thought Leadership on AI, Data and Skills | Aspireedge",
+    description:
+      "Practical views from Aspireedge, Bhubaneswar: where to start with AI, why agents need limits, why good data comes first and why real projects matter most.",
+    ogTitle: "How Aspireedge sees AI, data and skills",
+  },
+  {
+    ...base, path: "/careers", name: "Career", component: "Careers",
+    title: "Careers at Aspireedge | Jobs & Internships, Bhubaneswar",
+    description:
+      "Careers at Aspireedge in Bhubaneswar, Odisha: see open positions, send us your CV or start with an internship that includes real projects and a certificate.",
+    ogTitle: "Careers at Aspireedge",
+  },
   {
     ...base, path: workshop.path, name: "AI Agent Workshop", component: "Workshop",
     title: "AI Agent Workshop: Live, Hands-on, ₹99 | Aspireedge",

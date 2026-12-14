@@ -6,7 +6,7 @@
     "seo": 100,
     "lcp": "0.8 s",
     "cls": "0",
-    "tbt": "10 ms"
+    "tbt": "30 ms"
   },
   "/courses": {
     "performance": 100,
@@ -15,7 +15,7 @@
     "seo": 100,
     "lcp": "0.8 s",
     "cls": "0",
-    "tbt": "60 ms"
+    "tbt": "10 ms"
   },
   "/services": {
     "performance": 100,
@@ -33,6 +33,6 @@
     "seo": 100,
     "lcp": "0.8 s",
     "cls": "0",
-    "tbt": "20 ms"
+    "tbt": "10 ms"
   }
 }

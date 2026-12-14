@@ -21,7 +21,9 @@ npm run check -- --external    # also checks links to other sites
 
 | To change | Edit |
 |---|---|
-| Address, fees, durations, trainers, testimonials, social links | `src/data/site-facts.ts` |
+| Address, fees, durations, trainers, leaders, case studies, jobs, testimonials, social links | `src/data/site-facts.ts` |
+| Header menu | `src/data/navigation.ts` |
+| Industries | `src/data/industries.ts` |
 | Courses, internships, services, questions | `src/data/courses.ts`, `internships.ts`, `services.ts`, `faqs.ts` |
 | Page titles and descriptions | `src/data/seo.ts` |
 | "Last updated" date | `CONTENT_UPDATED` in `src/lib/links.ts` |

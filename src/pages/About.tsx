@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Lightbulb, Target } from "lucide-react";
-import { Byline, CheckList, Nap, PageHero, Section, TodoNote } from "@/components/PageParts";
+import { Byline, CheckList, Nap, PageHero, PersonCards, Section, TodoNote } from "@/components/PageParts";
 import { PageVideos } from "@/components/Social";
 import { Button } from "@/components/ui/button";
 import { brand, company, known, trainers } from "@/data/site-facts";
@@ -97,18 +97,7 @@ const About = () => {
 
       <Section id="trainers" title="Our Trainers & Mentors" narrow={!people}>
         {people ? (
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {people.map((t) => (
-              <li key={t.name} className="bg-card rounded-xl p-6 card-elevated">
-                <h3 className="font-heading font-semibold text-lg">{t.name}</h3>
-                <p className="text-primary font-medium mb-2">{t.role}</p>
-                <p className="text-muted-foreground mb-4">{t.experience}</p>
-                <a href={t.linkedin} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">
-                  {t.name} on LinkedIn
-                </a>
-              </li>
-            ))}
-          </ul>
+          <PersonCards people={people} />
         ) : (
           <p className="text-muted-foreground text-center leading-relaxed">
             Interns work with a mentor, and our AI Agent workshop is led by an expert data scientist trainer. If you would like to know who

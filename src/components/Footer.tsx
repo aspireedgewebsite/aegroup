@@ -10,12 +10,14 @@ import { SHOW_BLOG, SHOW_VIDEOS } from "@/lib/links";
 const quickLinks = [
   { label: "About Aspireedge", to: "/about" },
   { label: "Technical services", to: "/services" },
+  { label: "Industries", to: "/industries" },
   { label: "All courses", to: "/courses" },
   { label: "Internships", to: "/internships" },
   { label: "AI Agent workshop", to: workshop.path },
   { label: "Courses in Bhubaneswar", to: "/bhubaneswar" },
   ...(SHOW_BLOG ? [{ label: "Blog", to: "/blog" }] : []),
   ...(SHOW_VIDEOS ? [{ label: "Videos", to: "/videos" }] : []),
+  { label: "Career", to: "/careers" },
   { label: "FAQ", to: "/faq" },
   { label: "Contact", to: "/contact" },
 ];
