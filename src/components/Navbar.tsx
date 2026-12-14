@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowRight, ArrowUpRight } from "lucide-react";
 import logo from "@/assets/aspireedge-logo.png";
 import { units, isUnitLive } from "@/data/units";
@@ -82,11 +81,7 @@ const Navbar = () => {
                   {link.label}
                 </Link>
                 {active ? (
-                  <motion.span
-                    layoutId="nav-underline"
-                    className="absolute left-0 right-0 bottom-3 h-[3px] rounded-full brand-gradient"
-                    transition={{ type: "spring", stiffness: 500, damping: 40 }}
-                  />
+                  <span aria-hidden="true" className="absolute left-0 right-0 bottom-3 h-[3px] rounded-full brand-gradient" />
                 ) : (
                   // Subtle hover / focus underline for the other links
                   <span
@@ -150,29 +145,20 @@ const Navbar = () => {
       <div className="h-[2px] brand-gradient opacity-80" aria-hidden="true" />
 
       {/* Mobile menu */}
-      <AnimatePresence>
         {open && (
           <>
             {/* Backdrop: tapping outside the menu closes it */}
-            <motion.div
+            <div
               className="lg:hidden fixed inset-0 top-[66px] -z-10 bg-deep/30"
               aria-hidden="true"
               onClick={close}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
             />
-            <motion.div
+            <div
               id="mobile-menu"
               ref={menuRef}
               role="region"
               aria-label="Mobile menu"
               className="lg:hidden bg-white border-t border-border overflow-hidden shadow-lg"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25 }}
             >
               <ul className="container mx-auto px-4 md:px-8 py-3 space-y-1">
                 {navLinks.map((link) => (
@@ -225,10 +211,9 @@ const Navbar = () => {
                   </Link>
                 </li>
               </ul>
-            </motion.div>
+            </div>
           </>
         )}
-      </AnimatePresence>
     </header>
   );
 };

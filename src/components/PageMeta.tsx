@@ -1,31 +1,31 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { SITE_URL, notFoundSeo, pages, structuredData } from "@/data/seo";
 
-const setAttr = (selector: string, attr: string, value: string) =>
-  document.querySelector(selector)?.setAttribute(attr, value);
-
-/** Keeps the title, description and other search tags in step with the current route (text in src/data/seo.ts). */
+/**
+ * Updates the title, description, canonical and structured data when the visitor moves between pages.
+ * The first page already has them in its HTML, so the SEO data is only downloaded on the first navigation.
+ */
 const PageMeta = () => {
   const { pathname } = useLocation();
+  const shown = useRef<string | null>(null);
 
   useEffect(() => {
-    const path = pathname.replace(/\/+$/, "") || "/";
-    const page = pages.find((p) => p.path === path);
-    const { title, description } = page ?? notFoundSeo;
-
-    document.title = title;
-    setAttr('meta[name="description"]', "content", description);
-    for (const prefix of ['property="og', 'name="twitter']) {
-      setAttr(`meta[${prefix}:title"]`, "content", title);
-      setAttr(`meta[${prefix}:description"]`, "content", description);
+    const prerendered = shown.current === null && document.head.querySelector("[data-seo]");
+    if (prerendered || shown.current === pathname) {
+      shown.current = pathname;
+      return;
     }
-    setAttr('meta[name="robots"]', "content", page ? "index, follow" : "noindex");
-    if (!page) return;
-    setAttr('link[rel="canonical"]', "href", SITE_URL + path);
-    setAttr('meta[property="og:url"]', "content", SITE_URL + path);
-    const ld = document.getElementById("structured-data");
-    if (ld) ld.textContent = JSON.stringify(structuredData(page));
+    shown.current = pathname;
+    let cancelled = false;
+    import("@/data/seo").then(({ getPage, renderHead }) => {
+      if (cancelled) return;
+      const page = getPage(pathname);
+      document.head.querySelectorAll("[data-seo]").forEach((el) => el.remove());
+      document.head.insertAdjacentHTML("beforeend", renderHead(page));
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [pathname]);
 
   return null;

@@ -5,7 +5,6 @@ import HeroVisual from "@/components/HeroVisual";
 import SectionHeading from "@/components/SectionHeading";
 import SolutionsList from "@/components/SolutionsList";
 import { courses } from "@/data/courses";
-import { motion } from "framer-motion";
 import {
   Brain, Code, BarChart3, Megaphone, Palette, Cloud, Shield,
   GraduationCap, Briefcase, Award, Users, Target, Lightbulb, Heart,
@@ -13,13 +12,6 @@ import {
   Cpu, ExternalLink
 } from "lucide-react";
 
-
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.5 },
-};
 
 /** Homepage shows the first 8 courses; the full list is on /courses. */
 const programs = courses.slice(0, 8);
@@ -34,10 +26,7 @@ const Index = () => {
           <div className="absolute -bottom-4 -right-14 w-[36rem] h-[36rem] soft-glow text-accent" />
         </div>
         <div className="container mx-auto px-4 relative z-10 pt-24 pb-16 lg:pt-16 lg:pb-0 grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+          <div
           >
             <p className="text-accent font-medium mb-4 tracking-wide uppercase text-sm">Welcome to Aspireedge Group</p>
             <h1 className="font-heading text-4xl md:text-6xl font-bold text-primary-foreground leading-tight mb-6">
@@ -58,16 +47,13 @@ const Index = () => {
                 <Link to="/contact">Contact Us</Link>
               </Button>
             </div>
-          </motion.div>
+          </div>
 
           {/* Animated group visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
+          <div
           >
             <HeroVisual />
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -82,11 +68,9 @@ const Index = () => {
             {units.map((unit, i) => {
               const isLive = unit.live && Boolean(unit.url);
               return (
-                <motion.div
+                <div
                   key={unit.name}
-                  className="bg-card rounded-xl p-8 card-elevated flex flex-col text-center"
-                  {...fadeUp}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  className="reveal bg-card rounded-xl p-8 card-elevated flex flex-col text-center"
                 >
                   <div className="relative">
                     {!isLive && (
@@ -121,7 +105,7 @@ const Index = () => {
                       Visit
                     </Button>
                   )}
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -138,18 +122,16 @@ const Index = () => {
               { icon: Lightbulb, title: "Our Vision", desc: "To become a leading platform that empowers every learner to build a successful career in technology." },
               { icon: Heart, title: "Why Aspireedge", desc: "Industry-aligned curriculum, expert mentors, real projects, and placement support that sets us apart." },
             ].map((item, i) => (
-              <motion.div
+              <div
                 key={item.title}
-                className="bg-card rounded-xl p-8 card-elevated text-center"
-                {...fadeUp}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="reveal bg-card rounded-xl p-8 card-elevated text-center"
               >
                 <div className="w-14 h-14 rounded-xl brand-gradient shadow-md flex items-center justify-center mx-auto mb-4">
                   <item.icon className="text-white" size={28} />
                 </div>
                 <h3 className="font-heading font-semibold text-lg mb-2">{item.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -161,10 +143,8 @@ const Index = () => {
           <SectionHeading title="Our EdTech Programs" subtitle="Industry-aligned courses designed to make you job-ready." />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {programs.map((prog, i) => (
-              <motion.div
+              <div className="reveal"
                 key={prog.title}
-                {...fadeUp}
-                transition={{ duration: 0.4, delay: (i % 4) * 0.08 }}
               >
                 <Link
                   to="/courses"
@@ -176,7 +156,7 @@ const Index = () => {
                   <h3 className="font-heading font-semibold mb-2">{prog.title}</h3>
                   <p className="text-muted-foreground text-sm">{prog.desc}</p>
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
           <div className="text-center mt-10">
@@ -200,18 +180,16 @@ const Index = () => {
               { icon: Award, title: "Placement Assistance", desc: "Get placed with our hiring partners." },
               { icon: Users, title: "Expert Mentorship", desc: "Learn from experienced industry professionals." },
             ].map((item, i) => (
-              <motion.div
+              <div
                 key={item.title}
-                className="bg-card rounded-xl p-6 card-elevated text-center"
-                {...fadeUp}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
+                className="reveal bg-card rounded-xl p-6 card-elevated text-center"
               >
                 <div className="w-14 h-14 rounded-xl brand-gradient shadow-md flex items-center justify-center mx-auto mb-4">
                   <item.icon className="text-white" size={28} />
                 </div>
                 <h3 className="font-heading font-semibold mb-1">{item.title}</h3>
                 <p className="text-muted-foreground text-sm">{item.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

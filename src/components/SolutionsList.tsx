@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import {
   Sparkles, Database, BarChart3, Layers, Compass, ArrowRight,
   Monitor, Wrench, Palette, ShoppingCart, Briefcase, Globe,
@@ -33,12 +32,8 @@ interface SolutionsListProps {
 const SolutionsList = ({ className = "", limit }: SolutionsListProps) => (
   <div className={`grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 ${className}`}>
     {solutions.slice(0, limit).map((s, i) => (
-      <motion.div
+      <div className="reveal"
         key={s.title}
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4, delay: (i % 4) * 0.08 }}
       >
         <Link
           to="/contact"
@@ -55,7 +50,7 @@ const SolutionsList = ({ className = "", limit }: SolutionsListProps) => (
             <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
           </span>
         </Link>
-      </motion.div>
+      </div>
     ))}
   </div>
 );

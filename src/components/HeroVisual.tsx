@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Cpu, GraduationCap, Megaphone } from "lucide-react";
 import logo from "@/assets/aspireedge-logo.png";
 
@@ -55,21 +54,15 @@ const HeroVisual = () => {
             className="absolute -translate-x-1/2 -translate-y-1/2"
             style={{ left: `${left}%`, top: `${top}%` }}
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.3 + i * 0.15 }}
+            <div
+              className="flex items-center gap-2 bg-white/95 rounded-xl px-3 py-2 shadow-lg whitespace-nowrap hero-float"
+              style={{ animationDelay: `${i * 0.6}s` }}
             >
-              <div
-                className="flex items-center gap-2 bg-white/95 rounded-xl px-3 py-2 shadow-lg whitespace-nowrap hero-float"
-                style={{ animationDelay: `${i * 0.6}s` }}
-              >
-                <span className="w-8 h-8 rounded-lg brand-gradient flex items-center justify-center">
-                  <u.icon size={16} className="text-white" />
-                </span>
-                <span className="text-sm font-semibold text-navy">{u.label}</span>
-              </div>
-            </motion.div>
+              <span className="w-8 h-8 rounded-lg brand-gradient flex items-center justify-center">
+                <u.icon size={16} className="text-white" />
+              </span>
+              <span className="text-sm font-semibold text-navy">{u.label}</span>
+            </div>
           </div>
         );
       })}
