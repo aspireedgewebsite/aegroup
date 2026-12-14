@@ -1,5 +1,5 @@
 import { Cpu, GraduationCap, Megaphone } from "lucide-react";
-import logo from "@/assets/aspireedge-logo.png";
+import Logo from "@/components/Logo";
 
 /** The three Aspireedge units, placed around the orbit (angle in degrees, 0 = top). */
 const units = [
@@ -39,7 +39,7 @@ const HeroVisual = () => {
       {/* Centre: full Aspireedge logo */}
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="w-[62%] bg-white rounded-2xl px-5 py-4 shadow-2xl ring-4 ring-white/20 hero-pulse">
-          <img src={logo} alt="" className="w-full h-auto" />
+          <Logo alt="" sizes="260px" priority className="w-full h-auto" />
         </div>
       </div>
 

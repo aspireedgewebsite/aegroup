@@ -2,10 +2,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { writeOgImages } from "./og-images.mjs";
 
 const dist = path.resolve("dist");
 const server = await import(pathToFileURL(path.resolve(".ssr/entry-server.js")).href);
-const { SITE_URL, notFoundPage, pages, render, renderHead } = server;
+const { SITE_URL, notFoundPage, pages, render, renderHead, ogImage, pageImages, videos, embedUrl, thumbnail } = server;
 
 const write = (file, text) => {
   const target = path.join(dist, file);
@@ -63,20 +64,17 @@ write(
 );
 const sitemaps = ["sitemap-pages.xml"];
 
-const withImages = listed.filter((p) => p.images?.length);
-if (withImages.length) {
-  write(
-    "sitemap-images.xml",
-    xml(
-      "urlset",
-      ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
-      withImages
-        .map((p) => `  <url>${loc(p)}${p.images.map((i) => `<image:image><image:loc>${esc(SITE_URL + i)}</image:loc></image:image>`).join("")}</url>`)
-        .join("\n"),
-    ),
-  );
-  sitemaps.push("sitemap-images.xml");
-}
+write(
+  "sitemap-images.xml",
+  xml(
+    "urlset",
+    ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
+    listed
+      .map((p) => `  <url>${loc(p)}${pageImages(p).map((i) => `<image:image><image:loc>${esc(SITE_URL + i)}</image:loc></image:image>`).join("")}</url>`)
+      .join("\n"),
+  ),
+);
+sitemaps.push("sitemap-images.xml");
 
 // An empty sitemap is an error in Search Console, so the video one is only written once there are videos
 const withVideos = listed.filter((p) => p.videos?.length);
@@ -92,7 +90,7 @@ if (withVideos.length) {
             `  <url>${loc(p)}${p.videos
               .map(
                 (v) =>
-                  `<video:video><video:thumbnail_loc>${esc(v.thumbnailUrl)}</video:thumbnail_loc><video:title>${esc(v.title)}</video:title><video:description>${esc(v.description)}</video:description><video:player_loc>${esc(v.embedUrl)}</video:player_loc><video:publication_date>${v.uploadDate}</video:publication_date></video:video>`,
+                  `<video:video><video:thumbnail_loc>${esc(thumbnail(v))}</video:thumbnail_loc><video:title>${esc(v.title)}</video:title><video:description>${esc(v.description)}</video:description><video:player_loc>${esc(embedUrl(v))}</video:player_loc><video:publication_date>${v.uploadDate}</video:publication_date></video:video>`,
               )
               .join("")}</url>`,
         )
@@ -107,7 +105,29 @@ write(
   xml("sitemapindex", "", sitemaps.map((s) => `  <sitemap><loc>${SITE_URL}/${s}</loc><lastmod>${newest}</lastmod></sitemap>`).join("\n")),
 );
 
+// Plain-text summaries for AI tools
+write("llms.txt", server.llmsTxt());
+write("llms-full.txt", server.llmsFullTxt());
+
+// Sharing images
+await writeOgImages([...pages, notFoundPage], ogImage, dist);
+
+// What still needs real information from Aspireedge
+const env = (name, what) => (process.env[name] ? [] : [`${name}: ${what}`]);
+const todos = [
+  ...server.listTodos(videos),
+  ...env("VITE_FORM_KEY", "Web3Forms key, so forms send email instead of opening WhatsApp"),
+  ...env("VITE_GA_ID", "Google Analytics 4 measurement ID"),
+  ...env("VITE_CLARITY_ID", "Microsoft Clarity project ID"),
+  ...pages.filter((p) => p.component === "BlogPost" && p.noindex).map((p) => `Blog draft to finish and publish: ${p.name}`),
+];
+fs.mkdirSync("reports", { recursive: true });
+fs.writeFileSync(
+  "reports/todo.md",
+  `# Still to fill in (${todos.length})\n\nWritten by every build. Facts go in src/data/site-facts.ts, videos in src/data/videos.ts, posts in content/blog,\nand names starting with VITE_ are settings on Vercel (see .env.example).\n\n${todos.map((t) => `- [ ] ${t}`).join("\n")}\n`,
+);
+
 fs.rmSync(path.join(dist, ".vite"), { recursive: true });
-console.log(`Prerendered ${pages.length} pages + 404, ${sitemaps.length} sitemaps`);
+console.log(`Prerendered ${pages.length} pages + 404, ${sitemaps.length} sitemaps, ${todos.length} facts still to fill in`);
 
 if (process.env.INDEXNOW_PING === "1") await import("./indexnow.mjs");

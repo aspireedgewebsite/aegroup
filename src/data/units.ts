@@ -12,14 +12,14 @@ export interface Unit {
 /**
  * Aspireedge units — used by the homepage "Explore Aspireedge" cards and the footer.
  * To launch a unit: set `live: true` and paste its URL
- * (e.g. "https://marketing.aspireedgegroup.com"). No other code change needed.
+ * (a full address, or a page on this site such as "/services"). No other code change needed.
  */
 export const units: Unit[] = [
   {
     name: "Aspireedge Technical",
     desc: "AI, data, software and web solutions for businesses.",
-    url: "",
-    live: false,
+    url: "/services",
+    live: true,
     icon: Cpu,
   },
   {

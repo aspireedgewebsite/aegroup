@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ArrowRight, ArrowUpRight } from "lucide-react";
-import logo from "@/assets/aspireedge-logo.png";
+import Logo from "@/components/Logo";
 import { units, isUnitLive } from "@/data/units";
 
 /** Main links; "Contact Us" is shown separately as a button. `match` lists extra paths that also highlight the link. */
@@ -51,7 +51,8 @@ const Navbar = () => {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isActive = (path: string, match: string[] = []) => [path, ...match].includes(location.pathname);
+  const isActive = (path: string, match: string[] = []) =>
+    [path, ...match].some((p) => location.pathname === p || (p !== "/" && location.pathname.startsWith(`${p}/`)));
   const close = () => setOpen(false);
 
   return (
@@ -62,7 +63,7 @@ const Navbar = () => {
     >
       <nav aria-label="Main" className="container mx-auto h-16 px-4 md:px-8 flex items-center gap-6">
         <Link to="/" className="flex items-center shrink-0" aria-label="Aspireedge home">
-          <img src={logo} alt="Aspireedge" className="h-8 md:h-9 w-auto" />
+          <Logo alt="" priority className="h-8 md:h-9 w-auto" />
         </Link>
 
         {/* Desktop links, centred */}
@@ -74,8 +75,8 @@ const Navbar = () => {
                 <Link
                   to={link.path}
                   aria-current={active ? "page" : undefined}
-                  className={`block py-5 text-[15px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:text-primary ${
-                    active ? "text-primary" : "text-foreground/70 hover:text-primary"
+                  className={`block py-5 text-base font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:text-primary ${
+                    active ? "text-primary" : "text-foreground/80 hover:text-primary"
                   }`}
                 >
                   {link.label}
@@ -98,14 +99,14 @@ const Navbar = () => {
                 href={marketingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 py-5 text-[15px] font-medium whitespace-nowrap text-foreground/70 hover:text-primary transition-colors focus-visible:outline-none focus-visible:text-primary"
+                className="inline-flex items-center gap-1 py-5 text-base font-medium whitespace-nowrap text-foreground/80 hover:text-primary transition-colors focus-visible:outline-none focus-visible:text-primary"
               >
                 Marketing
                 <ArrowUpRight size={14} aria-hidden="true" />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             ) : (
-              <span className="inline-flex items-center gap-1.5 py-5 text-[15px] font-medium whitespace-nowrap text-foreground/50 cursor-default">
+              <span className="inline-flex items-center gap-1.5 py-5 text-base font-medium whitespace-nowrap text-foreground/75 cursor-default">
                 Marketing
                 <span className="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 rounded-full px-2 py-0.5">
                   Soon
@@ -119,7 +120,7 @@ const Navbar = () => {
         <Link
           to={contactPath}
           aria-current={isActive(contactPath) ? "page" : undefined}
-          className={`hidden lg:inline-flex ml-auto lg:ml-0 shrink-0 group items-center gap-2 h-10 px-5 rounded-full text-sm font-semibold text-white brand-gradient shadow-md transition-all hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+          className={`hidden lg:inline-flex ml-auto lg:ml-0 shrink-0 group items-center gap-2 h-12 px-5 rounded-full text-base font-semibold text-white brand-gradient shadow-md transition-all hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
             isActive(contactPath) ? "ring-2 ring-primary/30 ring-offset-2" : ""
           }`}
         >
@@ -131,7 +132,7 @@ const Navbar = () => {
         <button
           ref={toggleRef}
           type="button"
-          className="lg:hidden ml-auto w-10 h-10 rounded-lg text-foreground hover:bg-muted flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="lg:hidden ml-auto w-12 h-12 rounded-lg text-foreground hover:bg-muted flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -167,7 +168,7 @@ const Navbar = () => {
                       to={link.path}
                       onClick={close}
                       aria-current={isActive(link.path, link.match) ? "page" : undefined}
-                      className={`flex items-center justify-between px-3 py-3 rounded-lg text-[15px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                      className={`flex items-center justify-between px-3 py-3 rounded-lg text-base font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                         isActive(link.path, link.match) ? "text-primary bg-primary/5" : "text-foreground/80 hover:bg-muted hover:text-primary"
                       }`}
                     >
@@ -185,14 +186,14 @@ const Navbar = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={close}
-                      className="flex items-center justify-between px-3 py-3 rounded-lg text-[15px] font-medium text-foreground/80 hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="flex items-center justify-between px-3 py-3 rounded-lg text-base font-medium text-foreground/80 hover:bg-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       Marketing
                       <ArrowUpRight size={16} aria-hidden="true" />
                       <span className="sr-only">(opens in a new tab)</span>
                     </a>
                   ) : (
-                    <span className="flex items-center justify-between px-3 py-3 rounded-lg text-[15px] font-medium text-foreground/50">
+                    <span className="flex items-center justify-between px-3 py-3 rounded-lg text-base font-medium text-foreground/75">
                       Marketing
                       <span className="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 rounded-full px-2 py-0.5">
                         Soon
@@ -205,7 +206,7 @@ const Navbar = () => {
                     to={contactPath}
                     onClick={close}
                     aria-current={isActive(contactPath) ? "page" : undefined}
-                    className="flex items-center justify-center gap-2 h-11 rounded-full text-sm font-semibold text-white brand-gradient focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    className="flex items-center justify-center gap-2 h-12 rounded-full text-base font-semibold text-white brand-gradient focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   >
                     Contact Us <ArrowRight size={16} aria-hidden="true" />
                   </Link>

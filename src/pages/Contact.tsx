@@ -1,152 +1,119 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { Mail, MapPin, Phone } from "lucide-react";
+import EnquiryForm from "@/components/EnquiryForm";
+import FaqList from "@/components/FaqList";
+import { Byline, Nap, PageHero, Section, TodoNote } from "@/components/PageParts";
+import { WhatsAppIcon } from "@/components/WhatsAppButton";
 import SectionHeading from "@/components/SectionHeading";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { coreFaqs } from "@/data/faqs";
+import { brand, known, office } from "@/data/site-facts";
+import { whatsappUrl } from "@/lib/links";
 
-/** Messages from the contact form are addressed to this inbox. */
-const CONTACT_EMAIL = "connect@aspireedgegroup.com";
+const CITY_MAP = "https://www.google.com/maps?q=Bhubaneswar,+Odisha,+India&z=12&output=embed";
+const iconBox = "w-12 h-12 rounded-lg brand-gradient shadow-md flex items-center justify-center shrink-0 text-white";
 
-const Contact = () => {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
-
-  /** Opens the visitor's email app with the message already filled in. */
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const subject = `Website enquiry from ${form.name}`;
-    const body = [
-      form.message,
-      "",
-      "—",
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      form.phone ? `Phone: ${form.phone}` : "",
-    ]
-      .filter((line, i, all) => line !== "" || i < all.length - 1)
-      .join("\n");
-
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
-
+/** The map is only downloaded when someone asks for it. */
+const MapOnClick = () => {
+  const [open, setOpen] = useState(false);
+  const exact = known(office.mapEmbedUrl);
   return (
-    <div className="min-h-screen pt-16">
-      <section className="hero-gradient section-padding">
-        <div className="container mx-auto text-center">
-          <div>
-            <h1 className="font-heading text-4xl md:text-5xl font-bold text-primary-foreground mb-4">Contact Us</h1>
-            <p className="text-primary-foreground/70 text-lg max-w-2xl mx-auto">
-              Have a question or want to get started? We'd love to hear from you.
-            </p>
-          </div>
+    <div className="rounded-xl overflow-hidden border border-border bg-muted h-[300px]">
+      {open ? (
+        <iframe
+          title={exact ? "Map of the Aspireedge office" : "Map of Bhubaneswar, Odisha"}
+          src={exact ?? CITY_MAP}
+          width="100%"
+          height="300"
+          style={{ border: 0 }}
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      ) : (
+        <div className="h-full flex flex-col items-center justify-center gap-4 p-6 text-center">
+          <MapPin size={32} className="text-primary" aria-hidden="true" />
+          <Button type="button" onClick={() => setOpen(true)}>
+            {exact ? "Show our office on the map" : "Show Bhubaneswar on the map"}
+          </Button>
         </div>
-      </section>
-
-      <section className="section-padding bg-background">
-        <div className="container mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Form */}
-            <div className="reveal">
-              <SectionHeading title="Send a Message" centered={false} />
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <Input
-                  placeholder="Your Name"
-                  aria-label="Your Name"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  required
-                  className="h-12"
-                />
-                <Input
-                  type="email"
-                  placeholder="Your Email"
-                  aria-label="Your Email"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  required
-                  className="h-12"
-                />
-                <Input
-                  type="tel"
-                  placeholder="Your Phone"
-                  aria-label="Your Phone"
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="h-12"
-                />
-                <Textarea
-                  placeholder="Your Message"
-                  aria-label="Your Message"
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  required
-                  rows={5}
-                />
-                <Button type="submit" variant="hero" size="lg">
-                  Send Message <Send size={18} />
-                </Button>
-                <p className="text-muted-foreground text-xs">
-                  This opens your email app with your message ready to send to {CONTACT_EMAIL}.
-                </p>
-              </form>
-            </div>
-
-            {/* Info + Map */}
-            <div className="reveal">
-              <SectionHeading title="Get In Touch" centered={false} />
-              <div className="space-y-6 mb-8">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-lg brand-gradient shadow-md flex items-center justify-center shrink-0">
-                    <Mail className="text-white" size={22} />
-                  </div>
-                  <div>
-                    <p className="font-medium text-sm">Email</p>
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-muted-foreground text-sm hover:text-primary transition-colors">
-                      {CONTACT_EMAIL}
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-lg brand-gradient shadow-md flex items-center justify-center shrink-0">
-                    <Phone className="text-white" size={22} />
-                  </div>
-                  <div>
-                    <p className="font-medium text-sm">Phone</p>
-                    <a href="tel:+917205729525" className="text-muted-foreground text-sm hover:text-primary transition-colors">
-                      +91 7205729525
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-lg brand-gradient shadow-md flex items-center justify-center shrink-0">
-                    <MapPin className="text-white" size={22} />
-                  </div>
-                  <div>
-                    <p className="font-medium text-sm">Address</p>
-                    <p className="text-muted-foreground text-sm">Bhubaneswar, Odisha, India</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Google Map */}
-              <div className="rounded-xl overflow-hidden border border-border">
-                <iframe
-                  title="Aspireedge Location"
-                  src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14719.4!2d85.8316024!3d20.2960594!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a38fe178f7af8d5%3A0x2568a2e5a86d8d19!2sBhubaneswar%2C%20Odisha%2C%20India!5e0!3m2!1sen!2sin!4v1726540800000"
-                  width="100%"
-                  height="300"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      )}
     </div>
   );
 };
+
+const Contact = () => (
+  <>
+    <PageHero
+      title="Contact Aspireedge in Bhubaneswar"
+      lead="Ask about a course, internship, service or the AI workshop. Students, parents and businesses are all welcome."
+      current="Contact"
+    >
+      <Button asChild variant="hero" size="lg">
+        <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+          <WhatsAppIcon size={20} /> Message us on WhatsApp
+        </a>
+      </Button>
+      <Button asChild variant="hero-outline" size="lg">
+        <a href={`tel:${brand.phoneE164}`}>Call {brand.phone}</a>
+      </Button>
+    </PageHero>
+
+    <Section>
+      <div className="grid lg:grid-cols-2 gap-12">
+        <div>
+          <SectionHeading title="Send a Message" centered={false} />
+          <EnquiryForm />
+        </div>
+        <div>
+          <SectionHeading title="Get in Touch" centered={false} />
+          <ul className="space-y-6 mb-8">
+            <li className="flex items-center gap-4">
+              <span className={iconBox}><Mail size={22} aria-hidden="true" /></span>
+              <div>
+                <h3 className="font-medium">Email</h3>
+                <a href={`mailto:${brand.email}`} className="text-muted-foreground hover:text-primary break-all">{brand.email}</a>
+              </div>
+            </li>
+            <li className="flex items-center gap-4">
+              <span className={iconBox}><Phone size={22} aria-hidden="true" /></span>
+              <div>
+                <h3 className="font-medium">Phone and WhatsApp</h3>
+                <a href={`tel:${brand.phoneE164}`} className="text-muted-foreground hover:text-primary">{brand.phone}</a>
+              </div>
+            </li>
+            <li className="flex items-start gap-4">
+              <span className={iconBox}><MapPin size={22} aria-hidden="true" /></span>
+              <div>
+                <h3 className="font-medium">Address</h3>
+                <Nap className="text-muted-foreground" />
+                {known(office.openingHours) && <p className="text-muted-foreground mt-2">Open: {known(office.openingHours)!.join(", ")}</p>}
+                <TodoNote of={office.openingHours} />
+              </div>
+            </li>
+          </ul>
+          <MapOnClick />
+          <div className="flex flex-wrap gap-4 mt-6">
+            {known(office.directionsUrl) && (
+              <Button asChild variant="outline">
+                <a href={known(office.directionsUrl)} target="_blank" rel="noopener noreferrer">Get directions to Aspireedge</a>
+              </Button>
+            )}
+            {known(office.googleReviewUrl) && (
+              <Button asChild variant="outline">
+                <a href={known(office.googleReviewUrl)} target="_blank" rel="noopener noreferrer">Review us on Google</a>
+              </Button>
+            )}
+          </div>
+          <TodoNote of={office.mapEmbedUrl} /> <TodoNote of={office.directionsUrl} /> <TodoNote of={office.googleReviewUrl} />
+        </div>
+      </div>
+    </Section>
+
+    <Section title="Before You Contact Us" muted narrow>
+      <FaqList faqs={[coreFaqs.contact, coreFaqs.where]} />
+    </Section>
+    <Byline />
+  </>
+);
 
 export default Contact;

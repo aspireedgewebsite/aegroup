@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import LegalPage from "@/components/LegalPage";
 
 const Terms = () => (
-  <LegalPage title="Terms & Conditions" lastUpdated="7 December 2026">
+  <LegalPage title="Terms & Conditions">
     <div>
       <h2>About these terms</h2>
       <p>

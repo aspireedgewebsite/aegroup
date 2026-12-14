@@ -1,31 +1,19 @@
 import type { ReactNode } from "react";
-
-interface LegalPageProps {
-  title: string;
-  lastUpdated: string;
-  children: ReactNode;
-}
+import { PageHero } from "@/components/PageParts";
+import { CONTENT_UPDATED, formatDate } from "@/lib/links";
 
 /** Shared layout for the Privacy Policy and Terms & Conditions pages. */
-const LegalPage = ({ title, lastUpdated, children }: LegalPageProps) => (
-  <div className="min-h-screen pt-16">
-    <section className="hero-gradient section-padding">
-      <div className="container mx-auto text-center">
-        <div>
-          <h1 className="font-heading text-4xl md:text-5xl font-bold text-primary-foreground mb-4">{title}</h1>
-          <p className="text-primary-foreground/70 text-lg max-w-2xl mx-auto">Last updated: {lastUpdated}</p>
-        </div>
-      </div>
-    </section>
-
+const LegalPage = ({ title, children }: { title: string; children: ReactNode }) => (
+  <>
+    <PageHero
+      title={`Aspireedge ${title}`}
+      lead={<>Last updated: <time dateTime={CONTENT_UPDATED}>{formatDate(CONTENT_UPDATED)}</time></>}
+      current={title}
+    />
     <section className="section-padding bg-background">
-      <div className="container mx-auto max-w-3xl">
-        <div className="space-y-8 text-muted-foreground leading-relaxed [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h2]:mb-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1 [&_a]:text-primary [&_a]:underline hover:[&_a]:text-primary/80">
-          {children}
-        </div>
-      </div>
+      <div className="container mx-auto max-w-3xl px-0 rich-text space-y-8">{children}</div>
     </section>
-  </div>
+  </>
 );
 
 export default LegalPage;

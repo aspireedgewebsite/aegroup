@@ -117,6 +117,15 @@
     @apply py-20 px-4 md:px-8 lg:px-16;
   }
 
+  /* Long text: legal pages and blog posts */
+  .rich-text { @apply text-muted-foreground leading-relaxed text-lg; }
+  .rich-text h2 { @apply font-heading text-2xl font-bold text-foreground mt-10 mb-3 scroll-mt-20; }
+  .rich-text h3 { @apply font-heading text-xl font-semibold text-foreground mt-6 mb-2; }
+  .rich-text p { @apply mb-4; }
+  .rich-text ul { @apply list-disc pl-6 space-y-2 mb-4; }
+  .rich-text ol { @apply list-decimal pl-6 space-y-2 mb-4; }
+  .rich-text a { @apply text-primary underline underline-offset-4; }
+
   /* Soft glows drawn as gradients: much cheaper to paint than filter: blur() */
   .soft-glow {
     background: radial-gradient(closest-side, currentColor 25%, transparent);

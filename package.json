@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "serve": "node scripts/serve-dist.mjs",
     "indexnow": "node scripts/indexnow.mjs",
-    "lighthouse": "node scripts/lighthouse.mjs"
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "check": "node scripts/check-dist.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",

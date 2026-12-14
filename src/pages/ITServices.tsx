@@ -1,34 +1,40 @@
-import SectionHeading from "@/components/SectionHeading";
-import SolutionsList from "@/components/SolutionsList";
+import FaqList from "@/components/FaqList";
+import { Byline, LinkCard, PageHero, Section, Steps } from "@/components/PageParts";
+import { Button } from "@/components/ui/button";
+import { coreFaqs } from "@/data/faqs";
+import { serviceProcess, services } from "@/data/services";
+import { Link } from "react-router-dom";
 
-const ITServices = () => {
-  return (
-    <div className="min-h-screen pt-16">
-      <section className="hero-gradient section-padding">
-        <div className="container mx-auto text-center">
-          <div>
-            <h1 className="font-heading text-4xl md:text-5xl font-bold text-primary-foreground mb-4">
-              Technical Services
-            </h1>
-            <p className="text-primary-foreground/70 text-lg max-w-2xl mx-auto">
-              Professional technology solutions tailored to your business needs.
-            </p>
-          </div>
-        </div>
-      </section>
+const ITServices = () => (
+  <>
+    <PageHero
+      title="Aspireedge Technical Services in Bhubaneswar"
+      lead="AI, data, software and web solutions for businesses in Bhubaneswar, across Odisha and the rest of India."
+      current="Technical Services"
+      interest="your technical services"
+    >
+      <Button asChild variant="hero" size="lg">
+        <Link to="/contact">Discuss your project</Link>
+      </Button>
+    </PageHero>
 
-      {/* All technical services in one list */}
-      <section className="section-padding bg-background">
-        <div className="container mx-auto">
-          <SectionHeading
-            title="Our Services"
-            subtitle="AI, data, software and web solutions — from strategy to production, built around your business."
-          />
-          <SolutionsList />
-        </div>
-      </section>
-    </div>
-  );
-};
+    <Section title="Our Services" subtitle="From strategy to production, built around your business.">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {services.map((s) => (
+          <LinkCard key={s.slug} to={`/services/${s.slug}`} icon={s.icon} title={s.title} desc={s.desc} action="View service" />
+        ))}
+      </div>
+    </Section>
+
+    <Section title="How We Work" muted>
+      <Steps steps={serviceProcess} />
+    </Section>
+
+    <Section title="Common Questions" narrow>
+      <FaqList faqs={[coreFaqs.services]} />
+    </Section>
+    <Byline />
+  </>
+);
 
 export default ITServices;

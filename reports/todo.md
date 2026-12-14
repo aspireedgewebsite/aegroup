@@ -1,0 +1,144 @@
+# Still to fill in (139)
+
+Written by every build. Facts go in src/data/site-facts.ts, videos in src/data/videos.ts, posts in content/blog,
+and names starting with VITE_ are settings on Vercel (see .env.example).
+
+- [ ] Founding year or date, e.g. 2024-06-01
+- [ ] Founder's full name
+- [ ] Number of employees, as a number in quotes
+- [ ] Street address (building, street, area)
+- [ ] PIN code
+- [ ] Latitude of the office
+- [ ] Longitude of the office
+- [ ] Opening hours, written like ["Mo-Sa 10:00-19:00"]
+- [ ] Google Business Profile link (Share button on the profile)
+- [ ] Google review link (Ask for reviews button on the profile)
+- [ ] Google Maps embed link for the exact office (Share > Embed a map > src)
+- [ ] Google Maps directions link to the office
+- [ ] Facebook page link
+- [ ] X (Twitter) profile link
+- [ ] YouTube channel link
+- [ ] Trainer bios: name, role, experience and LinkedIn link for each trainer
+- [ ] Real testimonials: quote, name and course, with permission
+- [ ] Real placement stories: quote, name and role, with permission
+- [ ] Sample certificate image: save it in public/images/ and put its path here
+- [ ] LMS screenshots: save them in public/images/ and list their paths here
+- [ ] Partner colleges and companies: name and logo path, with permission
+- [ ] Colleges in and around Bhubaneswar that our students come from
+- [ ] Instagram reels for the Follow us block: link, title and thumbnail path
+- [ ] Workshop registration / payment link
+- [ ] AI & ML course: duration
+- [ ] AI & ML course: mode (online / classroom / hybrid)
+- [ ] AI & ML course: fee
+- [ ] AI & ML course: syllabus PDF link
+- [ ] Data Science course: duration
+- [ ] Data Science course: mode (online / classroom / hybrid)
+- [ ] Data Science course: fee
+- [ ] Data Science course: syllabus PDF link
+- [ ] Data Analytics course: duration
+- [ ] Data Analytics course: mode (online / classroom / hybrid)
+- [ ] Data Analytics course: fee
+- [ ] Data Analytics course: syllabus PDF link
+- [ ] Python Programming course: duration
+- [ ] Python Programming course: mode (online / classroom / hybrid)
+- [ ] Python Programming course: fee
+- [ ] Python Programming course: syllabus PDF link
+- [ ] Full Stack Python course: duration
+- [ ] Full Stack Python course: mode (online / classroom / hybrid)
+- [ ] Full Stack Python course: fee
+- [ ] Full Stack Python course: syllabus PDF link
+- [ ] Full Stack Java course: duration
+- [ ] Full Stack Java course: mode (online / classroom / hybrid)
+- [ ] Full Stack Java course: fee
+- [ ] Full Stack Java course: syllabus PDF link
+- [ ] MERN Stack course: duration
+- [ ] MERN Stack course: mode (online / classroom / hybrid)
+- [ ] MERN Stack course: fee
+- [ ] MERN Stack course: syllabus PDF link
+- [ ] Cybersecurity course: duration
+- [ ] Cybersecurity course: mode (online / classroom / hybrid)
+- [ ] Cybersecurity course: fee
+- [ ] Cybersecurity course: syllabus PDF link
+- [ ] Human Resource Management course: duration
+- [ ] Human Resource Management course: mode (online / classroom / hybrid)
+- [ ] Human Resource Management course: fee
+- [ ] Human Resource Management course: syllabus PDF link
+- [ ] Cloud Computing & DevOps course: duration
+- [ ] Cloud Computing & DevOps course: mode (online / classroom / hybrid)
+- [ ] Cloud Computing & DevOps course: fee
+- [ ] Cloud Computing & DevOps course: syllabus PDF link
+- [ ] Digital Marketing course: duration
+- [ ] Digital Marketing course: mode (online / classroom / hybrid)
+- [ ] Digital Marketing course: fee
+- [ ] Digital Marketing course: syllabus PDF link
+- [ ] Financial Modelling course: duration
+- [ ] Financial Modelling course: mode (online / classroom / hybrid)
+- [ ] Financial Modelling course: fee
+- [ ] Financial Modelling course: syllabus PDF link
+- [ ] Business Analytics course: duration
+- [ ] Business Analytics course: mode (online / classroom / hybrid)
+- [ ] Business Analytics course: fee
+- [ ] Business Analytics course: syllabus PDF link
+- [ ] Hybrid Electric Vehicle course: duration
+- [ ] Hybrid Electric Vehicle course: mode (online / classroom / hybrid)
+- [ ] Hybrid Electric Vehicle course: fee
+- [ ] Hybrid Electric Vehicle course: syllabus PDF link
+- [ ] IoT course: duration
+- [ ] IoT course: mode (online / classroom / hybrid)
+- [ ] IoT course: fee
+- [ ] IoT course: syllabus PDF link
+- [ ] UI/UX Design course: duration
+- [ ] UI/UX Design course: mode (online / classroom / hybrid)
+- [ ] UI/UX Design course: fee
+- [ ] UI/UX Design course: syllabus PDF link
+- [ ] AutoCAD course: duration
+- [ ] AutoCAD course: mode (online / classroom / hybrid)
+- [ ] AutoCAD course: fee
+- [ ] AutoCAD course: syllabus PDF link
+- [ ] Full Stack internship: duration
+- [ ] Full Stack internship: exact mode (remote / hybrid)
+- [ ] Full Stack internship: eligibility
+- [ ] Full Stack internship: stipend or fee
+- [ ] Data Science internship: duration
+- [ ] Data Science internship: exact mode (remote / hybrid)
+- [ ] Data Science internship: eligibility
+- [ ] Data Science internship: stipend or fee
+- [ ] AI & ML internship: duration
+- [ ] AI & ML internship: exact mode (remote / hybrid)
+- [ ] AI & ML internship: eligibility
+- [ ] AI & ML internship: stipend or fee
+- [ ] Digital Marketing internship: duration
+- [ ] Digital Marketing internship: exact mode (remote / hybrid)
+- [ ] Digital Marketing internship: eligibility
+- [ ] Digital Marketing internship: stipend or fee
+- [ ] UI/UX Design internship: duration
+- [ ] UI/UX Design internship: exact mode (remote / hybrid)
+- [ ] UI/UX Design internship: eligibility
+- [ ] UI/UX Design internship: stipend or fee
+- [ ] Cloud & DevOps internship: duration
+- [ ] Cloud & DevOps internship: exact mode (remote / hybrid)
+- [ ] Cloud & DevOps internship: eligibility
+- [ ] Cloud & DevOps internship: stipend or fee
+- [ ] Cyber Security internship: duration
+- [ ] Cyber Security internship: exact mode (remote / hybrid)
+- [ ] Cyber Security internship: eligibility
+- [ ] Cyber Security internship: stipend or fee
+- [ ] Video "Workshop preview": YouTube ID
+- [ ] Video "Workshop preview": upload date
+- [ ] Video "Workshop preview": duration
+- [ ] Video "Workshop preview": chapters
+- [ ] Video "Workshop preview": full transcript
+- [ ] Video "About Aspireedge": YouTube ID
+- [ ] Video "About Aspireedge": upload date
+- [ ] Video "About Aspireedge": duration
+- [ ] Video "About Aspireedge": chapters
+- [ ] Video "About Aspireedge": full transcript
+- [ ] VITE_FORM_KEY: Web3Forms key, so forms send email instead of opening WhatsApp
+- [ ] VITE_GA_ID: Google Analytics 4 measurement ID
+- [ ] VITE_CLARITY_ID: Microsoft Clarity project ID
+- [ ] Blog draft to finish and publish: Best Tech Skills for Freshers in Odisha
+- [ ] Blog draft to finish and publish: Data Science vs Data Analytics: Which Course Should You Choose?
+- [ ] Blog draft to finish and publish: Full Stack Python vs Java vs MERN in 2027
+- [ ] Blog draft to finish and publish: How to Build Your First AI Agent, Step by Step
+- [ ] Blog draft to finish and publish: How to Get an Internship with a Certificate in Bhubaneswar
+- [ ] Blog draft to finish and publish: What Is Agentic AI? A Beginner's Guide

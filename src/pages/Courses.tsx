@@ -1,83 +1,108 @@
+import { useEffect, useState } from "react";
+import { Search } from "lucide-react";
+import { Byline, CompareTable, LinkCard, PageHero, Section, Steps } from "@/components/PageParts";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { comparisons, courseCategories, courses, enrollSteps } from "@/data/courses";
 import { lmsLinkProps } from "@/lib/links";
-import SectionHeading from "@/components/SectionHeading";
-import { ArrowRight } from "lucide-react";
-import { courses } from "@/data/courses";
-
-const steps = [
-  { num: "01", title: "Register", desc: "Create your account on Aspireedge" },
-  { num: "02", title: "Get Approved", desc: "Admin reviews and approves your application" },
-  { num: "03", title: "Access Course", desc: "Get instant access to course materials" },
-  { num: "04", title: "Learn & Complete", desc: "Complete modules with hands-on projects" },
-  { num: "05", title: "Get Certified", desc: "Earn your industry-recognized certificate" },
-];
 
 const Courses = () => {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
+
+  // The 404 page's search box sends people here with ?q=
+  useEffect(() => setQuery(new URLSearchParams(location.search).get("q") ?? ""), []);
+
+  const q = query.trim().toLowerCase();
+  const shown = courses.filter(
+    (c) =>
+      (category === "All" || c.category === category) &&
+      (!q || `${c.title} ${c.short} ${c.desc} ${c.category} ${c.topics.flat().join(" ")}`.toLowerCase().includes(q)),
+  );
+
   return (
-    <div className="min-h-screen pt-16">
-      <section className="hero-gradient section-padding">
-        <div className="container mx-auto text-center">
-          <div>
-            <h1 className="font-heading text-4xl md:text-5xl font-bold text-primary-foreground mb-4">
-              Aspireedge EdTech — Learn Skills That Matter
-            </h1>
-            <p className="text-primary-foreground/70 text-lg max-w-2xl mx-auto">
-              Industry-aligned courses to fast-track your career in tech.
-            </p>
-          </div>
-        </div>
-      </section>
+    <>
+      <PageHero
+        title="Aspireedge Courses in Bhubaneswar & Online"
+        lead="Industry-aligned courses in AI, data, software, business and design for students, freshers and working professionals."
+        current="Courses"
+        interest="your courses"
+      >
+        <Button asChild variant="hero" size="lg">
+          <a {...lmsLinkProps} data-track="enroll_click" data-label="Courses page">
+            Enroll on the learning platform
+          </a>
+        </Button>
+        <Button asChild variant="hero-outline" size="lg">
+          <a href="#all-courses">Compare courses</a>
+        </Button>
+      </PageHero>
 
-      {/* Courses */}
-      <section className="section-padding bg-background">
-        <div className="container mx-auto">
-          <SectionHeading
-            title="Our Courses"
-            subtitle={`${courses.length} industry-aligned courses across technology, business and engineering.`}
-          />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {courses.map((c, i) => (
-              <div
-                key={c.title}
-                className="reveal bg-card rounded-xl p-6 card-elevated flex flex-col"
+      <Section id="all-courses" title="Our Courses" subtitle={`${courses.length} industry-aligned courses across technology, business and engineering.`}>
+        <div className="mb-10 space-y-5">
+          <div className="relative max-w-xl mx-auto">
+            <Search size={20} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              type="search"
+              aria-label="Search courses"
+              placeholder="Search courses, e.g. Python or design"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="h-12 pl-12 text-base md:text-base"
+            />
+          </div>
+          <div className="flex flex-wrap justify-center gap-3" role="group" aria-label="Filter by category">
+            {["All", ...courseCategories].map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-pressed={category === c}
+                onClick={() => setCategory(c)}
+                className={`h-12 px-5 rounded-full border font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  category === c ? "bg-primary text-primary-foreground border-primary" : "bg-card border-border hover:border-primary"
+                }`}
               >
-                <div className="w-12 h-12 rounded-lg brand-gradient shadow-md flex items-center justify-center mb-4">
-                  <c.icon className="text-white" size={24} aria-hidden="true" />
-                </div>
-                <h3 className="font-heading font-semibold text-lg mb-2">{c.title}</h3>
-                <p className="text-muted-foreground text-sm flex-1">{c.desc}</p>
-                <Button asChild variant="secondary" size="sm" className="w-full mt-4">
-                  <a {...lmsLinkProps}>
-                    Enroll Now <ArrowRight size={16} />
-                  </a>
-                </Button>
-              </div>
+                {c}
+              </button>
             ))}
           </div>
+          <p role="status" className="text-center text-muted-foreground">
+            {shown.length === courses.length ? `Showing all ${courses.length} courses` : `Showing ${shown.length} of ${courses.length} courses`}
+          </p>
         </div>
-      </section>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {shown.map((c) => (
+            <LinkCard key={c.slug} to={`/courses/${c.slug}`} icon={c.icon} title={c.title} desc={c.desc} action="View course" />
+          ))}
+        </div>
+        {!shown.length && (
+          <p className="text-center">
+            No course matches that search.{" "}
+            <button
+              type="button"
+              className="text-primary underline underline-offset-4 min-h-12"
+              onClick={() => {
+                setQuery("");
+                setCategory("All");
+              }}
+            >
+              Show all courses
+            </button>
+          </p>
+        )}
+      </Section>
 
-      {/* How It Works */}
-      <section className="section-padding bg-muted">
-        <div className="container mx-auto">
-          <SectionHeading title="How It Works" subtitle="Your journey from registration to certification." />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
-            {steps.map((step, i) => (
-              <div
-                key={step.num}
-                className="reveal text-center"
-              >
-                <div className="w-16 h-16 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center mx-auto mb-3 font-heading font-bold text-lg">
-                  {step.num}
-                </div>
-                <h4 className="font-heading font-semibold mb-1">{step.title}</h4>
-                <p className="text-muted-foreground text-sm">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+      <Section title="How to Enroll in an Aspireedge Course" subtitle="Your journey from registration to certification." muted>
+        <Steps steps={enrollSteps} />
+      </Section>
+
+      {comparisons.map((t) => (
+        <Section key={t.title} title={t.title}>
+          <CompareTable {...t} />
+        </Section>
+      ))}
+      <Byline />
+    </>
   );
 };
 

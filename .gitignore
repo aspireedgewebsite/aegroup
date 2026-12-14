@@ -26,3 +26,4 @@ dist-ssr
 # Server bundle used only while prerendering
 .ssr
 .env
+*.tsbuildinfo
