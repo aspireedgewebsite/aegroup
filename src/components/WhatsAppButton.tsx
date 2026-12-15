@@ -14,7 +14,7 @@ export const openWhatsAppWithContext = (e: MouseEvent<HTMLAnchorElement>) => {
   e.currentTarget.href = whatsappUrl(interest);
 };
 
-/** Floating "Chat on WhatsApp" button, shown bottom-right. On phones it stands above the action bar. */
+/** Floating "Chat on WhatsApp" button, shown bottom-right. */
 const WhatsAppButton = () => (
   <a
     href={whatsappUrl()}

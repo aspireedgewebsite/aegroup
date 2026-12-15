@@ -5,7 +5,7 @@ import Motion from "./components/Motion";
 import Navbar from "./components/Navbar";
 import PageMeta from "./components/PageMeta";
 import ScrollToTop from "./components/ScrollToTop";
-import { AnalyticsChoice, MobileBar } from "./components/SiteChrome";
+import { AnalyticsChoice } from "./components/SiteChrome";
 import WhatsAppButton from "./components/WhatsAppButton";
 
 // Each page is its own download. New page? Also add it to src/data/seo.ts.
@@ -83,7 +83,6 @@ const App = () => (
     <Footer />
     <Motion />
     <WhatsAppButton />
-    <MobileBar />
     <AnalyticsChoice />
   </>
 );

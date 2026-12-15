@@ -273,7 +273,7 @@ const Navbar = () => {
             aria-label="Mobile menu"
             className="lg:hidden bg-white border-t border-border shadow-lg max-h-[calc(100dvh-66px)] overflow-y-auto overscroll-contain"
           >
-            <ul className="container mx-auto px-4 md:px-8 pt-3 pb-24 md:pb-6 space-y-1">
+            <ul className="container mx-auto px-4 md:px-8 pt-3 pb-6 space-y-1">
               {menu.map((entry) => {
                 const top = (active: boolean) =>
                   `w-full min-h-12 flex items-center justify-between px-3 py-3 rounded-lg text-base font-medium text-left ${focusRing} ${

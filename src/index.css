@@ -190,13 +190,9 @@
 .js-motion .motion-wait { opacity: 0; }
 @media print { .js-motion .motion-wait { opacity: 1; } }
 
-/* Buttons in the corner. On phones they stand above the action bar (3.5rem high). */
-.floating-whatsapp { bottom: calc(24px + 3.5rem + env(safe-area-inset-bottom)); }
-.back-to-top { bottom: calc(24px + 3.5rem + 4.5rem + env(safe-area-inset-bottom)); }
-@media (min-width: 768px) {
-  .floating-whatsapp { bottom: calc(24px + env(safe-area-inset-bottom)); }
-  .back-to-top { bottom: calc(24px + 4.5rem + env(safe-area-inset-bottom)); }
-}
+/* Buttons in the corner */
+.floating-whatsapp { bottom: calc(24px + env(safe-area-inset-bottom)); }
+.back-to-top { bottom: calc(24px + 4.5rem + env(safe-area-inset-bottom)); }
 
 /* Home hero */
 /* The three units in the heading light up in the brand colours, one after the other.
