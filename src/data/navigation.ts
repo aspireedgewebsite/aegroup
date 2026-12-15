@@ -49,7 +49,7 @@ export const menu: MenuEntry[] = [
     },
   },
   {
-    label: "Industry",
+    label: "Industries",
     items: [
       { label: "Medical & Pharma", desc: "Clinic, pharmacy and patient software.", icon: HeartPulse, to: "/industries/medical-pharma" },
       { label: "Education", desc: "Learning platforms, school software and student apps.", icon: School, to: "/industries/education" },
@@ -65,7 +65,7 @@ export const menu: MenuEntry[] = [
       action: "See all industries", to: "/industries",
     },
   },
-  { label: "Product", to: "/products", soon: true },
+  { label: "Products", to: "/products", soon: true },
   {
     label: "Insight",
     items: [

@@ -16,7 +16,6 @@ const whyUs = [
 ];
 
 const About = () => {
-  const employees = known(company.numberOfEmployees);
   const founded = known(company.foundingDate);
   return (
     <>
@@ -41,7 +40,6 @@ const About = () => {
           builds systems for organisations, and our courses teach the same kinds of skills through practical projects.
         </p>
         {founded && <p className="text-muted-foreground mt-6">Aspireedge was founded on {formatDate(founded)}.</p>}
-        {employees && <p className="font-heading text-xl font-semibold text-primary mt-6">A team of {employees}+ people</p>}
         </WithPhoto>
       </Section>
 

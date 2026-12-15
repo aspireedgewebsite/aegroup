@@ -46,7 +46,7 @@ describe("content", () => {
     expect(links.filter((l) => !has(l))).toEqual([]);
   });
   it("lists every industry in the header menu", () => {
-    const group = menu.find((m) => m.label === "Industry");
+    const group = menu.find((m) => m.label === "Industries");
     const inMenu = group && "items" in group ? group.items.map((i) => i.to) : [];
     expect(inMenu).toEqual(industries.map((i) => `/industries/${i.slug}`));
   });

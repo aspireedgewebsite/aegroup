@@ -401,9 +401,6 @@ const organization = () => ({
   sameAs: [...Object.values(socials), office.googleProfileUrl].map(known).filter(Boolean),
   foundingDate: known(company.foundingDate),
   founder: known(company.founder) && { "@type": "Person", name: known(company.founder)!.name, jobTitle: known(company.founder)!.role, sameAs: known(company.founder)!.linkedin },
-  numberOfEmployees: known(company.numberOfEmployees) && {
-    "@type": "QuantitativeValue", minValue: known(company.numberOfEmployees),
-  },
 });
 
 const localBusiness = () => {

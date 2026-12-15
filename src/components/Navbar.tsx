@@ -117,7 +117,7 @@ const Navbar = () => {
 
   const isActive = (path: string) => pathname === path || (path !== "/" && pathname.startsWith(`${path}/`));
   const isGroupActive = (g: MenuGroup) => [...g.items.map((i) => i.to ?? ""), ...(g.match ?? [])].some((p) => p.startsWith("/") && isActive(p)) ||
-    (g.label === "Industry" && pathname === "/industries");
+    (g.label === "Industries" && pathname === "/industries");
 
   // Mouse: open on hover, with a short delay before closing so the pointer can travel to the panel
   const hover = (label: string | null) => (e: React.PointerEvent) => {
@@ -147,13 +147,13 @@ const Navbar = () => {
         scrolled ? "is-scrolled shadow-[0_6px_24px_-12px_hsl(220_79%_13%/0.35)]" : ""
       }`}
     >
-      <nav ref={navRef} aria-label="Main" className="container mx-auto h-16 px-4 md:px-8 flex items-center gap-6">
+      <nav ref={navRef} aria-label="Main" className="container mx-auto h-16 px-4 md:px-8 flex items-center gap-4 xl:gap-6">
         <Link to="/" className="shrinks origin-left flex items-center shrink-0" aria-label="Aspireedge home">
           <Logo alt="" priority className="h-8 md:h-9 w-auto" />
         </Link>
 
         {/* Desktop menu */}
-        <ul className="hidden lg:flex flex-1 items-center justify-center gap-4 xl:gap-8">
+        <ul className="hidden lg:flex flex-1 items-center justify-center gap-3 xl:gap-8">
           {menu.map((entry) => {
             if ("to" in entry) {
               const active = isActive(entry.to);
