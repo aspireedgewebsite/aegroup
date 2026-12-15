@@ -7,6 +7,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.aspireedgegroup.com"
+        }
+      ],
+      "destination": "https://aspireedgegroup.com/",
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
       "has": [
         {
